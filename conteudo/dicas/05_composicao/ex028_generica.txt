@@ -1,0 +1,20 @@
+Nada no que a caixa faz depende de ser um texto. Ela só guarda, devolve e
+troca.
+~
+O T é um nome para "o tipo que vão escolher depois". Primeiro a classe o
+anuncia, e então ele pode aparecer em qualquer lugar em que caberia um tipo.
+[java]
+Ele é anunciado depois do nome da classe: class Caixa<T>
+[csharp]
+Ele é anunciado depois do nome da classe: class Caixa<T>
+[cpp]
+Ele é anunciado na linha de cima da classe: template <typename T>
+~
+São quatro lugares a trocar: o dado, o parâmetro do construtor, o que abrir
+devolve e o que trocar recebe.
+[java]
+O construtor continua se chamando Caixa, sem o <T>.
+[csharp]
+O construtor continua se chamando Caixa, sem o <T>.
+[cpp]
+O construtor continua se chamando Caixa, sem o T.

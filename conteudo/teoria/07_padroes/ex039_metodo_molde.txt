@@ -1,0 +1,125 @@
+Método-molde (Template Method)
+A mãe escreve a ordem dos passos e deixa buracos, que as filhas preenchem. É
+o contrário do comum: em vez de a filha chamar a mãe, a mãe chama a filha.
+
+Alguns buracos podem vir com um valor pronto, que a filha só troca se
+quiser. Eles se chamam ganchos.
+
+[java]
+    abstract class Carta {
+        final String escrever() { return saudacao() + ", " + corpo(); }
+
+        protected String saudacao() { return "Olá"; }
+
+        protected abstract String corpo();
+    }
+
+    class Convite extends Carta {
+        @Override
+        protected String corpo() { return "venha à festa"; }
+    }
+
+    new Convite().escrever()   // "Olá, venha à festa"
+
+Aqui saudacao é um gancho, e corpo é obrigatório.
+
+Parece o Strategy, com a mesma troca de sempre: herança, em que a escolha é
+feita ao escrever a classe, ou composição, em que ela é feita com o programa
+rodando.
+
+Onde se erra: abrir ganchos demais. A receita some, e ninguém mais sabe o
+que a mãe faz.
+[csharp]
+    abstract class Carta
+    {
+        public string Escrever() => Saudacao() + ", " + Corpo();
+
+        protected virtual string Saudacao() => "Olá";
+
+        protected abstract string Corpo();
+    }
+
+    class Convite : Carta
+    {
+        protected override string Corpo() => "venha à festa";
+    }
+
+    new Convite().Escrever()   // "Olá, venha à festa"
+
+O virtual marca o gancho, e o abstract, o passo obrigatório.
+
+Parece o Strategy, mas com herança: a escolha é feita ao escrever a classe,
+e não com o programa rodando.
+
+Onde se erra: abrir ganchos demais. A receita some, e ninguém mais sabe o
+que a mãe faz.
+[python]
+    from abc import ABC, abstractmethod
+
+    class Carta(ABC):
+        def escrever(self):
+            return self.saudacao() + ", " + self.corpo()
+
+        def saudacao(self):
+            return "Olá"
+
+        @abstractmethod
+        def corpo(self):
+            pass
+
+    class Convite(Carta):
+        def corpo(self):
+            return "venha à festa"
+
+    Convite().escrever()   # "Olá, venha à festa"
+
+Aqui saudacao é um gancho, e corpo é obrigatório. O Django funciona assim:
+você preenche um método, e a classe dele cuida do resto.
+
+Onde se erra: dar dois sublinhados ao passo que a filha deve trocar. O nome
+muda em cada classe, e a mãe não acha o da filha.
+[php]
+    abstract class Carta
+    {
+        final public function escrever(): string
+        {
+            return $this->saudacao() . ", " . $this->corpo();
+        }
+
+        protected function saudacao(): string { return "Olá"; }
+
+        abstract protected function corpo(): string;
+    }
+
+    class Convite extends Carta
+    {
+        protected function corpo(): string { return "venha à festa"; }
+    }
+
+    (new Convite())->escrever()   // "Olá, venha à festa"
+
+Aqui saudacao é um gancho, e corpo é obrigatório.
+
+Onde se erra: deixar private o passo que a filha deve trocar. A mãe
+continuaria chamando o dela, sem aviso.
+[cpp]
+    class Carta {
+    public:
+        std::string escrever() const { return saudacao() + ", " + corpo(); }
+
+    protected:
+        virtual std::string saudacao() const { return "Olá"; }
+        virtual std::string corpo() const = 0;
+    };
+
+    class Convite : public Carta {
+    protected:
+        std::string corpo() const override { return "venha à festa"; }
+    };
+
+    Convite().escrever()   // "Olá, venha à festa"
+
+Aqui saudacao é um gancho, e corpo é obrigatório.
+
+Onde se erra: chamar um passo no construtor da mãe. A parte da filha ainda
+não existe, e roda a versão da mãe. Se ela for pura, o programa cai.

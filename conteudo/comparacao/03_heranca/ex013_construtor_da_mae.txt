@@ -1,0 +1,42 @@
+Todas exigem que a parte da mãe seja construída. O que muda é onde se
+escreve e o que acontece se alguém esquece.
+[java]
+    Livro(String nome, int preco, String autor) {
+        super(nome, preco);
+        this.autor = autor;
+    }
+
+Vem na primeira linha do corpo. Se faltar e a mãe exigir valores, não
+compila.
+[csharp]
+    public Livro(string nome, int preco, string autor) : base(nome, preco)
+    {
+        Autor = autor;
+    }
+
+Vem fora do corpo, antes da chave. Se faltar e a mãe exigir valores, não
+compila.
+[python]
+    def __init__(self, nome, preco, autor):
+        super().__init__(nome, preco)
+        self.autor = autor
+
+É uma chamada comum, em qualquer lugar do __init__. Se faltar, nada acusa: o
+erro só aparece ao usar um dado que não existe.
+[php]
+    public function __construct(string $nome, int $preco, string $autor)
+    {
+        parent::__construct($nome, $preco);
+        $this->autor = $autor;
+    }
+
+Também é uma chamada comum. Se faltar, o erro só aparece ao ler uma
+propriedade que nunca recebeu valor.
+[cpp]
+    Livro(std::string nome, int preco, std::string autor)
+        : Produto(nome, preco) {
+        this->autor = autor;
+    }
+
+Vem fora do corpo e usa o próprio nome da mãe, porque pode haver mais de
+uma. Se faltar e ela exigir valores, não compila.

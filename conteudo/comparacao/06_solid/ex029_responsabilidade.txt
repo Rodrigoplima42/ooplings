@@ -1,0 +1,83 @@
+A divisão é igual nas cinco, porque o princípio não é de nenhuma linguagem.
+As diferenças são as que você já viu.
+[java]
+    System.out.println(new Recibo(pedido).texto());
+    ...
+    class Recibo {
+        private Pedido pedido;
+        Recibo(Pedido pedido) {
+            this.pedido = pedido;
+        }
+        String texto() {
+            int itens = pedido.quantidade();
+            int total = pedido.total();
+            return "Recibo: " + itens + " itens, " + total + " reais";
+        }
+    }
+
+Cada classe pública costuma ficar no próprio arquivo, o que ajuda a perceber
+quando uma cresceu demais.
+[csharp]
+    Console.WriteLine(new Recibo(pedido).Texto());
+    ...
+    class Recibo
+    {
+        private Pedido pedido;
+        public Recibo(Pedido pedido)
+        {
+            this.pedido = pedido;
+        }
+        public string Texto()
+        {
+            int itens = pedido.Quantidade();
+            return $"Recibo: {itens} itens, {pedido.Total()} reais";
+        }
+    }
+
+Um método não pode ter o nome da própria classe, então Recibo.Recibo() nem
+existiria. É outro sinal de que o texto pedia um lugar só dele.
+[python]
+    class Recibo:
+        def __init__(self, pedido):
+            self.__pedido = pedido
+        def texto(self):
+            itens = self.__pedido.quantidade()
+            return f"Recibo: {itens} itens, {self.__pedido.total()} reais"
+    ...
+    print(Recibo(pedido).texto())
+
+Uma função recibo(pedido) também resolveria. A classe só compensa quando há
+algo a guardar.
+[php]
+    class Recibo
+    {
+        public function __construct(private Pedido $pedido)
+        {
+        }
+        public function texto(): string
+        {
+            $itens = $this->pedido->quantidade();
+            return "Recibo: $itens itens, {$this->pedido->total()} reais";
+        }
+    }
+    ...
+    echo (new Recibo($pedido))->texto(), "\n";
+
+Com o private no construtor, a classe nova cabe em poucas linhas.
+[cpp]
+    class Recibo {
+    public:
+        Recibo(const Pedido& pedido) : pedido(pedido) {}
+        std::string texto() const {
+            std::string itens = std::to_string(pedido.quantidade());
+            std::string total = std::to_string(pedido.total());
+            return "Recibo: " + itens + " itens, " + total + " reais";
+        }
+    private:
+        const Pedido& pedido;
+    };
+    ...
+    std::cout << Recibo(pedido).texto() << "\n";
+
+O recibo guarda uma referência, e não uma cópia. Ele só vale enquanto o
+pedido existir.

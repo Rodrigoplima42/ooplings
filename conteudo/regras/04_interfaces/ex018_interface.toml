@@ -1,0 +1,21 @@
+[[regra]]
+linguagens = ["java", "php"]
+exige = 'class\s+Sms\s+implements\s+Avisador\b'
+mensagem = "O Sms precisa assinar o combinado: faça-o implementar Avisador."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'class\s+Sms\s*(\([^)]*\))?\s*:\s*IAvisador\b'
+mensagem = "O Sms precisa assinar o combinado: faça-o implementar IAvisador."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Sms\s*\(\s*Avisador\s*\)'
+mensagem = """
+Funciona, porque o método agora existe. Mas o Sms não assinou o combinado, e um
+erro no nome passaria sem aviso de novo. Faça-o herdar de Avisador."""
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'class\s+Sms\s*(final\s*)?:\s*public\s+Avisador\b'
+mensagem = "O Sms precisa assinar o combinado: faça-o herdar de Avisador."

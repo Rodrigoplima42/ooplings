@@ -1,0 +1,4 @@
+[[regra]]
+linguagens = ["cpp"]
+proibe = 'vector<std::string>&\s*ver_alunos'
+mensagem = "A turma ainda entrega a própria lista. Tire o & do tipo que ver_alunos devolve."

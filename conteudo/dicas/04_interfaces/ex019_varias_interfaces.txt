@@ -1,0 +1,25 @@
+Uma classe não escolhe um combinado só. Na primeira linha dela cabem vários.
+[java]
+Eles ficam separados por vírgula, depois de um implements só.
+[csharp]
+Eles ficam separados por vírgula, depois dos dois pontos.
+[python]
+Eles ficam separados por vírgula, dentro dos parênteses.
+[php]
+Eles ficam separados por vírgula, depois de um implements só.
+[cpp]
+Eles ficam separados por vírgula, e cada um leva o seu próprio public.
+~
+[java]
+class Pato implements Nadador, Voador
+[csharp]
+class Pato : INadador, IVoador
+[python]
+class Pato(Nadador, Voador):
+[php]
+class Pato implements Nadador, Voador
+[cpp]
+class Pato : public Nadador, public Voador
+~
+Agora falta cumprir a segunda promessa. O voar é igual ao nadar, com outro
+nome e outro texto.

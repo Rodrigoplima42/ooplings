@@ -1,0 +1,92 @@
+Cada uma tem o próprio jeito de perguntar o tipo, e em todas ele some do
+mesmo jeito: a conta vai para a classe.
+[java]
+    int calcular(Entrega entrega, int peso) {
+        return entrega.frete(peso);
+    }
+    ...
+    interface Entrega {
+        int frete(int peso);
+    }
+    ...
+    class Drone implements Entrega {
+        @Override
+        public int frete(int peso) {
+            return 3 * peso;
+        }
+    }
+
+Some o instanceof. Se uma entrega nova esquecer o frete, o programa nem
+compila.
+[csharp]
+    int Calcular(IEntrega entrega, int peso)
+    {
+        return entrega.Frete(peso);
+    }
+    ...
+    interface IEntrega
+    {
+        int Frete(int peso);
+    }
+    ...
+    class Drone : IEntrega
+    {
+        public int Frete(int peso)
+        {
+            return 3 * peso;
+        }
+    }
+
+Some o is. Se uma entrega nova esquecer o Frete, o programa nem compila.
+[python]
+    class Drone:
+        """Cobra 3 por quilo."""
+        def frete(self, peso):
+            return 3 * peso
+    ...
+    def calcular(entrega, peso):
+        return entrega.frete(peso)
+
+Some o isinstance. Se uma entrega nova esquecer o frete, o erro só aparece
+quando alguém o pedir.
+[php]
+    interface Entrega
+    {
+        public function frete(int $peso): int;
+    }
+    ...
+    class Drone implements Entrega
+    {
+        public function frete(int $peso): int
+        {
+            return 3 * $peso;
+        }
+    }
+    ...
+    function calcular(Entrega $entrega, int $peso): int
+    {
+        return $entrega->frete($peso);
+    }
+
+Some o instanceof. Se uma entrega nova esquecer o frete, o PHP recusa o
+arquivo.
+[cpp]
+    class Entrega {
+    public:
+        virtual ~Entrega() = default;
+        virtual int frete(int peso) const = 0;
+    };
+    ...
+    class Drone : public Entrega {
+    public:
+        int frete(int peso) const override {
+            return 3 * peso;
+        }
+    };
+    ...
+    int calcular(const Entrega& entrega, int peso) {
+        return entrega.frete(peso);
+    }
+
+Some o dynamic_cast, que ainda custa tempo com o programa rodando. Esquecer
+o frete aparece ao criar o objeto.

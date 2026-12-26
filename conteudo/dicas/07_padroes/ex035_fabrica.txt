@@ -1,0 +1,29 @@
+Aqui os if são bem-vindos: a fábrica é o único lugar do programa que precisa
+conhecer todas as classes.
+~
+[java]
+nome.endsWith(".png") diz se o nome termina assim.
+[csharp]
+nome.EndsWith(".png") diz se o nome termina assim.
+[python]
+nome.endswith(".png") diz se o nome termina assim.
+[php]
+str_ends_with($nome, ".png") diz se o nome termina assim.
+[cpp]
+nome.ends_with(".png") diz se o nome termina assim. Cada caso devolve o seu
+std::make_unique.
+~
+[java]
+Depois dos dois if, a última linha é throw new IllegalArgumentException("não
+sei abrir");
+[csharp]
+Depois dos dois if, a última linha é throw new ArgumentException("não sei
+abrir");
+[python]
+Depois dos dois if, a última linha é raise ValueError("não sei abrir")
+[php]
+Depois dos dois if, a última linha é throw new InvalidArgumentException("não
+sei abrir");
+[cpp]
+Depois dos dois if, a última linha é throw std::invalid_argument("não sei
+abrir");

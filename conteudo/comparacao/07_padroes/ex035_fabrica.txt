@@ -1,0 +1,74 @@
+A escolha é igual em todas. O que muda é onde a fábrica mora e o que ela
+devolve.
+[java]
+    class Leitores {
+        static Leitor para(String nome) {
+            if (nome.endsWith(".png")) {
+                return new Imagem();
+            }
+            if (nome.endsWith(".mp3")) {
+                return new Som();
+            }
+            throw new IllegalArgumentException("não sei abrir");
+        }
+    }
+
+Toda função mora em uma classe, então a fábrica é um método static.
+[csharp]
+    static class Leitores
+    {
+        public static ILeitor Para(string nome)
+        {
+            if (nome.EndsWith(".png"))
+            {
+                return new Imagem();
+            }
+            if (nome.EndsWith(".mp3"))
+            {
+                return new Som();
+            }
+            throw new ArgumentException("não sei abrir");
+        }
+    }
+
+Como em Java. O static na classe avisa que não se cria objeto dela.
+[python]
+    def leitor_para(nome):
+        if nome.endswith(".png"):
+            return Imagem()
+        if nome.endswith(".mp3"):
+            return Som()
+        raise ValueError("não sei abrir")
+
+Uma função solta basta. Também é comum um dicionário que liga cada final a
+uma classe.
+[php]
+    class Leitores
+    {
+        public static function para(string $nome): Leitor
+        {
+            if (str_ends_with($nome, ".png")) {
+                return new Imagem();
+            }
+            if (str_ends_with($nome, ".mp3")) {
+                return new Som();
+            }
+            throw new InvalidArgumentException("não sei abrir");
+        }
+    }
+
+Um método static, chamado com ::. O tipo de volta é a interface, e o PHP o
+confere.
+[cpp]
+    std::unique_ptr<Leitor> leitor_para(std::string nome) {
+        if (nome.ends_with(".png")) {
+            return std::make_unique<Imagem>();
+        }
+        if (nome.ends_with(".mp3")) {
+            return std::make_unique<Som>();
+        }
+        throw std::invalid_argument("não sei abrir");
+    }
+
+Devolve um unique_ptr da mãe: ele carrega qualquer filha e deixa claro que
+quem recebe é o dono.

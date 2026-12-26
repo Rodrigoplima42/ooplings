@@ -1,0 +1,52 @@
+Quem quer outro valor recebe outro objeto. Cada linguagem tem uma forma
+curta de proibir a mudança.
+[java]
+    record Dinheiro(int reais) {
+        Dinheiro somar(int valor) {
+            return new Dinheiro(reais + valor);
+        }
+
+O record já nasce imutável, e o dado é lido com parênteses: salario.reais().
+[csharp]
+    record Dinheiro(int Reais)
+    {
+        public Dinheiro Somar(int valor)
+        {
+            return this with { Reais = Reais + valor };
+        }
+
+O record também, e o with cria uma cópia trocando só um pedaço. É a forma
+mais curta quando há muitos dados.
+[python]
+    @dataclass(frozen=True)
+    class Dinheiro:
+        reais: int
+        def somar(self, valor):
+            return Dinheiro(self.reais + valor)
+
+O frozen=True avisa com um erro, só com o programa rodando. O replace(), de
+dataclasses, faz o papel do with.
+[php]
+    final readonly class Dinheiro
+    {
+        public function __construct(public int $reais)
+        {
+        }
+        public function somar(int $valor): Dinheiro
+        {
+            return new Dinheiro($this->reais + $valor);
+        }
+
+O readonly vale para a classe toda, e o final impede uma filha de mudar
+isso. O erro só aparece com o programa rodando.
+[cpp]
+    class Dinheiro {
+    public:
+        const int reais;
+        Dinheiro(int reais) : reais(reais) {}
+        Dinheiro somar(int valor) const {
+            return Dinheiro(reais + valor);
+        }
+
+Cada dado leva const e só pode ser preenchido na lista depois dos dois
+pontos. O const no fim do método promete que ele não muda nada.

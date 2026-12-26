@@ -1,0 +1,41 @@
+[[regra]]
+linguagens = ["java"]
+proibe = '\binstanceof\b|\bgetClass\b|\.nome\s*\.\s*equals\b'
+mensagem = """
+O laço não deve perguntar que animal é aquele. Deixe cada classe responder
+por si, no próprio som()."""
+
+[[regra]]
+linguagens = ["csharp"]
+proibe = '\b(is|as)\s+(not\s+)?(Gato|Cao|Peixe)\b|\bGetType\b|\bNome\s*==|\bnew\s+string\s+Som\b'
+mensagem = """
+O laço não deve perguntar que animal é aquele. Deixe cada classe responder
+por si, no próprio Som()."""
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\bisinstance\b|\btype\(|__class__|\bnome\s*=='
+mensagem = """
+O laço não deve perguntar que animal é aquele. Deixe cada classe responder
+por si, no próprio som()."""
+
+[[regra]]
+linguagens = ["php"]
+proibe = '\binstanceof\b|\bget_class\b|::class\b|->nome\s*==='
+mensagem = """
+O laço não deve perguntar que animal é aquele. Deixe cada classe responder
+por si, no próprio som()."""
+
+[[regra]]
+linguagens = ["cpp"]
+proibe = '\bdynamic_cast\b|\btypeid\b|->nome\s*=='
+mensagem = """
+O laço não deve perguntar que animal é aquele. Deixe cada classe responder
+por si, no próprio som()."""
+
+[[regra]]
+linguagens = ["java"]
+exige = '@Override[\s\S]*@Override'
+mensagem = """
+Funciona, mas falta o @Override em cima dos dois métodos. Sem ele, um erro de
+digitação no nome passaria despercebido, como o que havia no gato."""

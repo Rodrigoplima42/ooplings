@@ -1,0 +1,31 @@
+O canal nunca escreve o nome de ninguém. Ele percorre a lista e dá o mesmo
+aviso a cada um.
+~
+[java]
+private List<Inscrito> inscritos = new ArrayList<>(); Em inscrever,
+inscritos.add(novo);
+[csharp]
+private List<IInscrito> inscritos = []; Em Inscrever, inscritos.Add(novo);
+[python]
+No __init__, self.__inscritos = [] e, em inscrever,
+self.__inscritos.append(novo)
+[php]
+private array $inscritos = []; Em inscrever, $this->inscritos[] = $novo;
+[cpp]
+Em private:, std::vector<Inscrito*> inscritos; Em inscrever,
+inscritos.push_back(&novo); O & dá o endereço: a pessoa não é copiada.
+~
+[java]
+Em publicar: for (Inscrito inscrito : inscritos) { inscrito.avisar(video); }
+[csharp]
+Em Publicar: foreach (IInscrito inscrito in inscritos) {
+inscrito.Avisar(video); }
+[python]
+Em publicar: for inscrito in self.__inscritos: e, embaixo,
+inscrito.avisar(video)
+[php]
+Em publicar: foreach ($this->inscritos as $inscrito) {
+$inscrito->avisar($video); }
+[cpp]
+Em publicar: for (Inscrito* inscrito : inscritos) { inscrito->avisar(video);
+}

@@ -1,0 +1,61 @@
+O laço é o mesmo nas cinco. O que muda é se a troca do método da mãe já vem
+permitida ou se precisa ser combinada.
+[java]
+    String som() {
+        return "(silêncio)";
+    }
+    ...
+    @Override
+    String som() {
+        return "miau";
+    }
+
+A troca é o normal: basta repetir o nome. O @Override é opcional e só serve
+para o compilador conferir.
+[csharp]
+    public virtual string Som()
+    {
+        return "(silêncio)";
+    }
+    ...
+    public override string Som()
+    {
+        return "miau";
+    }
+
+A troca é a exceção: a mãe permite com virtual, e a filha confirma com
+override. Aqui as duas palavras são obrigatórias, e não um enfeite.
+[python]
+    def som(self):
+        return "(silêncio)"
+    ...
+    def som(self):
+        return "miau"
+
+A troca é o normal, e nenhuma palavra a marca. Os bichos nem precisariam ter
+a mesma mãe: para o laço, basta que cada um tenha som().
+[php]
+    public function som(): string
+    {
+        return "(silêncio)";
+    }
+    ...
+    #[\Override]
+    public function som(): string
+    {
+        return "miau";
+    }
+
+Como em Java: a troca é o normal, e o #[\Override] é opcional. Mas quem
+confere é o próprio PHP, ao carregar o arquivo.
+[cpp]
+    virtual std::string som() {
+        return "(silêncio)";
+    }
+    ...
+    std::string som() override {
+        return "miau";
+    }
+
+A mãe precisa permitir com virtual, e o override é só conferência. E a lista
+guarda ponteiros: com os objetos em si, cada bicho viraria um Animal.

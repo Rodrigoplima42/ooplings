@@ -1,0 +1,108 @@
+Objeto como texto
+Quase todo objeto acaba impresso alguma vez, nem que seja para procurar um
+defeito. Dizer uma vez só, na classe, como ele fica em texto evita repetir a
+mesma montagem em cada lugar que o mostra.
+
+O método devolve o texto em vez de imprimir. Assim ele também serve para um
+arquivo, uma janela ou uma mensagem de erro.
+
+[java]
+    class Placa {
+        String letras = "ABC";
+        int numero = 1234;
+
+        @Override
+        public String toString() {
+            return letras + "-" + numero;
+        }
+    }
+
+    new Placa()                       // "ABC-1234"
+    "vi " + new Placa()               // "vi ABC-1234"
+    List.of(new Placa()).toString()   // "[ABC-1234]"
+
+Uma lista chama o toString() de cada item. Um record já vem com um pronto.
+
+Onde se erra: o método precisa ser public, porque o de Object é. Sem isso, o
+Java diz que o acesso ficou mais fraco.
+[csharp]
+    class Placa
+    {
+        public string Letras = "ABC";
+        public int Numero = 1234;
+
+        public override string ToString() => $"{Letras}-{Numero}";
+    }
+
+    new Placa()           // "ABC-1234"
+    $"vi {new Placa()}"   // "vi ABC-1234"
+
+O => é um atalho para um método que só devolve um valor. Um record já vem
+com um ToString pronto.
+
+Onde se erra: imprimir uma lista não mostra os itens, só o nome do tipo
+dela. Junte-os antes, com string.Join(", ", lista).
+[python]
+O __str__ é para quem usa o programa, e o __repr__, para quem o escreve. Uma
+lista usa o __repr__ dos itens.
+
+    class Placa:
+        def __init__(self, numero):
+            self.numero = numero
+
+        def __str__(self):
+            return f"ABC-{self.numero}"
+
+        def __repr__(self):
+            return f"Placa({self.numero})"
+
+    str(Placa(1234))   # "ABC-1234"
+    [Placa(1234)]      # "[Placa(1234)]"
+
+Se só houver o __repr__, ele também faz o papel do __str__. O contrário não
+vale.
+
+Onde se erra: imprimir lá dentro em vez de devolver. O método devolve None,
+e o Python reclama que esperava um texto.
+[php]
+    class Placa
+    {
+        public string $letras = "ABC";
+        public int $numero = 1234;
+
+        public function __toString(): string
+        {
+            return "$this->letras-$this->numero";
+        }
+    }
+
+    (string) new Placa()   // "ABC-1234"
+    "vi " . new Placa()    // "vi ABC-1234"
+
+Sem o método, usar o objeto como texto é um erro. Para só espiar os dados,
+há var_dump($objeto).
+
+Onde se erra: chamar um método dentro de um texto sem as chaves. Ele só
+funciona em "{$this->duracao()}".
+[cpp]
+O operador fica fora da classe, porque quem está à esquerda do << é o cout,
+e não o seu objeto.
+
+    class Placa {
+    public:
+        std::string letras = "ABC";
+        int numero = 1234;
+    };
+
+    std::ostream& operator<<(std::ostream& saida, const Placa& p) {
+        return saida << p.letras << "-" << p.numero;
+    }
+
+    Placa()   // "ABC-1234"
+
+Ele devolve a saída para dar para encadear: é por isso que cout << a << b
+funciona. Se precisar dos dados privados, a classe pode declará-lo como
+friend.
+
+Onde se erra: escrever em std::cout lá dentro, e não no parâmetro. Aí ele
+não serve para um arquivo.

@@ -1,0 +1,115 @@
+Código pronto para várias classes
+Às vezes duas classes sem parentesco precisam do mesmo método. Inventar uma
+mãe para as duas criaria uma família que não existe. Cada linguagem tem um
+jeito de dar o código sem dar o parentesco.
+
+O truque é o método compartilhado depender só do combinado. Ele chama nota()
+e não quer saber de quem é.
+
+[java]
+Um método default tem corpo e fica na interface:
+
+    interface Falante {
+        String nome();
+
+        default String oi() { return "oi, sou " + nome(); }
+    }
+
+    class Robo implements Falante {
+        public String nome() { return "R2"; }
+    }
+
+    new Robo().oi()   // "oi, sou R2"
+
+A classe pode trocá-lo pelo seu, como em uma herança. Mas a interface não
+pode ter dados, só métodos.
+
+Onde se erra: implementar duas interfaces com um default de mesmo nome. O
+Java não escolhe: a classe precisa escrever o seu.
+[csharp]
+Um método de interface pode ter corpo:
+
+    interface IFalante
+    {
+        string Nome();
+
+        string Oi() => $"oi, sou {Nome()}";
+    }
+
+    class Robo : IFalante
+    {
+        public string Nome() => "R2";
+    }
+
+    IFalante robo = new Robo();
+    robo.Oi()          // "oi, sou R2"
+    new Robo().Oi()    // não compila
+
+Onde se erra: a classe não recebe o método. Ele só existe para quem olha o
+objeto pela interface, então o tipo da variável precisa ser ela.
+[python]
+Uma classe pequena, feita só para ser somada a outras, se chama mixin:
+
+    class Falante:
+        def oi(self):
+            return f"oi, sou {self.nome()}"
+
+    class Robo(Falante):
+        def nome(self):
+            return "R2"
+
+    Robo().oi()       # "oi, sou R2"
+    Falante().oi()    # AttributeError
+
+Sozinha, ela não serve para nada: falta o nome(). E pode ser somada a uma
+mãe de verdade, em class Robo(Falante, Maquina).
+
+Onde se erra: pôr a mixin depois da mãe na lista. Se a mãe tiver um método
+de mesmo nome, é o dela que vale.
+[php]
+Um trait é um pedaço de classe, que o PHP copia para dentro de quem o usa:
+
+    trait Falante
+    {
+        public function oi(): string
+        {
+            return "oi, sou {$this->nome()}";
+        }
+    }
+
+    class Robo
+    {
+        use Falante;
+
+        public function nome(): string { return "R2"; }
+    }
+
+    (new Robo())->oi()   // "oi, sou R2"
+
+Um trait pode ter dados, e uma classe pode usar vários.
+
+Onde se erra: um trait não é um tipo. $robo instanceof Falante dá false. Se
+isso importa, crie também uma interface.
+[cpp]
+Uma classe abstrata pode ter métodos prontos ao lado dos = 0. Como o C++
+aceita várias mães, ela serve de peça:
+
+    class Falante {
+    public:
+        virtual std::string nome() const = 0;
+
+        std::string oi() const { return "oi, sou " + nome(); }
+    };
+
+    class Robo : public Falante {
+    public:
+        std::string nome() const override { return "R2"; }
+    };
+
+    Robo().oi()   // "oi, sou R2"
+
+O método pronto não precisa de virtual, a não ser que as filhas possam
+trocá-lo.
+
+Onde se erra: herdar duas vezes da mesma avó, por caminhos diferentes. O
+objeto fica com duas cópias dela, a não ser com herança virtual.

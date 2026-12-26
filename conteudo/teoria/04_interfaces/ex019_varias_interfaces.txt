@@ -1,0 +1,110 @@
+Várias interfaces
+Cada parte do programa vê do objeto só o que lhe interessa. O lago só quer
+saber se ele nada, e o muro, se ele voa. O pato é o mesmo, visto por dois
+lados.
+
+Combinados pequenos se juntam como a classe precisar. Um só, enorme,
+obrigaria o peixe a dizer algo sobre voar.
+
+[java]
+    interface Cantor { String cantar(); }
+    interface Ator { String atuar(); }
+
+    class Artista implements Cantor, Ator {
+        public String cantar() { return "lá lá"; }
+        public String atuar() { return "oh!"; }
+    }
+
+    Artista ana = new Artista();
+    Cantor voz = ana;
+    voz.cantar()   // "lá lá"
+    voz.atuar()    // não compila
+
+O objeto sabe atuar, mas a variável voz só conhece o lado de cantor.
+
+Se houver uma mãe, ela vem antes: class A extends B implements C, D.
+
+Onde se erra: tentar extends com duas classes. Mãe é uma só, e interfaces,
+quantas quiser.
+[csharp]
+    interface ICantor { string Cantar(); }
+    interface IAtor { string Atuar(); }
+
+    class Artista : ICantor, IAtor
+    {
+        public string Cantar() => "lá lá";
+        public string Atuar() => "oh!";
+    }
+
+    var ana = new Artista();
+    ICantor voz = ana;
+    voz.Cantar()   // "lá lá"
+    voz.Atuar()    // não compila
+
+O objeto sabe atuar, mas a variável voz só conhece o lado de cantor.
+
+Onde se erra: na lista depois dos dois pontos cabe uma classe só, e ela tem
+de ser a primeira. O resto são interfaces.
+[python]
+    class Cantor:
+        def cantar(self):
+            return "lá lá"
+
+    class Ator:
+        def atuar(self):
+            return "oh!"
+
+    class Artista(Cantor, Ator):
+        """Sabe as duas coisas."""
+
+    ana = Artista()
+    ana.cantar()            # "lá lá"
+    ana.atuar()             # "oh!"
+    isinstance(ana, Ator)   # True
+
+Aqui são mães de verdade, com código dentro, e não só promessas.
+
+Onde se erra: se as duas mães têm um método com o mesmo nome, vale o da
+primeira da lista, sem aviso.
+[php]
+    interface Cantor { public function cantar(): string; }
+    interface Ator { public function atuar(): string; }
+
+    class Artista implements Cantor, Ator
+    {
+        public function cantar(): string { return "lá lá"; }
+        public function atuar(): string { return "oh!"; }
+    }
+
+    $ana = new Artista();
+    $ana->cantar()           // "lá lá"
+    $ana instanceof Ator     // true
+
+Um parâmetro pode exigir os dois lados: function show(Cantor&Ator $a).
+
+Onde se erra: tentar extends com duas classes. Mãe é uma só, e interfaces,
+quantas quiser.
+[cpp]
+    class Cantor {
+    public:
+        virtual std::string cantar() = 0;
+    };
+
+    class Ator {
+    public:
+        virtual std::string atuar() = 0;
+    };
+
+    class Artista : public Cantor, public Ator {
+    public:
+        std::string cantar() override { return "lá lá"; }
+        std::string atuar() override { return "oh!"; }
+    };
+
+    Artista ana;
+    Cantor& voz = ana;
+    voz.cantar()   // "lá lá"
+    voz.atuar()    // não compila
+
+Onde se erra: esquecer o segundo public. Em class A : public B, C, a herança
+de C fica private.

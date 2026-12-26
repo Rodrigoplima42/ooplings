@@ -1,0 +1,131 @@
+L: a filha no lugar da mãe
+O L vem de Barbara Liskov, que descreveu a ideia em 1987. Quem recebe uma
+mãe não sabe qual filha chegou, então confia no que a mãe promete. A filha
+pode fazer de outro jeito, mas não pode exigir mais, entregar menos nem
+lançar erros que a mãe não lança.
+
+O exemplo mais famoso é o do quadrado, que na matemática é um retângulo:
+
+[java]
+    class Retangulo {
+        protected int largura = 2, altura = 3;
+        void alargar(int l) { largura = l; }
+        int area() { return largura * altura; }
+    }
+
+    class Quadrado extends Retangulo {
+        @Override
+        void alargar(int l) { largura = l; altura = l; }
+    }
+
+    int areaCom10(Retangulo r) { r.alargar(10); return r.area(); }
+
+    areaCom10(new Retangulo())   // 30
+    areaCom10(new Quadrado())    // 100
+
+A mãe só mudava a largura. No código, este quadrado não serve de retângulo:
+melhor seriam duas classes com area(), sem herança entre elas.
+
+Onde se erra: achar que compilar basta. O Java confere nomes e tipos, e não
+o que o método prometeu.
+[csharp]
+    class Retangulo
+    {
+        protected int largura = 2, altura = 3;
+        public virtual void Alargar(int l) => largura = l;
+        public int Area() => largura * altura;
+    }
+
+    class Quadrado : Retangulo
+    {
+        public override void Alargar(int l) => largura = altura = l;
+    }
+
+    int AreaCom10(Retangulo r) { r.Alargar(10); return r.Area(); }
+
+    AreaCom10(new Retangulo())   // 30
+    AreaCom10(new Quadrado())    // 100
+
+A mãe só mudava a largura. No código, este quadrado não serve de retângulo:
+melhor seriam duas classes com Area(), sem herança entre elas.
+
+Onde se erra: achar que compilar basta. O C# confere nomes e tipos, e não o
+que o método prometeu.
+[python]
+    class Retangulo:
+        def __init__(self):
+            self.largura, self.altura = 2, 3
+
+        def alargar(self, l):
+            self.largura = l
+
+        def area(self):
+            return self.largura * self.altura
+
+    class Quadrado(Retangulo):
+        def alargar(self, l):
+            self.largura = self.altura = l
+
+    def area_com_10(r):
+        r.alargar(10)
+        return r.area()
+
+    area_com_10(Retangulo())   # 30
+    area_com_10(Quadrado())    # 100
+
+A mãe só mudava a largura. No código, este quadrado não serve de retângulo.
+
+Onde se erra: trocar um método pedindo mais parâmetros que a mãe. O Python
+aceita, e quem chama como antes recebe um TypeError.
+[php]
+    class Retangulo
+    {
+        protected int $largura = 2;
+        protected int $altura = 3;
+        public function alargar(int $l) { $this->largura = $l; }
+        public function area() { return $this->largura * $this->altura; }
+    }
+
+    class Quadrado extends Retangulo
+    {
+        public function alargar(int $l)
+        {
+            $this->largura = $this->altura = $l;
+        }
+    }
+
+    function areaCom10(Retangulo $r) { $r->alargar(10); return $r->area(); }
+
+    areaCom10(new Retangulo())   // 30
+    areaCom10(new Quadrado())    // 100
+
+A mãe só mudava a largura. Este quadrado não serve de retângulo.
+
+Onde se erra: achar que rodar basta. O PHP confere os tipos do método
+trocado, e não o que ele prometeu.
+[cpp]
+    class Retangulo {
+    public:
+        virtual void alargar(int l) { largura = l; }
+        int area() const { return largura * altura; }
+
+    protected:
+        int largura = 2, altura = 3;
+    };
+
+    class Quadrado : public Retangulo {
+    public:
+        void alargar(int l) override { largura = altura = l; }
+    };
+
+    int area_com_10(Retangulo& r) { r.alargar(10); return r.area(); }
+
+    Retangulo r;
+    Quadrado q;
+    area_com_10(r)   // 30
+    area_com_10(q)   // 100
+
+A mãe só mudava a largura. Este quadrado não serve de retângulo.
+
+Onde se erra: achar que compilar basta. O C++ confere nomes e tipos, e não o
+que o método prometeu.

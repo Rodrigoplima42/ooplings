@@ -1,0 +1,53 @@
+A mesma promessa nas cinco: se o objeto existe, a hora é boa. Muda só o nome
+do erro de "valor que não serve".
+[java]
+    Horario(int hora) {
+        if (hora < 0 || hora > 23) {
+            throw new IllegalArgumentException("não existe a hora " + hora);
+        }
+        this.hora = hora;
+    }
+
+IllegalArgumentException é do tipo que não precisa ser anunciado com throws.
+A mensagem sai com getMessage().
+[csharp]
+    public Horario(int hora)
+    {
+        if (hora < 0 || hora > 23)
+        {
+            throw new ArgumentException($"não existe a hora {hora}");
+        }
+        this.hora = hora;
+    }
+
+A mensagem é uma propriedade, Message, sem parênteses. Para números fora da
+faixa há também ArgumentOutOfRangeException.
+[python]
+    def __init__(self, hora):
+        if hora < 0 or hora > 23:
+            raise ValueError(f"não existe a hora {hora}")
+        self.__hora = hora
+
+É raise, e não throw. O próprio erro, ao ser impresso, já mostra a mensagem.
+[php]
+    public function __construct(int $hora)
+    {
+        if ($hora < 0 || $hora > 23) {
+            throw new InvalidArgumentException("não existe a hora $hora");
+        }
+        $this->hora = $hora;
+    }
+
+InvalidArgumentException vem pronta com o PHP, e a mensagem sai com
+getMessage().
+[cpp]
+    Horario(int hora) {
+        if (hora < 0 || hora > 23) {
+            std::string texto = std::to_string(hora);
+            throw std::invalid_argument("não existe a hora " + texto);
+        }
+        this->hora = hora;
+    }
+
+O erro vem de stdexcept, e a mensagem sai com what(). Não há new depois do
+throw: lança-se o próprio objeto.

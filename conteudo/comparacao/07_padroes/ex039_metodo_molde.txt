@@ -1,0 +1,115 @@
+A receita fica na mãe, e o buraco é um método abstrato. O que muda é como se
+impede a filha de mexer na ordem.
+[java]
+    abstract class Bebida {
+        final String preparar() {
+            return "ferver, " + meio() + ", servir";
+        }
+        protected abstract String meio();
+    }
+    class Cafe extends Bebida {
+        @Override
+        protected String meio() {
+            return "coar";
+        }
+    }
+    class Cha extends Bebida {
+        @Override
+        protected String meio() {
+            return "esperar";
+        }
+    }
+
+Todo método pode ser trocado, então a receita leva final. O protected
+esconde o passo de quem está de fora.
+[csharp]
+    abstract class Bebida
+    {
+        public string Preparar()
+        {
+            return $"ferver, {Meio()}, servir";
+        }
+        protected abstract string Meio();
+    }
+    class Cafe : Bebida
+    {
+        protected override string Meio()
+        {
+            return "coar";
+        }
+    }
+    class Cha : Bebida
+    {
+        protected override string Meio()
+        {
+            return "esperar";
+        }
+    }
+
+Sem virtual, o método já não pode ser trocado. Só o que foi marcado muda.
+[python]
+    class Bebida(ABC):
+        def preparar(self):
+            return f"ferver, {self.meio()}, servir"
+        @abstractmethod
+        def meio(self):
+            pass
+    class Cafe(Bebida):
+        def meio(self):
+            return "coar"
+    class Cha(Bebida):
+        def meio(self):
+            return "esperar"
+
+Nada impede uma filha de trocar preparar. Fica como combinado.
+[php]
+    abstract class Bebida
+    {
+        final public function preparar(): string
+        {
+            return "ferver, {$this->meio()}, servir";
+        }
+        abstract protected function meio(): string;
+    }
+    class Cafe extends Bebida
+    {
+        protected function meio(): string
+        {
+            return "coar";
+        }
+    }
+    class Cha extends Bebida
+    {
+        protected function meio(): string
+        {
+            return "esperar";
+        }
+    }
+
+Como em Java: o final segura a receita, e o abstract protected abre o
+buraco.
+[cpp]
+    class Bebida {
+    public:
+        virtual ~Bebida() = default;
+        std::string preparar() const {
+            return "ferver, " + meio() + ", servir";
+        }
+    protected:
+        virtual std::string meio() const = 0;
+    };
+    class Cafe : public Bebida {
+    protected:
+        std::string meio() const override {
+            return "coar";
+        }
+    };
+    class Cha : public Bebida {
+    protected:
+        std::string meio() const override {
+            return "esperar";
+        }
+    };
+
+Sem virtual, a receita fica fixa. O passo pode até ser private na mãe: a
+filha consegue escrevê-lo, mas não chamar o da mãe.

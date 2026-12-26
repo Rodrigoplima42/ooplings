@@ -1,0 +1,20 @@
+O salário não pode mudar: ele aparece na saída com 100, depois do bônus.
+Quem vale 150 é outro objeto.
+~
+O método não precisa mudar nada. Ele só precisa criar um Dinheiro com o
+valor somado e devolvê-lo.
+~
+[java]
+return new Dinheiro(reais + valor);
+[csharp]
+return new Dinheiro(Reais + valor); ou, à moda dos records, return this with
+{ Reais = Reais + valor };
+[python]
+return Dinheiro(self.reais + valor)
+[php]
+return new Dinheiro($this->reais + $valor);
+[cpp]
+return Dinheiro(reais + valor);
+~
+O outro método é igual, com menos no lugar de mais. No programa, chame-o no
+valor com bônus.

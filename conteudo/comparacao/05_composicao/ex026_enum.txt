@@ -1,0 +1,96 @@
+A lista fechada é igual nas cinco. O que muda é se o enum é um objeto de
+verdade ou só um número com nome.
+[java]
+    enum Tamanho {
+        PEQUENO, MEDIO, GRANDE;
+        int preco() {
+            return switch (this) {
+                case PEQUENO -> 5;
+                case MEDIO -> 7;
+                case GRANDE -> 9;
+            };
+        }
+        boolean temBrinde() {
+            return this == GRANDE;
+        }
+    }
+
+É uma classe com os objetos contados, com métodos, dados e construtor. O
+switch sem default é conferido pelo compilador.
+[csharp]
+    enum Tamanho { Pequeno, Medio, Grande }
+    static class RegrasDoTamanho
+    {
+        public static int Preco(this Tamanho tamanho)
+        {
+            return tamanho switch
+            {
+                Tamanho.Pequeno => 5,
+                Tamanho.Medio => 7,
+                Tamanho.Grande => 9,
+            };
+        }
+        public static bool TemBrinde(this Tamanho tamanho)
+        {
+            return tamanho == Tamanho.Grande;
+        }
+    }
+
+É um número com nome. Os métodos ficam de fora, como extensões, mas são
+chamados como se fossem dele.
+[python]
+    class Tamanho(Enum):
+        PEQUENO = "pequeno"
+        MEDIO = "médio"
+        GRANDE = "grande"
+        def preco(self):
+            match self:
+                case Tamanho.PEQUENO:
+                    return 5
+                case Tamanho.MEDIO:
+                    return 7
+                case Tamanho.GRANDE:
+                    return 9
+        def tem_brinde(self):
+            return self is Tamanho.GRANDE
+
+É uma classe com os objetos contados. Nada confere o match: um caso
+esquecido só aparece como None.
+[php]
+    enum Tamanho
+    {
+        case Pequeno;
+        case Medio;
+        case Grande;
+        public function preco(): int
+        {
+            return match ($this) {
+                Tamanho::Pequeno => 5,
+                Tamanho::Medio => 7,
+                Tamanho::Grande => 9,
+            };
+        }
+        public function temBrinde(): bool
+        {
+            return $this === Tamanho::Grande;
+        }
+    }
+
+É um objeto e tem métodos, mas não pode guardar dados. O match reclama de um
+caso esquecido, com o programa rodando.
+[cpp]
+    enum class Tamanho { pequeno, medio, grande };
+    int preco(Tamanho tamanho) {
+        switch (tamanho) {
+            case Tamanho::pequeno: return 5;
+            case Tamanho::medio: return 7;
+            case Tamanho::grande: return 9;
+        }
+        throw std::logic_error("tamanho que não existe");
+    }
+    bool tem_brinde(Tamanho tamanho) {
+        return tamanho == Tamanho::grande;
+    }
+
+É um número com nome, e o que ele sabe são funções. O g++ avisa de um caso
+esquecido no switch, e aqui esse aviso reprova.

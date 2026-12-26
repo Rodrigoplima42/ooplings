@@ -1,0 +1,6 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'this\([^)]*\)[\s\S]*this\([^)]*\)'
+mensagem = """
+Os dois construtores novos devem chamar outro, com this(...). Assim, guardar os
+dados continua sendo trabalho de um lugar só."""

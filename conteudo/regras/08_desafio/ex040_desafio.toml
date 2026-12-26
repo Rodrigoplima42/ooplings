@@ -1,0 +1,29 @@
+[[regra]]
+linguagens = ["java", "csharp", "php"]
+exige = 'abstract\s+class\s+Item\b'
+mensagem = "Item não deveria poder ser criado sozinho. Faça dele uma classe abstrata."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Item\s*\(\s*(abc\.)?ABC\s*\)[\s\S]*?@(abc\.)?abstractmethod'
+mensagem = "Item não deveria poder ser criado sozinho. Faça dele uma classe abstrata."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'virtual\s+int\s+prazo\s*\([^)]*\)[^;{]*=\s*0'
+mensagem = "Item não deveria poder ser criado sozinho. Deixe prazo sem corpo, com = 0."
+
+[[regra]]
+linguagens = ["java", "php"]
+exige = 'class\s+Item\b(?:(?!\bclass\s)[\s\S])*?\bprivate\b[\s\S]*class\s+Biblioteca\b[\s\S]*?\bprivate\b|class\s+Biblioteca\b[\s\S]*?\bprivate\b[\s\S]*class\s+Item\b[\s\S]*?\bprivate\b'
+mensagem = "Os dados de Item e de Biblioteca devem ser private."
+
+[[regra]]
+linguagens = ["csharp"]
+proibe = '\bpublic\s+(string|bool|List<Item>|IList<Item>)\s+\w+\s*(;|=[^>]|\{[^}]*(?<!private\s)\bset\s*;)'
+mensagem = "Os dados de Item e de Biblioteca devem ser private."
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\bself\.[a-z]\w*\s*=(?!=)'
+mensagem = "Os dados de Item e de Biblioteca devem começar com dois sublinhados."

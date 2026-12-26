@@ -1,0 +1,83 @@
+O desenho é igual em todas: um objeto que cumpre a promessa e guarda outro
+que também a cumpre.
+[java]
+    class ComChocolate implements Bebida {
+        private Bebida bebida;
+        ComChocolate(Bebida bebida) {
+            this.bebida = bebida;
+        }
+        @Override
+        public String nome() {
+            return bebida.nome() + " + chocolate";
+        }
+        @Override
+        public int preco() {
+            return bebida.preco() + 3;
+        }
+    }
+
+Os embrulhos cabem em uma linha, um new dentro do outro. A própria
+biblioteca do Java usa muito isso.
+[csharp]
+    class ComChocolate : IBebida
+    {
+        private IBebida bebida;
+        public ComChocolate(IBebida bebida)
+        {
+            this.bebida = bebida;
+        }
+        public string Nome()
+        {
+            return bebida.Nome() + " + chocolate";
+        }
+        public int Preco()
+        {
+            return bebida.Preco() + 3;
+        }
+    }
+
+Como em Java. Com construtor primário, a variável e o construtor sumiriam.
+[python]
+    class ComChocolate:
+        def __init__(self, bebida):
+            self.__bebida = bebida
+        def nome(self):
+            return self.__bebida.nome() + " + chocolate"
+        def preco(self):
+            return self.__bebida.preco() + 3
+
+Sem interface: basta ter os mesmos métodos. O @ em cima das funções é a
+versão da linguagem para esta ideia.
+[php]
+    class ComChocolate implements Bebida
+    {
+        public function __construct(private Bebida $bebida)
+        {
+        }
+        public function nome(): string
+        {
+            return $this->bebida->nome() . " + chocolate";
+        }
+        public function preco(): int
+        {
+            return $this->bebida->preco() + 3;
+        }
+    }
+
+O private no construtor deixa o decorador bem curto.
+[cpp]
+    class ComChocolate : public Bebida {
+    public:
+        ComChocolate(const Bebida& bebida) : bebida(bebida) {}
+        std::string nome() const override {
+            return bebida.nome() + " + chocolate";
+        }
+        int preco() const override {
+            return bebida.preco() + 3;
+        }
+    private:
+        const Bebida& bebida;
+    };
+
+Guarda-se uma referência, então cada bebida precisa ser uma variável que
+dure até o fim.

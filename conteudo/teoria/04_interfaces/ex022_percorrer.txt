@@ -1,0 +1,106 @@
+Percorrer um objeto
+O laço que percorre uma lista não foi feito só para listas. Ele segue um
+combinado: pede ao objeto um iterador, que entrega um item de cada vez e
+avisa quando acabou.
+
+Assim a classe deixa ver os itens sem entregar a lista, que alguém poderia
+mudar. E os itens nem precisam estar guardados: podem ser criados na hora.
+
+[java]
+O Iterable tem um método, iterator(), e o Iterator tem dois, hasNext() e
+next():
+
+    class Contagem implements Iterable<Integer> {
+        @Override
+        public Iterator<Integer> iterator() {
+            return List.of(3, 2, 1).iterator();
+        }
+    }
+
+    Iterator<Integer> i = new Contagem().iterator();
+    i.next()      // 3
+    i.next()      // 2
+    i.hasNext()   // true
+
+O for (int n : contagem) faz essas chamadas por você.
+
+Onde se erra: tirar um item da lista enquanto o laço a percorre. O Java
+percebe e lança ConcurrentModificationException.
+[csharp]
+Com yield return, o método entrega um item, espera ser chamado de novo e
+continua de onde parou:
+
+    class Contagem
+    {
+        public IEnumerator<int> GetEnumerator()
+        {
+            yield return 3;
+            yield return 2;
+        }
+    }
+
+    var i = new Contagem().GetEnumerator();
+    i.MoveNext()   // true
+    i.Current      // 3
+
+O foreach só exige que o GetEnumerator exista. Cumprir IEnumerable dá também
+Where, Select, Count e o resto do LINQ.
+
+Onde se erra: mudar uma lista dentro do foreach que a percorre. O C# lança
+InvalidOperationException.
+[python]
+Com yield, o método entrega um item, espera ser chamado de novo e continua
+de onde parou:
+
+    class Contagem:
+        def __iter__(self):
+            yield 3
+            yield 2
+
+    list(Contagem())    # [3, 2]
+    sum(Contagem())     # 5
+    3 in Contagem()     # True
+
+Quem tem __iter__ funciona no for, no list, no sum, no in e em tudo o mais
+que percorre.
+
+Onde se erra: devolver a própria lista em __iter__. Ele precisa devolver
+quem a percorre, e por isso o iter(...) em volta.
+[php]
+Com yield, o método entrega um item, espera ser chamado de novo e continua
+de onde parou:
+
+    class Contagem implements IteratorAggregate
+    {
+        public function getIterator(): Generator
+        {
+            yield 3;
+            yield 2;
+        }
+    }
+
+    iterator_to_array(new Contagem())   // [3,2]
+
+Onde se erra: sem a interface, o foreach não reclama. Ele percorre as
+propriedades public do objeto e, se não houver nenhuma, não faz nada.
+[cpp]
+O for (x : objeto) é um atalho: chama begin() e end() e vai de um até o
+outro.
+
+    class Contagem {
+        std::vector<int> itens = {3, 2, 1};
+
+    public:
+        auto begin() const { return itens.begin(); }
+        auto end() const { return itens.end(); }
+    };
+
+    Contagem c;
+    *c.begin()                              // 3
+    std::distance(c.begin(), c.end())       // 3
+
+O end() aponta para depois do último, onde não há nada: serve só para saber
+quando parar.
+
+Onde se erra: sem o const no fim dos dois, um objeto const não pode ser
+percorrido.

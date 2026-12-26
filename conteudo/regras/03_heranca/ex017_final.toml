@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java"]
+exige = '\bfinal\s+(int\s+nota\(|class\s+Prova\b)'
+mensagem = "O resultado está certo, mas outra prova ainda poderia trocar a conta. Ponha final no nota() de Prova."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = '\bsealed\s+(public\s+)?override\s+int\s+Nota\(|\boverride\s+sealed\b|\bsealed\s+override\b'
+mensagem = "O resultado está certo, mas outra prova ainda poderia trocar a conta. Ponha sealed no Nota() de Prova."
+
+[[regra]]
+linguagens = ["php"]
+exige = '\bfinal\s+(public\s+)?function\s+nota\(|\bpublic\s+final\s+function\s+nota\('
+mensagem = "O resultado está certo, mas outra prova ainda poderia trocar a conta. Ponha final no nota() de Prova."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'nota\(\s*\)\s*(const\s*)?(override\s+)?final\b'
+mensagem = "O resultado está certo, mas outra prova ainda poderia trocar a conta. Ponha final no nota() de Prova."

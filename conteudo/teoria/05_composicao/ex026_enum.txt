@@ -1,0 +1,113 @@
+Enum com comportamento
+Se o tamanho fosse um texto, "medio" sem acento passaria e daria o preço
+errado. Com um enum, um valor que não está na lista nem existe para ser
+usado.
+
+Como a lista é fechada, dá para conferir se todos os casos foram tratados. E
+o que depende do valor fica em um lugar só, em vez de um if em cada canto.
+
+[java]
+Um enum é uma classe com os objetos contados. Pode ter dados, construtor e
+métodos:
+
+    enum Planeta {
+        TERRA(1), MARTE(2);
+
+        private final int luas;
+
+        Planeta(int luas) { this.luas = luas; }
+
+        int luas() { return luas; }
+    }
+
+    Planeta.MARTE.luas()       // 2
+    Planeta.TERRA              // "TERRA"
+    Planeta.values().length    // 2
+
+Dar o dado a cada valor, como aqui, dispensa o switch.
+
+Onde se erra: pôr um default no switch. Com ele, um valor novo cai ali em
+silêncio, e o Java não avisa mais que falta um caso.
+[csharp]
+Um enum é um número com nome, sem métodos. Um método de extensão, com this
+no parâmetro, parece ser dele:
+
+    enum Planeta { Terra, Marte }
+
+    static class Regras
+    {
+        public static int Luas(this Planeta p) =>
+            p == Planeta.Terra ? 1 : 2;
+    }
+
+    Planeta.Marte.Luas()    // 2
+    Planeta.Marte           // "Marte"
+    (int)Planeta.Marte      // 1
+
+O método precisa ser static e estar em uma classe static.
+
+Onde se erra: como é um número, (Planeta)99 funciona e não é nenhum dos
+dois. Ao receber um número de fora, confira com Enum.IsDefined.
+[python]
+Um Enum é uma classe com os objetos contados, e pode ter métodos:
+
+    from enum import Enum
+
+    class Planeta(Enum):
+        TERRA = 1
+        MARTE = 2
+
+        def frase(self):
+            return f"{self.value} lua(s)"
+
+    Planeta.MARTE.frase()   # "2 lua(s)"
+    Planeta.TERRA.name      # "TERRA"
+    len(Planeta)            # 2
+    Planeta(7)              # ValueError
+
+Cada valor tem um name e um value.
+
+Onde se erra: comparar com o que está por dentro. Planeta.TERRA == 1 dá
+False: compare com Planeta.TERRA.
+[php]
+Um enum pode ter métodos e constantes, mas não dados:
+
+    enum Planeta: int
+    {
+        case Terra = 1;
+        case Marte = 2;
+
+        public function frase(): string
+        {
+            return "$this->value lua(s)";
+        }
+    }
+
+    Planeta::Marte->frase()     // "2 lua(s)"
+    Planeta::Terra->name        // "Terra"
+    Planeta::from(2)->name      // "Marte"
+    Planeta::tryFrom(7)         // null
+
+O valor, depois do =, é opcional. Ele serve para guardar o enum fora do
+programa.
+
+Onde se erra: pôr um default no match. Com ele, um valor novo cai ali em
+silêncio, e o erro que avisaria não acontece.
+[cpp]
+Um enum class é um número com nome, sem métodos. O que ele sabe vira uma
+função que o recebe:
+
+    enum class Planeta { terra, marte };
+
+    int luas(Planeta p) {
+        return p == Planeta::terra ? 1 : 2;
+    }
+
+    luas(Planeta::marte)               // 2
+    static_cast<int>(Planeta::marte)   // 1
+    int n = Planeta::terra;            // não compila
+
+Para cada valor ter vários dados, usa-se uma classe com objetos const.
+
+Onde se erra: usar enum sem class. Os nomes ficam soltos, sem o Planeta:: na
+frente, e viram número sem ninguém pedir.

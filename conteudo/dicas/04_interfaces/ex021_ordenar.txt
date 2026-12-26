@@ -1,0 +1,42 @@
+[java]
+Quem ordena não conhece corredores: ele só sabe chamar compareTo em cada
+par.
+[csharp]
+Quem ordena não conhece corredores: ele só sabe chamar CompareTo em cada
+par.
+[python]
+Quem ordena não conhece corredores: ele só sabe usar o < em cada par.
+[php]
+Quem ordena não sabe o que conta em um corredor. O usort recebe uma função
+que responde isso para cada par.
+[cpp]
+Quem ordena não conhece corredores: ele só sabe usar o < em cada par.
+~
+[java]
+O resultado é um número: negativo se este vem antes, zero se empatam,
+positivo se vem depois. O Integer.compare(a, b) já faz isso.
+[csharp]
+O resultado é um número: negativo se este vem antes, zero se empatam,
+positivo se vem depois. O CompareTo de um int já faz isso.
+[python]
+O resultado é um bool: True se este vem antes do outro.
+[php]
+O <=> dá um número: negativo se o da esquerda vem antes, zero se empatam,
+positivo se vem depois.
+[cpp]
+O resultado é um bool: true se este vem antes do outro. O método não muda
+nada, então leva const no fim.
+~
+[java]
+public int compareTo(Corredor outro) { return Integer.compare(tempo,
+outro.tempo); }
+[csharp]
+public int CompareTo(Corredor? outro) { return
+tempo.CompareTo(outro?.tempo); }
+[python]
+def __lt__(self, outro): e, embaixo, return self.tempo < outro.tempo
+[php]
+O método devolve $this->tempo <=> $outro->tempo, e o programa usa
+usort($chegada, fn($a, $b) => $a->comparar($b));
+[cpp]
+bool operator<(const Corredor& outro) const { return tempo < outro.tempo; }

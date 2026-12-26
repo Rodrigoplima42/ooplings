@@ -1,0 +1,66 @@
+Todas aceitam vários combinados. Duas vão além e aceitam também várias mães
+com código.
+[java]
+    class Pato implements Nadador, Voador {
+        @Override
+        public String nadar() {
+            return "o pato nada";
+        }
+        @Override
+        public String voar() {
+            return "o pato voa";
+        }
+    }
+
+Uma mãe só com extends, e quantas interfaces quiser com implements,
+separadas por vírgula.
+[csharp]
+    class Pato : INadador, IVoador
+    {
+        public string Nadar()
+        {
+            return "o pato nada";
+        }
+        public string Voar()
+        {
+            return "o pato voa";
+        }
+    }
+
+A mãe e as interfaces ficam na mesma lista. Se houver mãe, ela vem primeiro.
+[python]
+    class Pato(Nadador, Voador):
+        def nadar(self):
+            return "o pato nada"
+        def voar(self):
+            return "o pato voa"
+
+São mães de verdade, e podem ter código. Se um nome se repete, vale o da
+primeira.
+[php]
+    class Pato implements Nadador, Voador
+    {
+        public function nadar(): string
+        {
+            return "o pato nada";
+        }
+        public function voar(): string
+        {
+            return "o pato voa";
+        }
+    }
+
+Como em Java. Um parâmetro ainda pode exigir dois combinados ao mesmo tempo,
+com &.
+[cpp]
+    class Pato : public Nadador, public Voador {
+    public:
+        std::string nadar() const override {
+            return "o pato nada";
+        }
+        std::string voar() const override {
+            return "o pato voa";
+        }
+    };
+
+Também são mães de verdade, e cada uma leva o próprio public.

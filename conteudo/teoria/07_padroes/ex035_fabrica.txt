@@ -1,0 +1,113 @@
+Fábrica (Factory)
+Escrever new prende o código a uma classe. Se a escolha depende de um texto,
+de um arquivo ou de uma configuração, ela aparece em um lugar só: a fábrica.
+Um tipo novo entra ali, e ninguém mais muda.
+
+Uma fábrica também pode ser só um método estático com um nome claro, no
+lugar de um construtor com parâmetros confusos.
+
+[java]
+    class Angulo {
+        final double graus;
+
+        private Angulo(double graus) { this.graus = graus; }
+
+        static Angulo emGraus(double g) { return new Angulo(g); }
+
+        static Angulo emVoltas(double v) { return new Angulo(v * 360); }
+    }
+
+    Angulo.emVoltas(0.5).graus    // 180.0
+    Angulo.emGraus(90).graus      // 90.0
+    new Angulo(90)                // não compila
+
+Com o construtor private, só se cria pelos nomes. O próprio Java faz assim:
+List.of, LocalDate.of, Optional.empty.
+
+Onde se erra: criar uma fábrica para uma classe só, sem escolha nenhuma.
+Ali, o construtor basta.
+[csharp]
+    class Angulo
+    {
+        public double Graus { get; }
+
+        private Angulo(double graus) => Graus = graus;
+
+        public static Angulo EmGraus(double g) => new Angulo(g);
+
+        public static Angulo EmVoltas(double v) => new Angulo(v * 360);
+    }
+
+    Angulo.EmVoltas(0.5).Graus   // 180
+    Angulo.EmGraus(90).Graus     // 90
+    new Angulo(90)               // não compila
+
+Com o construtor private, só se cria pelos nomes. O próprio .NET faz assim:
+TimeSpan.FromHours(2).
+
+Onde se erra: criar uma fábrica para uma classe só, sem escolha nenhuma.
+Ali, o construtor basta.
+[python]
+    class Angulo:
+        def __init__(self, graus):
+            self.graus = graus
+
+        @classmethod
+        def em_voltas(cls, voltas):
+            return cls(voltas * 360)
+
+    Angulo.em_voltas(0.5).graus    # 180.0
+
+O @classmethod recebe a própria classe em cls. O Python faz assim em
+dict.fromkeys e date.fromisoformat.
+
+Uma classe é um valor, então a escolha pode ser um dicionário:
+
+    formas = {"lista": list, "conjunto": set}
+    formas["lista"]("abc")   # ['a', 'b', 'c']
+
+Onde se erra: guardar no dicionário o objeto já criado. Sem os parênteses,
+guarda-se a classe, e cada chamada cria um novo.
+[php]
+    class Angulo
+    {
+        private function __construct(public readonly float $graus)
+        {
+        }
+
+        public static function emVoltas(float $voltas): static
+        {
+            return new static($voltas * 360);
+        }
+    }
+
+    Angulo::emVoltas(0.5)->graus   // 180
+    new Angulo(90)                 // Error
+
+Com o construtor private, só se cria pelos nomes. O new static cria um
+objeto da classe que foi chamada, mesmo que seja uma filha.
+
+Onde se erra: dar um new com um nome que veio de fora, como new
+$_GET["tipo"]. Quem mandar escolhe a classe. Compare com uma lista fechada.
+[cpp]
+    class Angulo {
+    public:
+        const double graus;
+
+        static Angulo em_graus(double g) { return Angulo(g); }
+
+        static Angulo em_voltas(double v) { return Angulo(v * 360); }
+
+    private:
+        explicit Angulo(double graus) : graus(graus) {}
+    };
+
+    Angulo::em_voltas(0.5).graus   // 180
+    Angulo::em_graus(90).graus     // 90
+    Angulo a(90);                  // não compila
+
+Aqui o objeto volta pronto, sem ponteiro. O unique_ptr só é preciso quando a
+fábrica pode devolver filhas diferentes.
+
+Onde se erra: devolver um ponteiro comum, criado com new. Quem recebe não
+sabe que precisa apagá-lo.

@@ -1,0 +1,32 @@
+O carrinho não precisa saber qual é a promoção. Ele tem um desconto na mão e
+pede que ele faça a conta.
+~
+[java]
+private Desconto desconto = new Nenhum(); Começar com um desconto que não
+faz nada evita perguntar se há um.
+[csharp]
+private IDesconto desconto = new Nenhum(); Começar com um desconto que não
+faz nada evita perguntar se há um.
+[python]
+No __init__: self.__desconto = Nenhum() Começar com um desconto que não faz
+nada evita perguntar se há um.
+[php]
+Declare private Desconto $desconto; e, no construtor, $this->desconto = new
+Nenhum(); Assim não é preciso perguntar se há um.
+[cpp]
+std::unique_ptr<Desconto> desconto = std::make_unique<Nenhum>(); O
+unique_ptr guarda um objeto de qualquer filha e o apaga sozinho.
+~
+[java]
+Em usar, desconto = novo; e, em total, return desconto.aplicar(preco);
+[csharp]
+Em Usar, desconto = novo; e, em Total, return desconto.Aplicar(preco);
+[python]
+Em usar, self.__desconto = novo e, em total, return
+self.__desconto.aplicar(self.__preco)
+[php]
+Em usar, $this->desconto = $novo; e, em total, return
+$this->desconto->aplicar($this->preco);
+[cpp]
+Em usar, desconto = std::move(novo); (um unique_ptr só muda de dono, não é
+copiado) e, em total, return desconto->aplicar(preco);

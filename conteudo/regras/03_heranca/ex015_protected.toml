@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "csharp", "php"]
+exige = 'protected\s+(internal\s+)?int\s+\$?saldo\b'
+mensagem = "O saldo é da conta e das filhas dela. Use protected."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'protected:((?!public:|private:)[\s\S])*\bint\s+saldo\b'
+mensagem = "O saldo é da conta e das filhas dela. Use protected."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'self\._saldo\b'
+mensagem = "O saldo é da conta e das filhas dela. Use um sublinhado só no começo do nome."
+
+[[regra]]
+linguagens = ["python"]
+proibe = '_Conta__saldo'
+mensagem = "Usar o nome interno, _Conta__saldo, é furar a proteção. Mude o nome na mãe."

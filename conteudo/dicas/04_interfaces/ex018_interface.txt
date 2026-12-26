@@ -1,0 +1,27 @@
+Compare a primeira linha da classe Email com a da Sms. Uma delas assinou o
+combinado, e a outra não.
+~
+[java]
+class Sms implements Avisador
+[csharp]
+class Sms : IAvisador
+[python]
+class Sms(Avisador):
+[php]
+class Sms implements Avisador
+[cpp]
+class Sms : public Avisador
+~
+Depois de prometer, falta cumprir: o método precisa ter o nome do combinado.
+[java]
+E ele precisa ser public, porque tudo em uma interface é: public String
+enviar(String texto)
+[csharp]
+Troque Mandar por Enviar.
+[python]
+Troque mandar por enviar.
+[php]
+Troque mandar por enviar.
+[cpp]
+Troque mandar por enviar e acrescente override depois do const, para o g++
+conferir.

@@ -1,0 +1,90 @@
+Proibir a troca
+Deixar um método ser trocado é dar liberdade às filhas. Às vezes isso
+quebraria uma promessa da mãe, como uma conta de imposto ou uma conferência
+de senha. Fechar o método avisa quem vier depois, e o compilador cobra.
+
+Dá para fechar um método só ou a classe inteira, que então não pode ter
+filhas.
+
+[java]
+A palavra é final, para os dois casos:
+
+    class Cofre {
+        final boolean abrir(String senha) {
+            return senha.equals("1234");
+        }
+    }
+
+    final class CofreForte extends Cofre { }
+
+    new CofreForte().abrir("0000")              // false
+    class Truque extends CofreForte { }         // não compila
+
+String é final: ninguém pode criar uma filha dela que se comporte de outro
+jeito.
+
+Onde se erra: em um dado, final quer dizer outra coisa, que o valor não
+muda. E um método final ainda pode ter outro de mesmo nome com parâmetros
+diferentes.
+[csharp]
+Aqui um método já nasce fechado: só pode ser trocado se for virtual,
+abstract ou override. O sealed serve para fechar de novo o que uma avó
+abriu.
+
+    class Cofre
+    {
+        public bool Abrir(string senha) => senha == "1234";
+    }
+
+    sealed class CofreForte : Cofre { }
+
+    new CofreForte().Abrir("0000")         // false
+    class Truque : CofreForte { }          // não compila
+
+Em uma classe, sealed quer dizer que ela não pode ter filhas.
+
+Onde se erra: pôr sealed em um método comum. Como ele não é override, não há
+o que fechar, e o C# recusa.
+[php]
+A palavra é final, para os dois casos:
+
+    class Cofre
+    {
+        final public function abrir(string $senha): bool
+        {
+            return $senha === "1234";
+        }
+    }
+
+    final class CofreForte extends Cofre
+    {
+    }
+
+    (new CofreForte())->abrir("0000")   // false
+
+Uma filha que tente trocar um método final é um erro fatal, logo ao carregar
+o arquivo. Uma constante também pode ser final.
+
+Onde se erra: um método private não pode ser trocado, então final nele não
+faz sentido, e o PHP avisa.
+[cpp]
+Aqui um método só pode ser trocado se for virtual. O final fecha de novo o
+que uma mãe ou uma avó abriu.
+
+    class Porta {
+    public:
+        virtual bool abrir(int senha) = 0;
+    };
+
+    class Cofre final : public Porta {
+    public:
+        bool abrir(int senha) override { return senha == 1234; }
+    };
+
+    Cofre().abrir(0)                   // false
+    class Truque : public Cofre { };   // não compila
+
+Em uma classe, final quer dizer que ela não pode ter filhas.
+
+Onde se erra: final e override vão no fim da linha, depois dos parênteses, e
+não no começo, como em Java.

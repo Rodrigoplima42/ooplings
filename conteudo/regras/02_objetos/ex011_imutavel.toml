@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = '\brecord\s+Dinheiro\b|\bfinal\s+int\s+reais\b'
+mensagem = "O Dinheiro precisa continuar imutável. É isso que protege o salário."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = '\brecord\s+Dinheiro\s*\(\s*int\s+Reais\s*\)|Reais\s*\{\s*get;\s*(init;)?\s*\}'
+mensagem = "O Dinheiro precisa continuar imutável. É isso que protege o salário."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'frozen\s*=\s*True'
+mensagem = "O Dinheiro precisa continuar imutável. É isso que protege o salário."
+
+[[regra]]
+linguagens = ["php"]
+exige = '\breadonly\b'
+mensagem = "O Dinheiro precisa continuar imutável. É isso que protege o salário."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = '\bconst\s+int\s+reais\b|\bint\s+const\s+reais\b|private:[\s\S]*\bint\s+reais'
+mensagem = "O Dinheiro precisa continuar imutável. É isso que protege o salário."

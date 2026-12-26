@@ -1,0 +1,112 @@
+S: uma responsabilidade
+O S vem de Single Responsibility, responsabilidade única. O teste é
+perguntar quem pediria uma mudança naquela classe. Se o financeiro muda a
+conta e o marketing muda o texto, são duas classes.
+
+Não quer dizer uma classe com um método só. Quer dizer que o que está junto
+muda junto.
+
+[java]
+    class Senha {
+        private String texto;
+        Senha(String texto) { this.texto = texto; }
+
+        boolean forte() { return texto.length() >= 8; }
+    }
+
+    class AvisoDeSenha {
+        String para(Senha senha) {
+            return senha.forte() ? "ok" : "senha curta";
+        }
+    }
+
+    new AvisoDeSenha().para(new Senha("1234"))   // "senha curta"
+
+A regra pode passar para 10 letras sem tocar no aviso, e o aviso pode ganhar
+outra língua sem tocar na regra.
+
+Onde se erra: dividir demais. Dez classes de uma linha, que só mudam juntas,
+dão mais trabalho que uma.
+[csharp]
+    class Senha(string texto)
+    {
+        public bool Forte() => texto.Length >= 8;
+    }
+
+    class AvisoDeSenha
+    {
+        public string Para(Senha senha) =>
+            senha.Forte() ? "ok" : "senha curta";
+    }
+
+    new AvisoDeSenha().Para(new Senha("1234"))   // "senha curta"
+
+A regra pode passar para 10 letras sem tocar no aviso, e o aviso pode ganhar
+outra língua sem tocar na regra.
+
+Onde se erra: dividir demais. Dez classes de uma linha, que só mudam juntas,
+dão mais trabalho que uma.
+[python]
+    class Senha:
+        def __init__(self, texto):
+            self.__texto = texto
+
+        def forte(self):
+            return len(self.__texto) >= 8
+
+    def aviso(senha):
+        return "ok" if senha.forte() else "senha curta"
+
+    aviso(Senha("1234"))   # "senha curta"
+
+Aqui o aviso é só uma função. Em Python, separar não obriga a criar uma
+classe: se não há nada para guardar, a função basta.
+
+Onde se erra: dividir demais. Dez classes de uma linha, que só mudam juntas,
+dão mais trabalho que uma.
+[php]
+    class Senha
+    {
+        public function __construct(private string $texto)
+        {
+        }
+
+        public function forte(): bool
+        {
+            return strlen($this->texto) >= 8;
+        }
+    }
+
+    function aviso(Senha $senha): string
+    {
+        return $senha->forte() ? "ok" : "senha curta";
+    }
+
+    aviso(new Senha("1234"))   // "senha curta"
+
+Em um site, é comum a classe da regra vir misturada com HTML. Separar os
+dois é o mesmo princípio.
+
+Onde se erra: dividir demais. Dez classes de uma linha, que só mudam juntas,
+dão mais trabalho que uma.
+[cpp]
+    class Senha {
+    public:
+        Senha(std::string texto) : texto(texto) {}
+        bool forte() const { return texto.size() >= 8; }
+
+    private:
+        std::string texto;
+    };
+
+    std::string aviso(const Senha& senha) {
+        return senha.forte() ? "ok" : "senha curta";
+    }
+
+    aviso(Senha("1234"))   // "senha curta"
+
+Aqui o aviso é só uma função. Em C++, o que só usa a parte pública costuma
+ficar fora da classe.
+
+Onde se erra: dividir demais. Dez classes de uma linha, que só mudam juntas,
+dão mais trabalho que uma.

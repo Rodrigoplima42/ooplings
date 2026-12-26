@@ -1,0 +1,50 @@
+Quem ordena é código pronto. A classe só responde a uma pergunta, e cada
+linguagem a faz de um jeito.
+[java]
+    class Corredor implements Comparable<Corredor> {
+        private String nome;
+        private int tempo;
+    ...
+    @Override
+    public int compareTo(Corredor outro) {
+        return Integer.compare(tempo, outro.tempo);
+    }
+
+A promessa é a interface Comparable, e a resposta é um número. Sem ela, o
+erro só aparece ao rodar.
+[csharp]
+    class Corredor : IComparable<Corredor>
+    {
+        private string nome;
+        private int tempo;
+    ...
+    public int CompareTo(Corredor? outro)
+    {
+        return tempo.CompareTo(outro?.tempo);
+    }
+
+A promessa é IComparable, e a resposta é um número. O outro pode ser null,
+daí o ? depois do tipo.
+[python]
+    def __lt__(self, outro):
+        return self.tempo < outro.tempo
+
+Não há interface: basta existir __lt__, que é o que o < chama. A resposta é
+True ou False.
+[php]
+    public function comparar(Corredor $outro): int
+    {
+        return $this->tempo <=> $outro->tempo;
+    }
+    ...
+    usort($chegada, fn($a, $b) => $a->comparar($b));
+
+O operador <=> faz a conta. Não há uma interface para isso: quem ordena
+recebe uma função.
+[cpp]
+    bool operator<(const Corredor& outro) const {
+        return tempo < outro.tempo;
+    }
+
+Basta existir o operador <. A resposta é um bool, e quem ordena o usa sem
+saber de que classe se trata.

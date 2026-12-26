@@ -1,0 +1,13 @@
+[[regra]]
+linguagens = ["python", "php"]
+proibe = '\b(self|this)\s*(\.|->)\s*_*area\s*[+\-*]?=[^=>]'
+mensagem = """
+A área continua guardada, e basta alguém mudar a altura para ela ficar velha.
+Calcule na hora em que perguntarem por ela."""
+
+[[regra]]
+linguagens = ["java", "csharp", "cpp"]
+proibe = '([;{})]|this\s*(\.|->))\s*[aA]rea_?\s*[+\-*]?=[^=>]|\barea_?\s*\(\s*largura'
+mensagem = """
+A área continua guardada, e basta alguém mudar a altura para ela ficar velha.
+Calcule na hora em que perguntarem por ela."""

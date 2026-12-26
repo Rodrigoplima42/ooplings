@@ -1,0 +1,29 @@
+O laço não precisa ver a lista. Ele pede ao objeto alguém que entregue um
+item de cada vez, e a lista de dentro já sabe fazer isso.
+~
+[java]
+A promessa vai na primeira linha: class Playlist implements Iterable<String>
+[csharp]
+A promessa vai na primeira linha: class Playlist : IEnumerable<string>
+[python]
+Não há promessa a fazer: basta o método existir, com dois sublinhados de
+cada lado.
+[php]
+A promessa vai na primeira linha: class Playlist implements
+IteratorAggregate
+[cpp]
+Não há promessa a fazer: basta os dois métodos existirem. Eles dizem onde
+começa e onde termina.
+~
+[java]
+public Iterator<String> iterator() { return musicas.iterator(); }
+[csharp]
+public IEnumerator<string> GetEnumerator() { return musicas.GetEnumerator();
+} e tire as barras da outra linha.
+[python]
+def __iter__(self): e, embaixo, return iter(self.__musicas)
+[php]
+public function getIterator(): Iterator { return new
+ArrayIterator($this->musicas); }
+[cpp]
+auto begin() const { return musicas.begin(); } e o mesmo com end.

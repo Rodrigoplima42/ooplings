@@ -1,0 +1,112 @@
+Valores padrão
+Quando quase todo mundo escolhe a mesma coisa, obrigar a escrever isso toda
+vez só atrapalha. O valor padrão deixa curto o caso comum e ainda permite
+mudar no caso raro.
+
+Todos os jeitos de criar o objeto devem terminar no mesmo lugar. Se cada
+construtor guardasse os dados por conta própria, uma regra nova teria de ser
+repetida em todos.
+
+[java]
+O Java não tem valor padrão em parâmetro. No lugar disso, a classe tem
+vários construtores, e um chama o outro com this(...):
+
+    class Alarme {
+        int hora;
+        boolean soneca;
+
+        Alarme(int hora, boolean soneca) {
+            this.hora = hora;
+            this.soneca = soneca;
+        }
+
+        Alarme(int hora) {
+            this(hora, true);
+        }
+    }
+
+    new Alarme(7).soneca          // true
+    new Alarme(7, false).soneca   // false
+
+Onde se erra: o construtor sem parâmetros que o Java dá de graça some assim
+que você escreve qualquer outro.
+[csharp]
+O padrão fica no próprio parâmetro. Quem chama pode deixar de fora o que
+está no fim, ou dizer o nome do que quer mudar:
+
+    class Alarme
+    {
+        public int Hora;
+        public bool Soneca;
+
+        public Alarme(int hora = 7, bool soneca = true)
+        {
+            Hora = hora;
+            Soneca = soneca;
+        }
+    }
+
+    new Alarme().Hora                  // 7
+    new Alarme(soneca: false).Hora     // 7
+    new Alarme(soneca: false).Soneca   // false
+
+Onde se erra: um parâmetro sem padrão não pode vir depois de um que tem.
+[python]
+O padrão fica no próprio parâmetro. Quem chama pode deixar de fora o que
+está no fim, ou dizer o nome do que quer mudar:
+
+    class Alarme:
+        def __init__(self, hora=7, soneca=True):
+            self.hora = hora
+            self.soneca = soneca
+
+    Alarme().hora                # 7
+    Alarme(soneca=False).hora    # 7
+
+O Python só guarda um __init__ por classe: o segundo apaga o primeiro.
+
+Onde se erra: uma lista como padrão, em itens=[], é criada uma vez só, e
+todos os objetos dividem a mesma. O costume é usar None e criar a lista lá
+dentro.
+[php]
+O padrão fica no próprio parâmetro. Quem chama pode deixar de fora o que
+está no fim, ou dizer o nome do que quer mudar:
+
+    class Alarme
+    {
+        public function __construct(
+            public int $hora = 7,
+            public bool $soneca = true,
+        ) {
+        }
+    }
+
+    (new Alarme())->hora                 // 7
+    (new Alarme(soneca: false))->hora    // 7
+
+O public dentro dos parênteses já declara a propriedade e guarda o valor
+nela.
+
+Onde se erra: uma classe só pode ter um __construct. O segundo é um erro.
+[cpp]
+O padrão fica no próprio parâmetro, e só o que está no fim pode ficar de
+fora:
+
+    class Alarme {
+    public:
+        int hora;
+        bool soneca;
+
+        Alarme(int hora = 7, bool soneca = true) {
+            this->hora = hora;
+            this->soneca = soneca;
+        }
+    };
+
+    Alarme().hora             // 7
+    Alarme(8, false).soneca   // false
+
+Também dá para ter vários construtores, como em Java.
+
+Onde se erra: Alarme a(); não cria um objeto. O C++ entende que é a
+declaração de uma função. Sem parâmetros, escreva Alarme a;

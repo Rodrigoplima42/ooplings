@@ -1,0 +1,44 @@
+O laço chama som() em cada animal. Para o gato responder, a versão dele
+precisa tomar o lugar da versão da mãe.
+[java]
+Compare o nome do método do gato com o nome que o laço chama.
+[csharp]
+Em C#, ter o mesmo nome não basta: as duas classes precisam combinar a
+troca.
+[python]
+Olhe o recuo. Esse som() está mesmo dentro da classe Gato?
+[php]
+Compare o nome do método do gato com o nome que o laço chama.
+[cpp]
+Em C++, ter o mesmo nome não basta: a mãe precisa permitir a troca.
+~
+[java]
+Se o nome é outro, a mãe continua valendo, e ninguém avisa. O @Override em
+cima do método faz o Java avisar.
+[csharp]
+A mãe permite a troca com virtual, e a filha a confirma com override. As
+duas palavras vêm depois de public.
+[python]
+Um def encostado na margem é uma função solta, e não um método. O corpo da
+classe é o que está recuado embaixo dela.
+[php]
+O #[\Override] promete que a mãe tem um método igual. Ela tem som(), e não
+miar().
+[cpp]
+A permissão é a palavra virtual, no começo do método da mãe. Sem ela, vale o
+tipo do ponteiro, que é Animal.
+~
+[java]
+No gato, troque miar por som e ponha @Override na linha de cima.
+[csharp]
+Na mãe: public virtual string Som(). No gato: public override string Som().
+[python]
+Recue as duas linhas do gato em 4 espaços, para ficarem no nível da frase
+entre aspas.
+[php]
+No gato, troque miar por som.
+[cpp]
+Na mãe: virtual std::string som(). No gato, ponha override antes da chave:
+não é obrigatório, mas faz o g++ conferir a troca.
+~
+O som do cão é igual ao do gato, com outro texto no return.

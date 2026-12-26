@@ -1,0 +1,105 @@
+Entre private e public
+O que é aberto para as filhas também é um compromisso: mudar aquilo pode
+quebrar qualquer uma delas, até as que outra pessoa escreveu. Por isso,
+comece sempre pelo private e abra só o que uma filha provou precisar.
+
+Muitas vezes, em vez do dado, basta abrir um método que mexe nele com a
+regra junto.
+
+[java]
+    class Sensor {
+        protected int leitura = 20;
+        private int falhas = 0;
+    }
+
+    class Termometro extends Sensor {
+        String mostrar() { return leitura + " graus"; }
+    }
+
+    new Termometro().mostrar()   // "20 graus"
+
+Sem palavra nenhuma, vale para as classes da mesma pasta, que em Java se
+chama pacote.
+
+Onde se erra: o protected do Java também abre para o pacote inteiro. É mais
+aberto que o de C# e o de C++.
+[csharp]
+    class Sensor
+    {
+        protected int leitura = 20;
+    }
+
+    class Termometro : Sensor
+    {
+        public string Mostrar() => $"{leitura} graus";
+    }
+
+    new Termometro().Mostrar()   // "20 graus"
+    new Termometro().leitura     // não compila
+
+Em uma propriedade, dá para abrir só a mudança: get para todos e protected
+set para as filhas.
+
+Onde se erra: ter o dado protected e a filha mudá-lo sem respeitar a regra
+que a mãe conferia.
+[python]
+Não há protected. Um sublinhado é um combinado: é interno, não use de fora.
+As filhas são de dentro.
+
+    class Sensor:
+        def __init__(self):
+            self._leitura = 20
+
+    class Termometro(Sensor):
+        def mostrar(self):
+            return f"{self._leitura} graus"
+
+    Termometro().mostrar()   # "20 graus"
+    Termometro()._leitura    # 20
+
+A última linha funciona, mas quem a escreve sabe que está quebrando o
+combinado.
+
+Onde se erra: usar dois sublinhados por costume. Eles existem para evitar
+que uma filha use o mesmo nome sem querer, e não para esconder.
+[php]
+    class Sensor
+    {
+        protected int $leitura = 20;
+    }
+
+    class Termometro extends Sensor
+    {
+        public function mostrar(): string
+        {
+            return "$this->leitura graus";
+        }
+    }
+
+    (new Termometro())->mostrar()   // "20 graus"
+    (new Termometro())->leitura     // Error
+
+Onde se erra: escrever em um private da mãe não é um erro. O PHP cria outra
+propriedade com o mesmo nome, só na filha, e apenas avisa que isso um dia
+vai deixar de funcionar.
+[cpp]
+    class Sensor {
+    protected:
+        int leitura = 20;
+    };
+
+    class Termometro : public Sensor {
+    public:
+        std::string mostrar() {
+            return std::to_string(leitura) + " graus";
+        }
+    };
+
+    Termometro().mostrar()   // "20 graus"
+    Termometro().leitura     // não compila
+
+Se um método só da mãe deve poder ser trocado pelas filhas, mas não chamado
+de fora, protected também serve para ele.
+
+Onde se erra: ter o dado protected e a filha mudá-lo sem respeitar a regra
+que a mãe conferia.

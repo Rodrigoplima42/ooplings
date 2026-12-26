@@ -1,0 +1,55 @@
+A ideia é a mesma nas cinco: guardar no objeto o que chegou pelo parâmetro.
+O que muda é como cada uma chama "este objeto" e como ele nasce.
+[java]
+    Livro(String titulo, int paginas) {
+        this.titulo = titulo;
+        this.paginas = paginas;
+    }
+    ...
+    Livro segundo = new Livro("Vidas Secas", 176);
+
+O construtor tem o nome da classe, e os dados são declarados antes, com
+tipo. Se ninguém os guarda, valem null, 0 ou false.
+[csharp]
+    public Livro(string titulo, int paginas)
+    {
+        this.titulo = titulo;
+        this.paginas = paginas;
+    }
+    ...
+    var segundo = new Livro("Vidas Secas", 176);
+
+Quase igual ao Java, mas aqui o normal é tudo ser private, então o
+construtor precisa de public. Guardar um valor nele mesmo já rende um aviso.
+[python]
+    def __init__(self, titulo, paginas):
+        self.titulo = titulo
+        self.paginas = paginas
+    ...
+    segundo = Livro("Vidas Secas", 176)
+
+O objeto aparece na lista de parâmetros, como self, e ele nunca pode ficar
+de fora. Não há new, e os dados não são declarados: nascem ao serem
+guardados.
+[php]
+    public function __construct(string $titulo, int $paginas)
+    {
+        $this->titulo = $titulo;
+        $this->paginas = $paginas;
+    }
+    ...
+    $segundo = new Livro("Vidas Secas", 176);
+
+O construtor tem um nome fixo, e o $this nunca pode ficar de fora. Ler um
+dado com tipo antes de guardá-lo derruba o programa.
+[cpp]
+    Livro(std::string titulo, int paginas) {
+        this->titulo = titulo;
+        this->paginas = paginas;
+    }
+    ...
+    Livro segundo("Vidas Secas", 176);
+
+Não há new: a variável é o próprio objeto, que some no fim do bloco. O this
+é um ponteiro, por isso a seta. E dado que ninguém guardou é lixo da
+memória.

@@ -1,0 +1,28 @@
+[java]
+Entre private, que é só da classe, e public, que é de todos, existe uma
+palavra para "da classe e das filhas dela".
+[csharp]
+Entre private, que é só da classe, e public, que é de todos, existe uma
+palavra para "da classe e das filhas dela".
+[python]
+Por dentro, self.__saldo vira _Conta__saldo na mãe e _ContaEspecial__saldo
+na filha. São nomes diferentes.
+[php]
+Entre private, que é só da classe, e public, que é de todos, existe uma
+palavra para "da classe e das filhas dela".
+[cpp]
+Entre private, que é só da classe, e public, que é de todos, existe uma
+palavra para "da classe e das filhas dela".
+~
+A conta especial já está certa. A mudança é só em como o saldo é guardado.
+[java]
+A palavra é protected.
+[csharp]
+A palavra é protected.
+[python]
+Troque __saldo por _saldo em todos os lugares, nas duas classes. O __limite
+pode continuar como está.
+[php]
+A palavra é protected.
+[cpp]
+A palavra é protected, seguida de dois pontos, no lugar do private: da mãe.

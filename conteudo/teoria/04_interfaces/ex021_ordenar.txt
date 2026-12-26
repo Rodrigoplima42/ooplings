@@ -1,0 +1,99 @@
+Ordenar objetos
+Quem escreveu o código que ordena não sabia que o seu objeto existiria.
+Funciona porque há um combinado: ele só pergunta, para cada par, quem vem
+antes. É a mesma ideia de uma interface.
+
+A classe diz a ordem natural, a que quase todos esperam. Para outra ordem,
+diz-se na hora de ordenar.
+
+[java]
+    class Livro implements Comparable<Livro> {
+        int ano;
+        Livro(int ano) { this.ano = ano; }
+
+        @Override
+        public int compareTo(Livro outro) {
+            return Integer.compare(ano, outro.ano);
+        }
+    }
+
+    new Livro(1899).compareTo(new Livro(1938)) < 0       // true
+    Collections.max(List.of(new Livro(3), new Livro(8))).ano   // 8
+
+Para outra ordem, passe-a a quem ordena:
+lista.sort(Comparator.comparing(...)).
+
+Onde se erra: devolver ano - outro.ano. Com números muito grandes, a conta
+dá a volta e o sinal sai trocado.
+[csharp]
+    class Livro(int ano) : IComparable<Livro>
+    {
+        public int Ano => ano;
+
+        public int CompareTo(Livro? outro) => ano.CompareTo(outro?.Ano);
+    }
+
+    new Livro(1899).CompareTo(new Livro(1938)) < 0   // true
+    new[] { new Livro(3), new Livro(8) }.Max()!.Ano   // 8
+
+Para outra ordem, use lista.OrderBy(l => l.Titulo), que nem precisa da
+interface.
+
+Onde se erra: usar < entre dois objetos porque eles têm CompareTo. O
+operador é outra coisa e precisa ser escrito à parte.
+[python]
+    class Livro:
+        def __init__(self, ano):
+            self.ano = ano
+
+        def __lt__(self, outro):
+            return self.ano < outro.ano
+
+    Livro(1899) < Livro(1938)       # True
+    max(Livro(3), Livro(8)).ano     # 8
+
+O sorted, o min e o max só precisam do __lt__. Para ter também <= e >=, há o
+@total_ordering, de functools.
+
+Para outra ordem, passe key: sorted(livros, key=lambda l: l.titulo).
+
+Onde se erra: chamar lista.sort() e guardar o resultado. Ele ordena a
+própria lista e devolve None. Quem devolve outra é o sorted.
+[php]
+    class Livro
+    {
+        public function __construct(public int $ano)
+        {
+        }
+    }
+
+    $livros = [new Livro(1938), new Livro(1899)];
+    usort($livros, fn($a, $b) => $a->ano <=> $b->ano);
+    $livros[0]->ano   // 1899
+
+A função recebe dois itens e devolve um número negativo, zero ou positivo.
+Trocar $a por $b inverte a ordem.
+
+Onde se erra: usar sort com objetos. Ele compara as propriedades uma a uma,
+na ordem em que foram escritas, e mudar essa ordem muda o resultado.
+[cpp]
+    class Livro {
+    public:
+        int ano;
+
+        bool operator<(const Livro& outro) const {
+            return ano < outro.ano;
+        }
+    };
+
+    Livro{1899} < Livro{1938}                // true
+    std::max(Livro{3}, Livro{8}).ano         // 8
+
+Para outra ordem, passe uma função no fim: std::sort(a, b, [](auto& x, auto&
+y) { ... }).
+
+Desde o C++20, um operador <=> só, com = default, dá todas as comparações de
+uma vez.
+
+Onde se erra: usar <= no lugar de <. Em um empate, os dois diriam que vêm
+antes, e o sort pode até derrubar o programa.

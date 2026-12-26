@@ -1,0 +1,20 @@
+Quem cria o objeto já está pronto para o erro: há um bloco esperando por ele
+no programa. Falta alguém lançá-lo.
+~
+A pergunta vem no começo do construtor, antes de guardar a hora: ela é menor
+que 0 ou maior que 23?
+~
+[java]
+Dentro do if: throw new IllegalArgumentException("não existe a hora " +
+hora);
+[csharp]
+Dentro do if: throw new ArgumentException($"não existe a hora {hora}");
+[python]
+Dentro do if: raise ValueError(f"não existe a hora {hora}")
+[php]
+Dentro do if: throw new InvalidArgumentException("não existe a hora $hora");
+[cpp]
+Dentro do if: throw std::invalid_argument("não existe a hora " + texto); em
+que texto é std::to_string(hora).
+~
+Para dar a volta no relógio, use o resto da divisão por 24: 27 % 24 é 3.

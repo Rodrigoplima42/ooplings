@@ -1,0 +1,133 @@
+Nenhuma das cinco percebe que a filha quebrou a promessa. As linguagens
+conferem a forma do método, e o combinado fica por conta de quem escreve.
+[java]
+    class Conta {
+        protected int saldo;
+        Conta(int saldo) {
+            this.saldo = saldo;
+        }
+        boolean sacar(int valor) {
+            if (valor > saldo) {
+                return false;
+            }
+            saldo -= valor;
+            return true;
+        }
+    }
+    ...
+    @Override
+    boolean sacar(int valor) {
+        if (valor + 1 > saldo) {
+            return false;
+        }
+        saldo -= valor + 1;
+        return true;
+    }
+
+Há um caso em que o Java percebe: a filha não pode acrescentar erros
+verificados, os que obrigam um throws, que a mãe não tenha declarado.
+[csharp]
+    class Conta
+    {
+        protected int saldo;
+        public Conta(int saldo)
+        {
+            this.saldo = saldo;
+        }
+        public virtual bool Sacar(int valor)
+        {
+            if (valor > saldo)
+            {
+                return false;
+            }
+            saldo -= valor;
+            return true;
+        }
+    }
+    ...
+    public override bool Sacar(int valor)
+    {
+        if (valor + 1 > saldo)
+        {
+            return false;
+        }
+        saldo -= valor + 1;
+        return true;
+    }
+
+A mãe precisou permitir a troca com virtual. É um bom lugar para escrever,
+em um comentário, o que a filha deve manter.
+[python]
+    class Conta:
+        def __init__(self, saldo):
+            self._saldo = saldo
+        def sacar(self, valor):
+            if valor > self._saldo:
+                return False
+            self._saldo -= valor
+            return True
+    class Poupanca(Conta):
+        def sacar(self, valor):
+            if valor + 1 > self._saldo:
+                return False
+            self._saldo -= valor + 1
+            return True
+
+É a que menos confere: a filha pode mudar até a quantidade de parâmetros, e
+o erro só vem quando alguém chamar.
+[php]
+    class Conta
+    {
+        public function __construct(protected int $saldo)
+        {
+        }
+        public function sacar(int $valor): bool
+        {
+            if ($valor > $this->saldo) {
+                return false;
+            }
+            $this->saldo -= $valor;
+            return true;
+        }
+    }
+    class Poupanca extends Conta
+    {
+        #[\Override]
+        public function sacar(int $valor): bool
+        {
+            if ($valor + 1 > $this->saldo) {
+                return false;
+            }
+            $this->saldo -= $valor + 1;
+            return true;
+        }
+    }
+
+O PHP confere que os parâmetros e o tipo de volta combinam com os da mãe. O
+que o método faz é com você.
+[cpp]
+    class Conta {
+    public:
+        Conta(int saldo) : saldo(saldo) {}
+        virtual ~Conta() = default;
+        virtual bool sacar(int valor) {
+            if (valor > saldo) {
+                return false;
+            }
+            saldo -= valor;
+            return true;
+        }
+    protected:
+        int saldo;
+    };
+    ...
+    bool sacar(int valor) override {
+        if (valor + 1 > saldo) {
+            return false;
+        }
+        saldo -= valor + 1;
+        return true;
+    }
+
+O override confere que o método existe na mãe e tem a mesma forma. O que ele
+faz é com você.

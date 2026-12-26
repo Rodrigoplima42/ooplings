@@ -1,0 +1,113 @@
+Interface
+Uma interface é uma lista de métodos sem corpo. Quem a implementa promete
+ter todos. Quem a usa só conhece a lista, e aceita qualquer classe que tenha
+feito a promessa, mesmo uma que ainda nem foi escrita.
+
+A diferença para a herança é que não se recebe código, só um compromisso.
+Por isso ela serve para classes sem parentesco.
+
+[java]
+    interface Ligavel {
+        String ligar();
+    }
+
+    class Radio implements Ligavel {
+        @Override
+        public String ligar() { return "chiado"; }
+    }
+
+    Ligavel aparelho = new Radio();
+    aparelho.ligar()             // "chiado"
+    aparelho instanceof Radio    // true
+    new Ligavel()                // não compila
+
+Dá para ter uma variável do tipo da interface, mas não um objeto dela.
+
+Onde se erra: esquecer o public na classe. Na interface ele não é escrito,
+mas todo método dela é public.
+[csharp]
+O costume é o nome começar com I:
+
+    interface ILigavel
+    {
+        string Ligar();
+    }
+
+    class Radio : ILigavel
+    {
+        public string Ligar() => "chiado";
+    }
+
+    ILigavel aparelho = new Radio();
+    aparelho.Ligar()      // "chiado"
+    aparelho is Radio     // true
+    new ILigavel()        // não compila
+
+Aqui não se usa override: não há uma versão da mãe para trocar.
+
+Onde se erra: se a classe tem uma mãe e interfaces, a mãe vem primeiro na
+lista depois dos dois pontos.
+[python]
+O Python não tem uma palavra para isso. O mais parecido é uma classe com
+métodos abstratos:
+
+    from abc import ABC, abstractmethod
+
+    class Ligavel(ABC):
+        @abstractmethod
+        def ligar(self):
+            """Diz o que se ouve."""
+
+    class Radio(Ligavel):
+        def ligar(self):
+            return "chiado"
+
+    Radio().ligar()   # "chiado"
+    Ligavel()         # TypeError
+
+Mas quem usa o objeto nem pergunta: se ele tem ligar(), serve. O Protocol,
+de typing, descreve esse combinado para ferramentas que conferem tipos.
+
+Onde se erra: achar que a herança é obrigatória. Ela só existe para o erro
+aparecer cedo.
+[php]
+    interface Ligavel
+    {
+        public function ligar(): string;
+    }
+
+    class Radio implements Ligavel
+    {
+        public function ligar(): string { return "chiado"; }
+    }
+
+    $aparelho = new Radio();
+    $aparelho->ligar()                // "chiado"
+    $aparelho instanceof Ligavel      // true
+    new Ligavel()                     // Error
+
+O tipo do parâmetro pode ser a interface: function usar(Ligavel $a).
+
+Onde se erra: mudar os parâmetros na classe. O método precisa aceitar tudo o
+que o da interface promete aceitar.
+[cpp]
+O C++ não tem uma palavra para isso. É uma classe em que todos os métodos
+são = 0:
+
+    class Ligavel {
+    public:
+        virtual std::string ligar() = 0;
+    };
+
+    class Radio : public Ligavel {
+    public:
+        std::string ligar() override { return "chiado"; }
+    };
+
+    Radio radio;
+    Ligavel& aparelho = radio;
+    aparelho.ligar()   // "chiado"
+    Ligavel()          // não compila
+
+Onde se erra: receber a interface sem & nem *. Seria uma cópia de um objeto
+que não pode existir, e não compila.

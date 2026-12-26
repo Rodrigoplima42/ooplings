@@ -1,0 +1,145 @@
+A catraca não tem nenhum if em nenhuma das cinco. Quem responde é o estado,
+e ele mesmo troca por outro.
+[java]
+    class Livre implements Estado {
+        @Override
+        public String moeda(Catraca catraca) {
+            return "já estava livre";
+        }
+        @Override
+        public String empurrar(Catraca catraca) {
+            catraca.mudar(new Travada());
+            return "passou";
+        }
+    }
+    ...
+    class Catraca {
+        private Estado estado = new Travada();
+        void mudar(Estado novo) {
+            estado = novo;
+        }
+        String moeda() {
+            return estado.moeda(this);
+        }
+        String empurrar() {
+            return estado.empurrar(this);
+        }
+    }
+
+Os estados falam uns dos outros sem se importar com a ordem em que as
+classes foram escritas.
+[csharp]
+    class Livre : IEstado
+    {
+        public string Moeda(Catraca catraca)
+        {
+            return "já estava livre";
+        }
+        public string Empurrar(Catraca catraca)
+        {
+            catraca.Mudar(new Travada());
+            return "passou";
+        }
+    }
+    ...
+    class Catraca
+    {
+        private IEstado estado = new Travada();
+        public void Mudar(IEstado novo)
+        {
+            estado = novo;
+        }
+        public string Moeda()
+        {
+            return estado.Moeda(this);
+        }
+        public string Empurrar()
+        {
+            return estado.Empurrar(this);
+        }
+    }
+
+Como em Java. O this entrega a própria catraca, para o estado poder
+trocá-lo.
+[python]
+    class Livre:
+        def moeda(self, catraca):
+            return "já estava livre"
+        def empurrar(self, catraca):
+            catraca.mudar(Travada())
+            return "passou"
+    ...
+    class Catraca:
+        def __init__(self):
+            self.__estado = Travada()
+        def mudar(self, novo):
+            self.__estado = novo
+        def moeda(self):
+            return self.__estado.moeda(self)
+        def empurrar(self):
+            return self.__estado.empurrar(self)
+
+Livre aparece dentro de Travada antes de existir. Funciona, porque o nome só
+é procurado quando o método roda.
+[php]
+    class Livre implements Estado
+    {
+        public function moeda(Catraca $catraca): string
+        {
+            return "já estava livre";
+        }
+        public function empurrar(Catraca $catraca): string
+        {
+            $catraca->mudar(new Travada());
+            return "passou";
+        }
+    }
+    ...
+    class Catraca
+    {
+        private Estado $estado;
+        public function __construct()
+        {
+            $this->estado = new Travada();
+        }
+        public function mudar(Estado $novo): void
+        {
+            $this->estado = $novo;
+        }
+        public function moeda(): string
+        {
+            return $this->estado->moeda($this);
+        }
+        public function empurrar(): string
+        {
+            return $this->estado->empurrar($this);
+        }
+    }
+
+O estado inicial é criado no construtor. Os outros nascem na hora da troca.
+[cpp]
+    class Catraca {
+    public:
+        void mudar(const Estado& novo) {
+            estado = &novo;
+        }
+        std::string moeda() {
+            return estado->moeda(*this);
+        }
+        std::string empurrar() {
+            return estado->empurrar(*this);
+        }
+    private:
+        const Estado* estado = &travada;
+    };
+    ...
+    std::string Livre::moeda(Catraca& catraca) const {
+        return "já estava livre";
+    }
+    std::string Livre::empurrar(Catraca& catraca) const {
+        catraca.mudar(travada);
+        return "passou";
+    }
+
+A ordem importa: a catraca é anunciada antes, e o corpo dos métodos dos
+estados vem depois dela.

@@ -1,0 +1,26 @@
+Acrescentar o orégano à mão resolveria só hoje. Na próxima mudança da mãe, a
+calabresa ficaria velha de novo.
+~
+Mesmo depois de trocado, o método da mãe continua existindo, e a filha pode
+chamá-lo.
+[java]
+É com super e um ponto antes do nome.
+[csharp]
+É com base e um ponto antes do nome.
+[python]
+É com super() e um ponto antes do nome.
+[php]
+É com parent e :: antes do nome.
+[cpp]
+É com o nome da mãe e :: antes do nome.
+~
+[java]
+return super.ingredientes() + ", calabresa";
+[csharp]
+return base.Ingredientes() + ", calabresa";
+[python]
+return super().ingredientes() + ", calabresa"
+[php]
+return parent::ingredientes() . ", calabresa";
+[cpp]
+return Pizza::ingredientes() + ", calabresa";

@@ -1,0 +1,3 @@
+[[regra]]
+proibe = '"[^"\n]*leite \+ chocolate'
+mensagem = "O chocolate não deveria saber que há leite. Pergunte o nome à bebida de dentro."

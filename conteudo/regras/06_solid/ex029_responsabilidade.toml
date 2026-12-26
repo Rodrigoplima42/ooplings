@@ -1,0 +1,7 @@
+[[regra]]
+exige = 'class\s+Recibo\b'
+mensagem = "O número está certo, mas o texto continua dentro de Pedido. Crie a classe Recibo."
+
+[[regra]]
+proibe = '(String|string|def|function|std::string)\s+[rR]ecibo\('
+mensagem = "Pedido ainda sabe escrever recibos. Deixe isso só com a classe Recibo."

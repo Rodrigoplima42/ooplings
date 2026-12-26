@@ -1,0 +1,28 @@
+Não há nenhum if a escrever. A catraca só pergunta ao estado atual, e cada
+estado sabe a resposta e para onde ir.
+~
+[java]
+Na Catraca: return estado.moeda(this); e return estado.empurrar(this);
+[csharp]
+Na Catraca: return estado.Moeda(this); e return estado.Empurrar(this);
+[python]
+Na Catraca: return self.__estado.moeda(self) e return
+self.__estado.empurrar(self)
+[php]
+Na Catraca: return $this->estado->moeda($this); e return
+$this->estado->empurrar($this);
+[cpp]
+Na Catraca: return estado->moeda(*this); e return estado->empurrar(*this); O
+this é um ponteiro, e o * entrega o objeto.
+~
+[java]
+Em Livre, antes do return: catraca.mudar(new Travada());
+[csharp]
+Em Livre, antes do return: catraca.Mudar(new Travada());
+[python]
+Em Livre, antes do return: catraca.mudar(Travada())
+[php]
+Em Livre, antes do return: $catraca->mudar(new Travada());
+[cpp]
+Em Livre::empurrar, antes do return: catraca.mudar(travada); O objeto
+travada já existe lá em cima.

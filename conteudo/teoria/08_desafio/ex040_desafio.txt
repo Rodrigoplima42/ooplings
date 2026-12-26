@@ -1,0 +1,123 @@
+Como escolher
+Diante de um problema novo, estas perguntas costumam bastar:
+
+É um dado que ninguém deve estragar? private, com um método que confere. Um
+"é um" outro, sempre? Herança. Um "tem um" outro? Composição. Vários fazem a
+mesma coisa de jeitos diferentes? Uma interface. Um if pergunta o tipo? A
+resposta deveria estar na classe.
+
+E a mais importante: precisa mesmo de uma classe? Muitas vezes, não.
+
+[java]
+Quando a lista de tipos é fechada, uma interface sealed deixa o switch
+conferir se todos foram tratados:
+
+    sealed interface Forma permits Circulo, Quadrado { }
+    record Circulo(int raio) implements Forma { }
+    record Quadrado(int lado) implements Forma { }
+
+    String nome(Forma forma) {
+        return switch (forma) {
+            case Circulo c -> "círculo de raio " + c.raio();
+            case Quadrado q -> "quadrado de lado " + q.lado();
+        };
+    }
+
+    nome(new Circulo(3))   // "círculo de raio 3"
+
+É o contrário do polimorfismo: fica fácil criar uma operação nova e difícil
+criar um tipo novo.
+
+Onde se erra: usar padrões porque existem. O código mais simples que resolve
+é o melhor.
+[csharp]
+Quando a lista de tipos é fechada e os dados são simples, um switch com
+records pode ficar mais claro que métodos espalhados:
+
+    abstract record Forma;
+    record Circulo(int Raio) : Forma;
+    record Quadrado(int Lado) : Forma;
+
+    string Nome(Forma forma) => forma switch
+    {
+        Circulo c => $"círculo de raio {c.Raio}",
+        Quadrado q => $"quadrado de lado {q.Lado}",
+        _ => "outra",
+    };
+
+    Nome(new Circulo(3))   // "círculo de raio 3"
+
+É o contrário do polimorfismo: fica fácil criar uma operação nova e difícil
+criar um tipo novo.
+
+Onde se erra: usar padrões porque existem. O código mais simples que resolve
+é o melhor.
+[python]
+Um Protocol descreve uma promessa sem que ninguém precise herdar dela.
+Ferramentas como o mypy a conferem antes de o programa rodar:
+
+    from typing import Protocol
+
+    class Forma(Protocol):
+        def area(self) -> int: ...
+
+    class Quadrado:
+        def area(self) -> int:
+            return 9
+
+    def dobro(forma: Forma) -> int:
+        return forma.area() * 2
+
+    dobro(Quadrado())   # 18
+
+O Python em si ignora esses tipos: eles servem a quem lê e às ferramentas.
+
+Onde se erra: criar uma classe com __init__ e um método só. Quase sempre,
+era uma função.
+[php]
+Um enum também pode cumprir uma interface, o que resolve bem uma lista
+fechada:
+
+    interface Prazo { public function dias(): int; }
+
+    enum Tipo implements Prazo
+    {
+        case Livro;
+        case Filme;
+
+        public function dias(): int
+        {
+            return $this === Tipo::Livro ? 14 : 3;
+        }
+    }
+
+    Tipo::Livro->dias()             // 14
+    Tipo::Filme instanceof Prazo    // true
+
+Na biblioteca do desafio, se a única diferença entre os itens fosse o prazo,
+isto bastaria.
+
+Onde se erra: usar padrões porque existem. O código mais simples que resolve
+é o melhor.
+[cpp]
+Uma classe também pode ter operadores, e fica natural de usar:
+
+    class Dinheiro {
+    public:
+        int centavos;
+
+        Dinheiro operator+(const Dinheiro& outro) const {
+            return {centavos + outro.centavos};
+        }
+
+        bool operator==(const Dinheiro&) const = default;
+    };
+
+    (Dinheiro{150} + Dinheiro{50}).centavos         // 200
+    Dinheiro{150} + Dinheiro{50} == Dinheiro{200}   // true
+
+Só vale quando o sentido é óbvio. Somar duas bibliotecas não diz nada a
+ninguém.
+
+Onde se erra: usar padrões porque existem. O código mais simples que resolve
+é o melhor.

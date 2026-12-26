@@ -1,0 +1,127 @@
+Herança
+A filha começa com tudo o que a mãe tem e só escreve o que é diferente.
+Consertar a mãe conserta todas as filhas de uma vez.
+
+O teste para saber se cabe é a frase "é um": um mago é um personagem. Se a
+frase certa for "tem um", como um carro e o motor, a herança só atrapalha. O
+caminho é guardar um objeto dentro do outro.
+
+[java]
+    class Conta {
+        int saldo = 0;
+
+        void depositar(int valor) { saldo += valor; }
+    }
+
+    class Poupanca extends Conta {
+        void render() { saldo += saldo / 10; }
+    }
+
+    Poupanca p = new Poupanca();
+    p.depositar(100);
+    p.render();
+    p.saldo              // 110
+    p instanceof Conta   // true
+
+Uma classe só pode ter uma mãe. Quem não escolhe uma é filha de Object.
+
+Onde se erra: herdar só para aproveitar um método. A filha leva junto tudo o
+mais, até o que não faz sentido nela.
+[csharp]
+A mãe vem depois de dois pontos:
+
+    class Conta
+    {
+        public int Saldo = 0;
+
+        public void Depositar(int valor) { Saldo += valor; }
+    }
+
+    class Poupanca : Conta
+    {
+        public void Render() { Saldo += Saldo / 10; }
+    }
+
+    var p = new Poupanca();
+    p.Depositar(100);
+    p.Render();
+    p.Saldo      // 110
+    p is Conta   // true
+
+Uma classe só pode ter uma mãe. Quem não escolhe uma é filha de object.
+
+Onde se erra: herdar só para aproveitar um método. A filha leva junto tudo o
+mais.
+[python]
+A mãe vem entre parênteses:
+
+    class Conta:
+        def __init__(self):
+            self.saldo = 0
+
+        def depositar(self, valor):
+            self.saldo += valor
+
+    class Poupanca(Conta):
+        def render(self):
+            self.saldo += self.saldo // 10
+
+    p = Poupanca()
+    p.depositar(100)
+    p.render()
+    p.saldo                # 110
+    isinstance(p, Conta)   # True
+
+Uma classe pode ter várias mães. Quem não escolhe uma é filha de object.
+
+Onde se erra: herdar só para aproveitar um método. A filha leva junto tudo o
+mais.
+[php]
+    class Conta
+    {
+        public int $saldo = 0;
+
+        public function depositar(int $valor): void
+        {
+            $this->saldo += $valor;
+        }
+    }
+
+    class Poupanca extends Conta
+    {
+        public function render(): void { $this->saldo += 10; }
+    }
+
+    $p = new Poupanca();
+    $p->depositar(100);
+    $p->render();
+    $p->saldo              // 110
+    $p instanceof Conta    // true
+
+Uma classe só pode ter uma mãe.
+
+Onde se erra: herdar só para aproveitar um método. A filha leva junto tudo o
+mais.
+[cpp]
+    class Conta {
+    public:
+        int saldo = 0;
+
+        void depositar(int valor) { saldo += valor; }
+    };
+
+    class Poupanca : public Conta {
+    public:
+        void render() { saldo += saldo / 10; }
+    };
+
+    Poupanca p;
+    p.depositar(100);
+    p.render();
+    p.saldo   // 110
+
+O public depois dos dois pontos mantém aberto o que a mãe tem de aberto. Uma
+classe pode ter várias mães.
+
+Onde se erra: esquecer esse public. A herança fica private, e de fora a
+filha parece não ter nada da mãe.

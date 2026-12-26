@@ -1,0 +1,119 @@
+Em todas, o Cadastro deixa de saber que o Email existe. Quem monta o
+programa escolhe, em um lugar só.
+[java]
+    interface Canal {
+        void enviar(String nome);
+    }
+    ...
+    class Cadastro {
+        private Canal canal;
+        Cadastro(Canal canal) {
+            this.canal = canal;
+        }
+        void inscrever(String nome) {
+            canal.enviar(nome);
+        }
+    }
+    ...
+    class Email implements Canal {
+        @Override
+        public void enviar(String nome) {
+            System.out.println("e-mail para " + nome);
+        }
+    }
+
+O construtor recebe a interface. Um canal novo entra sem que o Cadastro seja
+recompilado.
+[csharp]
+    interface ICanal
+    {
+        void Enviar(string nome);
+    }
+    ...
+    class Cadastro
+    {
+        private ICanal canal;
+        public Cadastro(ICanal canal)
+        {
+            this.canal = canal;
+        }
+        public void Inscrever(string nome)
+        {
+            canal.Enviar(nome);
+        }
+    }
+    ...
+    class Email : ICanal
+    {
+        public void Enviar(string nome)
+        {
+            Console.WriteLine($"e-mail para {nome}");
+        }
+    }
+
+Como em Java. Com construtor primário, caberia em uma linha: class
+Cadastro(ICanal canal).
+[python]
+    class Email:
+        def enviar(self, nome):
+            print("e-mail para", nome)
+    ...
+    class Cadastro:
+        def __init__(self, canal):
+            self.__canal = canal
+        def inscrever(self, nome):
+            self.__canal.enviar(nome)
+
+Não é preciso escrever a promessa: serve qualquer objeto com enviar. Por
+isso, foi só trocar o __init__.
+[php]
+    interface Canal
+    {
+        public function enviar(string $nome): void;
+    }
+    ...
+    class Cadastro
+    {
+        public function __construct(private Canal $canal)
+        {
+        }
+        public function inscrever(string $nome): void
+        {
+            $this->canal->enviar($nome);
+        }
+    }
+    ...
+    class Email implements Canal
+    {
+        public function enviar(string $nome): void
+        {
+            echo "e-mail para $nome\n";
+        }
+    }
+
+O construtor recebe a interface, e o private ali mesmo já declara e guarda.
+[cpp]
+    class Canal {
+    public:
+        virtual ~Canal() = default;
+        virtual void enviar(std::string nome) = 0;
+    };
+    class Email : public Canal {
+    public:
+        void enviar(std::string nome) override {
+            std::cout << "e-mail para " << nome << "\n";
+        }
+    };
+    ...
+    class Cadastro {
+    public:
+        Cadastro(Canal& canal) : canal(canal) {}
+        void inscrever(std::string nome) {
+            canal.enviar(nome);
+        }
+    private:
+        Canal& canal;
+    };
+
+Guarda-se uma referência, porque um objeto da classe abstrata não existe.
+Quem criou o canal continua sendo o dono dele.

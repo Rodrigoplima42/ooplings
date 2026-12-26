@@ -1,0 +1,35 @@
+O dado velho some quando a conta é feita na hora. O que muda é se quem lê
+precisa saber que há uma conta.
+[java]
+    int area() {
+        return largura * altura;
+    }
+
+É sempre um método, com parênteses. Um dado e um método podem ter o mesmo
+nome, como area e area().
+[csharp]
+    public int Area => largura * altura;
+
+Uma propriedade com => é calculada a cada leitura, e quem lê nem percebe:
+continua sala.Area.
+[python]
+    @property
+    def area(self):
+        return self.largura * self.altura
+
+Com @property, o método é lido como um dado. Por isso, em Python, ninguém
+escreve getArea() por precaução.
+[php]
+    public function area(): int
+    {
+        return $this->largura * $this->altura;
+    }
+
+É um método. Desde o PHP 8.4 também dá para calcular em uma propriedade, com
+get, mas este curso aceita o 8.3.
+[cpp]
+    int area() const {
+        return largura * altura;
+    }
+
+É um método, marcado com const para dizer que não muda nada.

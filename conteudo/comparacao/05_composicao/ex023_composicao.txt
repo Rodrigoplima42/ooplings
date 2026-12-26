@@ -1,0 +1,87 @@
+As cinco montam um objeto com outros quase do mesmo jeito. O que muda é quem
+cria a peça e onde ela mora.
+[java]
+    class Aviao {
+        private Motor esquerdo = new Motor();
+        private Motor direito = new Motor();
+        void ligar() {
+            esquerdo.ligar();
+            direito.ligar();
+        }
+        int forca() {
+            return esquerdo.forca() + direito.forca();
+        }
+    }
+
+A variável só aponta para o motor, então é preciso o new. Dá para criá-lo
+ali mesmo, ao declarar.
+[csharp]
+    class Aviao
+    {
+        private Motor esquerdo = new Motor();
+        private Motor direito = new Motor();
+        public void Ligar()
+        {
+            esquerdo.Ligar();
+            direito.Ligar();
+        }
+        public int Forca()
+        {
+            return esquerdo.Forca() + direito.Forca();
+        }
+    }
+
+Como em Java. Como o tipo já está à esquerda, dá para escrever só new().
+[python]
+    class Aviao:
+        def __init__(self):
+            self.__esquerdo = Motor()
+            self.__direito = Motor()
+        def ligar(self):
+            self.__esquerdo.ligar()
+            self.__direito.ligar()
+        def forca(self):
+            return self.__esquerdo.forca() + self.__direito.forca()
+
+As peças nascem no __init__. No corpo da classe, os aviões todos dividiriam
+os mesmos dois motores.
+[php]
+    class Aviao
+    {
+        private Motor $esquerdo;
+        private Motor $direito;
+        public function __construct()
+        {
+            $this->esquerdo = new Motor();
+            $this->direito = new Motor();
+        }
+        public function ligar(): void
+        {
+            $this->esquerdo->ligar();
+            $this->direito->ligar();
+        }
+        public function forca(): int
+        {
+            return $this->esquerdo->forca() + $this->direito->forca();
+        }
+    }
+
+Um objeto não pode ser criado ao declarar a propriedade, então o new vai
+para o construtor.
+[cpp]
+    class Aviao {
+    public:
+        void ligar() {
+            esquerdo.ligar();
+            direito.ligar();
+        }
+        int forca() const {
+            return esquerdo.forca() + direito.forca();
+        }
+    private:
+        Motor esquerdo;
+        Motor direito;
+    };
+
+O motor mora dentro do avião, sem new. Quando o avião some, os motores somem
+junto.

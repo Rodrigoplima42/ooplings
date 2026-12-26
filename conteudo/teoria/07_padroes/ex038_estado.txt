@@ -1,0 +1,121 @@
+Estado (State)
+Com uma variável e vários if, cada método repete as mesmas perguntas, e um
+estado novo mexe em todos. Com uma classe por estado, o que vale em cada um
+fica junto, e um estado novo é uma classe nova.
+
+O desenho é o mesmo do Strategy. A diferença é quem troca: lá, quem usa
+escolhe; aqui, o objeto muda sozinho. Outro jeito é o método devolver o
+próximo estado:
+
+[java]
+    interface Humor { String fala(); Humor comer(); }
+
+    class Faminto implements Humor {
+        public String fala() { return "quero pão"; }
+        public Humor comer() { return new Satisfeito(); }
+    }
+
+    class Satisfeito implements Humor {
+        public String fala() { return "que sono"; }
+        public Humor comer() { return this; }
+    }
+
+    Humor humor = new Faminto();
+    humor.fala()            // "quero pão"
+    humor = humor.comer();
+    humor.fala()            // "que sono"
+
+Onde se erra: usar o padrão para um liga e desliga. Um boolean e um if
+bastam. Ele compensa quando há vários estados e vários métodos que mudam com
+eles.
+[csharp]
+    interface IHumor { string Fala(); IHumor Comer(); }
+
+    class Faminto : IHumor
+    {
+        public string Fala() => "quero pão";
+        public IHumor Comer() => new Satisfeito();
+    }
+
+    class Satisfeito : IHumor
+    {
+        public string Fala() => "que sono";
+        public IHumor Comer() => this;
+    }
+
+    IHumor humor = new Faminto();
+    humor.Fala()             // "quero pão"
+    humor = humor.Comer();
+    humor.Fala()             // "que sono"
+
+Onde se erra: usar o padrão para um liga e desliga. Um bool e um if bastam.
+Ele compensa com vários estados e vários métodos.
+[python]
+    class Faminto:
+        def fala(self):
+            return "quero pão"
+
+        def comer(self):
+            return Satisfeito()
+
+    class Satisfeito:
+        def fala(self):
+            return "que sono"
+
+        def comer(self):
+            return self
+
+    humor = Faminto()
+    humor.fala()             # "quero pão"
+    humor = humor.comer()
+    humor.fala()             # "que sono"
+
+Onde se erra: usar o padrão para um liga e desliga. Um bool e um if bastam.
+Ele compensa quando há vários estados e vários métodos que mudam com eles.
+[php]
+    interface Humor
+    {
+        public function fala(): string;
+        public function comer(): Humor;
+    }
+
+    class Faminto implements Humor
+    {
+        public function fala(): string { return "quero pão"; }
+        public function comer(): Humor { return new Satisfeito(); }
+    }
+
+    class Satisfeito implements Humor
+    {
+        public function fala(): string { return "que sono"; }
+        public function comer(): Humor { return $this; }
+    }
+
+    $humor = new Faminto();
+    $humor = $humor->comer();
+    $humor->fala()   // "que sono"
+
+Onde se erra: usar o padrão para um liga e desliga. Um bool e um if bastam.
+[cpp]
+No exercício, os estados não guardam nada, então um objeto de cada basta
+para todas as catracas. Se guardassem, cada catraca teria os seus:
+
+    class Humor {
+    public:
+        virtual ~Humor() = default;
+        virtual std::string fala() const = 0;
+    };
+
+    class Faminto : public Humor {
+    public:
+        std::string fala() const override { return "quero pão"; }
+    };
+
+    std::unique_ptr<Humor> humor = std::make_unique<Faminto>();
+    humor->fala()   // "quero pão"
+
+O class Catraca; sozinho avisa que o nome existe. Com ele, dá para usar
+Catraca& antes de ver a classe, mas não chamar seus métodos.
+
+Onde se erra: com unique_ptr, trocar o estado dentro do método dele apaga o
+objeto que está rodando. Depois da troca, não use mais nada dele.

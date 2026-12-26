@@ -1,0 +1,32 @@
+[java]
+Ao juntar um objeto com um texto, o Java chama o toString() dele. O que veio
+de Object mostra o nome da classe e um número.
+[csharp]
+Ao juntar um objeto com um texto, o C# chama o ToString() dele. O que veio
+de object mostra só o nome da classe.
+[python]
+Ao imprimir um objeto, o Python chama o __str__ dele. O que já existia
+mostra o nome da classe e um endereço.
+[php]
+Ao usar um objeto como texto, o PHP procura nele o método __toString().
+[cpp]
+Cada << do cout é uma função, que recebe a saída e o que deve ser mostrado.
+Falta a que recebe uma Musica.
+~
+O método não imprime nada: ele monta o texto e o devolve.
+[cpp]
+Aqui quem recebe o texto é o parâmetro saida, com o mesmo << de sempre. No
+fim, devolva a própria saída, para dar para encadear outro <<.
+~
+[java]
+public String toString() { return titulo + " (" + duracao() + ")"; }
+[csharp]
+public override string ToString() { return $"{titulo} ({Duracao()})"; }
+[python]
+return f"{self.titulo} ({self.duracao()})"
+[php]
+return "$this->titulo ({$this->duracao()})"; com o tipo string depois dos
+parênteses.
+[cpp]
+std::ostream& operator<<(std::ostream& saida, const Musica& musica) e,
+dentro, return saida << musica.nome() e o resto.

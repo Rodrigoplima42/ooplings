@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'String\s+toString\(\s*\)'
+mensagem = "Quem diz como a música fica em texto é ela mesma, em toString()."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'override\s+string\s+ToString\(\s*\)'
+mensagem = "Quem diz como a música fica em texto é ela mesma, em ToString()."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'def\s+__(str|repr)__\('
+mensagem = "Quem diz como a música fica em texto é ela mesma, em __str__."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'function\s+__toString\('
+mensagem = "Quem diz como a música fica em texto é ela mesma, em __toString()."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'operator\s*<<\s*\('
+mensagem = "Ensine o << a mostrar uma música, com um operador só para ela."

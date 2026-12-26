@@ -1,0 +1,100 @@
+Membro da classe
+Um dado comum existe uma vez por objeto. Um dado da classe existe uma vez
+só, mesmo que não haja objeto nenhum. Serve para o que é de todos: uma
+contagem, um limite, um valor que nunca muda.
+
+Um método da classe é chamado pelo nome dela. Como não há um objeto por
+trás, ele não enxerga os dados de nenhum.
+
+[java]
+    class Elevador {
+        static final int LIMITE = 8;
+        int pessoas = 0;
+
+        static int limitePara(int elevadores) {
+            return LIMITE * elevadores;
+        }
+    }
+
+    Elevador.LIMITE          // 8
+    Elevador.limitePara(3)   // 24
+
+Com final, o valor da classe nunca muda, e o costume é escrever o nome em
+maiúsculas.
+
+Onde se erra: usar um dado comum dentro de um método static. O Java
+pergunta: de qual objeto?
+[csharp]
+    class Elevador
+    {
+        public const int Limite = 8;
+        public int Pessoas = 0;
+
+        public static int LimitePara(int elevadores)
+        {
+            return Limite * elevadores;
+        }
+    }
+
+    Elevador.Limite          // 8
+    Elevador.LimitePara(3)   // 24
+
+Uma const já é da classe, sem precisar de static.
+
+Onde se erra: o C# não deixa chegar a um membro da classe por um objeto. É
+sempre pelo nome dela.
+[python]
+O que está no corpo da classe, fora dos métodos, é dela:
+
+    class Elevador:
+        LIMITE = 8
+
+        @classmethod
+        def limite_para(cls, elevadores):
+            return cls.LIMITE * elevadores
+
+    a = Elevador()
+    a.LIMITE                  # 8
+    Elevador.limite_para(3)   # 24
+
+Ler por um objeto funciona: sem achar nele, o Python procura na classe.
+
+Onde se erra: escrever por um objeto não muda o da classe. Em a.LIMITE = 5,
+nasce um dado novo, só de a.
+[php]
+    class Elevador
+    {
+        public const LIMITE = 8;
+        private static int $criados = 0;
+
+        public static function limitePara(int $elevadores): int
+        {
+            return self::LIMITE * $elevadores;
+        }
+    }
+
+    Elevador::LIMITE          // 8
+    Elevador::limitePara(3)   // 24
+
+Dentro da classe, self é ela mesma. O dado leva $, em self::$criados, e a
+constante não.
+
+Onde se erra: usar $this dentro de um método static. Não há objeto ali.
+[cpp]
+    class Elevador {
+    public:
+        static constexpr int LIMITE = 8;
+
+        static int limite_para(int elevadores) {
+            return LIMITE * elevadores;
+        }
+    };
+
+    Elevador::LIMITE           // 8
+    Elevador::limite_para(3)   // 24
+
+Para um valor que muda, use inline static. O inline permite dar o valor ali
+mesmo, dentro da classe.
+
+Onde se erra: sem o inline, é preciso repetir a variável fora da classe, e
+quem esquece vê um erro do ligador, sem linha.

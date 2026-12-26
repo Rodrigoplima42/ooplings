@@ -1,0 +1,56 @@
+O laço é o mesmo de uma lista. O que muda é o nome do combinado e se é
+preciso prometê-lo.
+[java]
+    class Playlist implements Iterable<String> {
+        private List<String> musicas;
+    ...
+    @Override
+    public Iterator<String> iterator() {
+        return musicas.iterator();
+    }
+
+Promete-se com Iterable. Sem isso, o laço nem compila, mesmo que o método
+exista.
+[csharp]
+    class Playlist : IEnumerable<string>
+    {
+        private List<string> musicas;
+    ...
+    public IEnumerator<string> GetEnumerator()
+    {
+        return musicas.GetEnumerator();
+    }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+A interface pede dois GetEnumerator, um deles antigo. O foreach se
+contentaria com o primeiro, mesmo sem promessa nenhuma.
+[python]
+    def __iter__(self):
+        return iter(self.__musicas)
+
+Nada a prometer: basta existir __iter__. O mesmo método serve para list, sum
+e in.
+[php]
+    class Playlist implements IteratorAggregate
+    {
+        public function __construct(private array $musicas)
+        {
+        }
+        public function getIterator(): Iterator
+        {
+            return new ArrayIterator($this->musicas);
+        }
+    }
+
+Promete-se com IteratorAggregate. Sem isso, o laço roda, mas percorre as
+propriedades public, e aqui não há nenhuma.
+[cpp]
+    auto begin() const {
+        return musicas.begin();
+    }
+    auto end() const {
+        return musicas.end();
+    }
+
+Nada a prometer: basta existirem begin e end, que dizem onde começa e onde
+termina.

@@ -1,0 +1,26 @@
+O construtor de hoje exige os dois valores. O erro aponta a primeira linha
+que não passou todos.
+~
+[java]
+Uma classe pode ter vários construtores, desde que os parâmetros sejam
+diferentes. O Java escolhe pelo que você passou no new.
+[csharp]
+Um parâmetro pode já vir com um valor, escrito depois de um sinal de igual.
+[python]
+Um parâmetro pode já vir com um valor, escrito depois de um sinal de igual.
+[php]
+Um parâmetro pode já vir com um valor, escrito depois de um sinal de igual.
+[cpp]
+Um parâmetro pode já vir com um valor, escrito depois de um sinal de igual.
+~
+[java]
+O que recebe só o tamanho tem uma linha: this(tamanho, 0); e o outro também:
+this("médio", 0);
+[csharp]
+Fica assim: (string tamanho = "médio", int acucar = 0)
+[python]
+Fica assim: (self, tamanho="médio", acucar=0)
+[php]
+Fica assim: (string $tamanho = "médio", int $acucar = 0)
+[cpp]
+Fica assim: (std::string tamanho = "médio", int acucar = 0)

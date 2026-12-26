@@ -1,0 +1,95 @@
+Coleção protegida
+Uma classe que limita a turma a 30 alunos não limita nada se entrega a lista
+para qualquer um. O encapsulamento vale para o que está dentro do objeto, e
+uma lista dividida está dentro e fora ao mesmo tempo.
+
+Há duas saídas: entregar uma cópia, que cada um muda como quiser, ou
+entregar algo que só dá para ler.
+
+[java]
+List.copyOf faz uma cópia que ninguém consegue mudar:
+
+    class Cardapio {
+        private List<String> pratos = new ArrayList<>(List.of("sopa"));
+
+        void incluir(String prato) { pratos.add(prato); }
+
+        List<String> getPratos() { return List.copyOf(pratos); }
+    }
+
+    Cardapio c = new Cardapio();
+    c.incluir("bolo");
+    c.getPratos()            // "[sopa, bolo]"
+    c.getPratos().add("x")   // UnsupportedOperationException
+
+Assim, quem tenta descobre logo o engano. No exercício, a cópia precisa
+aceitar mudanças, porque o programa mexe nela.
+
+Onde se erra: a cópia é da lista, e não dos objetos dentro dela. Se eles
+puderem mudar, continuam divididos.
+[csharp]
+Um tipo que só lê evita a cópia:
+
+    class Cardapio
+    {
+        private List<string> pratos = ["sopa"];
+
+        public IReadOnlyList<string> Pratos => pratos.AsReadOnly();
+
+        public void Incluir(string prato) => pratos.Add(prato);
+    }
+
+    var c = new Cardapio();
+    c.Incluir("bolo");
+    c.Pratos.Count      // 2
+    c.Pratos.Add("x")   // não compila
+
+Não é uma cópia: quem guardou c.Pratos vê os pratos novos aparecerem.
+
+Onde se erra: devolver a List como IReadOnlyList, sem AsReadOnly. Uma
+conversão de volta para List abre tudo de novo.
+[python]
+Uma tupla é uma cópia que ninguém consegue mudar:
+
+    class Cardapio:
+        def __init__(self):
+            self.__pratos = ["sopa"]
+
+        def incluir(self, prato):
+            self.__pratos.append(prato)
+
+        def pratos(self):
+            return tuple(self.__pratos)
+
+    c = Cardapio()
+    c.incluir("bolo")
+    c.pratos()               # ('sopa', 'bolo')
+    c.pratos().append("x")   # AttributeError
+
+Assim, quem tenta descobre logo o engano. No exercício, a cópia precisa
+aceitar mudanças, porque o programa mexe nela.
+
+Onde se erra: a cópia é da lista, e não dos objetos dentro dela. Se eles
+puderem mudar, continuam divididos.
+[cpp]
+Uma referência const não copia e só deixa ler:
+
+    class Cardapio {
+    public:
+        void incluir(std::string prato) { pratos_.push_back(prato); }
+
+        const std::vector<std::string>& pratos() const { return pratos_; }
+
+    private:
+        std::vector<std::string> pratos_ = {"sopa"};
+    };
+
+    Cardapio c;
+    c.incluir("bolo");
+    c.pratos().size()           // 2
+    c.pratos().push_back("x")   // não compila
+
+É a forma mais usada, porque copiar uma lista grande custa tempo.
+
+Onde se erra: guardar essa referência por mais tempo que o objeto dura.
+Quando ele some, ela aponta para o nada.

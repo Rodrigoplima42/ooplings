@@ -1,0 +1,60 @@
+Aqui o C++ fica de um lado, e as outras quatro, do outro: o que o sinal de
+igual faz com um objeto.
+[java]
+    Receita festa = almoco.copiar();
+    ...
+    void dobrar(Receita receita) {
+        receita.porcoes *= 2;
+    }
+    ...
+    Receita copiar() {
+        return new Receita(nome, porcoes);
+    }
+
+O = nunca copia um objeto, e não há um jeito pronto de copiar que se
+recomende: escreve-se um método. Um método que recebe a receita mexe nela.
+[csharp]
+    var festa = almoco.Copiar();
+    ...
+    void Dobrar(Receita receita)
+    {
+        receita.Porcoes *= 2;
+    }
+    ...
+    public Receita Copiar()
+    {
+        return new Receita(Nome, Porcoes);
+    }
+
+Como em Java. Mas, se Receita fosse uma struct, e não uma class, o =
+copiaria tudo.
+[python]
+    def copiar(self):
+        return Receita(self.nome, self.porcoes)
+    ...
+    def dobrar(receita):
+        receita.porcoes *= 2
+    ...
+    festa = almoco.copiar()
+
+Como em Java. O módulo copy, da própria linguagem, tem copy() para não
+precisar escrever o método.
+[php]
+    function dobrar(Receita $receita): void
+    {
+        $receita->porcoes *= 2;
+    }
+    ...
+    $festa = clone $almoco;
+
+A cópia já vem pronta na linguagem, com clone. Só os objetos dividem: um
+array é copiado pelo =.
+[cpp]
+    void dobrar(Receita& receita) {
+        receita.porcoes *= 2;
+    }
+    ...
+    Receita festa = almoco;
+
+O contrário: o = copia, e dividir é que precisa de uma marca, o &. O mesmo
+vale para o que uma função recebe.

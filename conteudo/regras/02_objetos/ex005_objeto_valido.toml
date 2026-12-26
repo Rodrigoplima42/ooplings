@@ -1,0 +1,5 @@
+[[regra]]
+exige = '\b(throw|raise)\b'
+mensagem = """
+Quem recusa é o construtor, lançando o erro. Assim, nenhuma parte do programa
+consegue criar um horário que não existe."""

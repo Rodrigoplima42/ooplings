@@ -1,0 +1,22 @@
+Trocar a soma por total() dentro de recibo já acertaria o número. Mas Pedido
+continuaria mudando sempre que alguém quisesse outro texto no recibo.
+~
+Recibo guarda o pedido e faz duas perguntas a ele: quantos itens e qual o
+total. É o mesmo texto de antes, sem laço e sem soma.
+~
+[java]
+Comece por class Recibo { private Pedido pedido; Recibo(Pedido pedido) {
+this.pedido = pedido; } e, em texto(), use pedido.quantidade() e
+pedido.total().
+[csharp]
+Comece por class Recibo com um private Pedido pedido, preenchido no
+construtor. Em Texto(), use pedido.Quantidade() e pedido.Total().
+[python]
+No __init__, self.__pedido = pedido. Em texto(), use
+self.__pedido.quantidade() e self.__pedido.total().
+[php]
+class Recibo com public function __construct(private Pedido $pedido) { }. Em
+texto(), use $this->pedido->quantidade() e $this->pedido->total().
+[cpp]
+Recibo(const Pedido& pedido) : pedido(pedido) {} e, em private:, const
+Pedido& pedido; Em texto(), use pedido.quantidade() e pedido.total().

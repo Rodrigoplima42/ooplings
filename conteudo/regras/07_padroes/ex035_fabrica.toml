@@ -1,0 +1,4 @@
+[[regra]]
+linguagens = ["java", "csharp", "php"]
+exige = 'new\s+Som\(\)\s*;?[\s\S]*throw\s+new|throw\s+new[\s\S]*new\s+Som\(\)'
+mensagem = "A fábrica precisa decidir os três casos: imagem, som e o que ela não sabe abrir."

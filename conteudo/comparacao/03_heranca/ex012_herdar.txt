@@ -1,0 +1,50 @@
+Uma linha basta para herdar. O que muda é como se escreve e quantas mães
+cada linguagem permite.
+[java]
+    class Mago extends Personagem {
+        void curar() {
+            vida += 3;
+        }
+    }
+
+A palavra é extends, e a mãe é uma só. Toda classe acaba sendo filha de
+Object.
+[csharp]
+    class Mago : Personagem
+    {
+        public void Curar()
+        {
+            Vida += 3;
+        }
+    }
+
+Dois pontos no lugar da palavra, e também uma mãe só.
+[python]
+    class Mago(Personagem):
+        """Um personagem que sabe se curar."""
+        def curar(self):
+            self.vida += 3
+
+A mãe vai entre parênteses, e pode haver mais de uma. Se as duas têm o mesmo
+método, vale o da que foi escrita primeiro.
+[php]
+    class Mago extends Personagem
+    {
+        public function curar(): void
+        {
+            $this->vida += 3;
+        }
+    }
+
+Igual ao Java, com extends e uma mãe só. Mas não existe uma classe de que
+todas sejam filhas.
+[cpp]
+    class Mago : public Personagem {
+    public:
+        void curar() {
+            vida += 3;
+        }
+    };
+
+Também aceita várias mães. O public é preciso porque, em uma class, a
+herança é private se ninguém disser nada.

@@ -1,0 +1,127 @@
+D: receber em vez de criar
+O D vem de Dependency Inversion, inverter a dependência. A classe que
+importa, a da regra, não deve conhecer os detalhes de como se envia, grava
+ou busca. Ela diz do que precisa em uma interface, e quem a cria entrega
+algo que sirva.
+
+O maior ganho aparece nos testes: dá para entregar um objeto de mentira, que
+só anota o que foi pedido.
+
+[java]
+    interface Relogio { int hora(); }
+
+    class Saudacao {
+        private Relogio relogio;
+        Saudacao(Relogio relogio) { this.relogio = relogio; }
+
+        String texto() {
+            return relogio.hora() < 12 ? "bom dia" : "boa tarde";
+        }
+    }
+
+    new Saudacao(() -> 9).texto()    // "bom dia"
+    new Saudacao(() -> 15).texto()   // "boa tarde"
+
+Sem o relógio por fora, este teste só passaria de manhã.
+
+Entregar pelo construtor se chama injeção de dependência. Ferramentas como o
+Spring fazem isso sozinhas, mas a ideia é só esta.
+
+Onde se erra: fazer isso com tudo. Uma String ou uma lista podem ser criadas
+ali mesmo: ninguém vai trocá-las.
+[csharp]
+    interface IRelogio { int Hora(); }
+
+    class Fixo(int hora) : IRelogio { public int Hora() => hora; }
+
+    class Saudacao(IRelogio relogio)
+    {
+        public string Texto() =>
+            relogio.Hora() < 12 ? "bom dia" : "boa tarde";
+    }
+
+    new Saudacao(new Fixo(9)).Texto()    // "bom dia"
+    new Saudacao(new Fixo(15)).Texto()   // "boa tarde"
+
+Sem o relógio por fora, este teste só passaria de manhã.
+
+Entregar pelo construtor se chama injeção de dependência. O ASP.NET faz isso
+sozinho, mas a ideia é só esta.
+
+Onde se erra: fazer isso com tudo. Uma string ou uma lista podem ser criadas
+ali mesmo: ninguém vai trocá-las.
+[python]
+    class Fixo:
+        def __init__(self, hora):
+            self.__hora = hora
+
+        def hora(self):
+            return self.__hora
+
+    class Saudacao:
+        def __init__(self, relogio):
+            self.__relogio = relogio
+
+        def texto(self):
+            hora = self.__relogio.hora()
+            return "bom dia" if hora < 12 else "boa tarde"
+
+    Saudacao(Fixo(9)).texto()    # "bom dia"
+    Saudacao(Fixo(15)).texto()   # "boa tarde"
+
+Sem o relógio por fora, este teste só passaria de manhã.
+
+Onde se erra: dar um padrão já criado, como relogio=Relogio(). Ele nasce uma
+vez só, e todos os objetos dividem o mesmo.
+[php]
+    interface Relogio { public function hora(): int; }
+
+    class Fixo implements Relogio
+    {
+        public function __construct(private int $hora) { }
+        public function hora(): int { return $this->hora; }
+    }
+
+    class Saudacao
+    {
+        public function __construct(private Relogio $relogio) { }
+
+        public function texto(): string
+        {
+            return $this->relogio->hora() < 12 ? "bom dia" : "boa tarde";
+        }
+    }
+
+    (new Saudacao(new Fixo(9)))->texto()   // "bom dia"
+
+Entregar pelo construtor se chama injeção de dependência. O Laravel faz isso
+sozinho, mas a ideia é só esta.
+
+Onde se erra: fazer isso com tudo. Um array pode ser criado ali mesmo:
+ninguém vai trocá-lo.
+[cpp]
+    class Relogio {
+    public:
+        virtual int hora() const = 0;
+    };
+
+    class Fixo : public Relogio {
+    public:
+        int hora() const override { return 9; }
+    };
+
+    class Saudacao {
+    public:
+        Saudacao(const Relogio& relogio) : relogio(relogio) {}
+        std::string texto() const {
+            return relogio.hora() < 12 ? "bom dia" : "boa tarde";
+        }
+
+    private:
+        const Relogio& relogio;
+    };
+
+    Saudacao(Fixo()).texto()   // "bom dia"
+
+Onde se erra: guardar a referência e deixar o objeto sumir antes. Quem cria
+os dois precisa manter o relógio vivo enquanto usar a saudação.

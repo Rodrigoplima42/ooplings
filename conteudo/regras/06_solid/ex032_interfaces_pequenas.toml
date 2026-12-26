@@ -1,0 +1,7 @@
+[[regra]]
+proibe = 'class\s+Simples\b(?:(?!class\s+Completa)[\s\S])*\b(String|string|def|function)\s+[dD]igitalizar\s*\('
+mensagem = "Simples não digitaliza, então não deveria ter esse método. Divida a interface em duas."
+
+[[regra]]
+exige = '(interface|class)\s+I?Impressora\b[\s\S]*(interface|class)\s+I?Digitalizadora\b|(interface|class)\s+I?Digitalizadora\b[\s\S]*(interface|class)\s+I?Impressora\b'
+mensagem = "Faltam as duas interfaces pequenas: uma para imprimir e outra para digitalizar."

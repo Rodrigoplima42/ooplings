@@ -1,0 +1,31 @@
+O 0 de Forma não é a área de nada. Ele só serve para o programa não
+reclamar, e é justamente a reclamação que faria falta.
+~
+[java]
+Um método abstract não tem corpo: termina em ponto e vírgula, sem chaves. E
+só uma classe abstract pode ter um.
+[csharp]
+Um método abstract não tem corpo: termina em ponto e vírgula, sem chaves. O
+abstract fica no lugar do virtual. E só uma classe abstract pode ter um.
+[python]
+O @abstractmethod só funciona em uma classe que herda de ABC. Os dois já
+estão importados.
+[php]
+Um método abstract não tem corpo: termina em ponto e vírgula, sem chaves. E
+só uma classe abstract pode ter um.
+[cpp]
+Em C++ não se escreve abstract. Uma classe com um método = 0 já é abstrata.
+~
+[java]
+abstract class Forma e, dentro dela, abstract int area();
+[csharp]
+abstract class Forma e, dentro dela, public abstract int Area();
+[python]
+class Forma(ABC): e, na linha de cima do def area, @abstractmethod. No corpo
+basta uma frase entre aspas.
+[php]
+abstract class Forma e, dentro dela, abstract public function area(): int;
+[cpp]
+virtual int area() = 0;
+~
+No triângulo, escreva o método como no quadrado, com a outra conta.

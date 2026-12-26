@@ -1,0 +1,57 @@
+Não precisa sair tudo de uma vez. Comece por Item e Livro, depois Filme, e
+deixe a Biblioteca para o fim. Os erros vão sumindo aos poucos.
+~
+[java]
+Item não conta o título a ninguém: ele responde se é aquele. Um método
+boolean temTitulo(String procurado) resolve, e um boolean livre() ajuda na
+conta.
+[csharp]
+Item não conta o título a ninguém: ele responde se é aquele. Um método
+public bool TemTitulo(string procurado) resolve, e um public bool Livre()
+ajuda na conta.
+[python]
+Item não conta o título a ninguém: ele responde se é aquele. Um método
+tem_titulo(self, procurado) resolve, e um livre(self) ajuda na conta.
+[php]
+Item não conta o título a ninguém: ele responde se é aquele. Um método
+temTitulo(string $procurado): bool resolve, e um livre(): bool ajuda na
+conta.
+[cpp]
+Item não conta o título a ninguém: ele responde se é aquele. Um método bool
+tem_titulo(std::string procurado) const resolve, e um bool livre() const
+ajuda na conta.
+~
+[java]
+Em Item, emprestar() confere se já está emprestado, marca e termina com
+return prazo(); Quem responde é a filha: protected abstract int prazo();
+[csharp]
+Em Item, Emprestar() confere se já está emprestado, marca e termina com
+return Prazo(); Quem responde é a filha: protected abstract int Prazo();
+[python]
+Em Item, emprestar confere se já está emprestado, marca e termina com return
+self.prazo() Quem responde é a filha: prazo leva @abstractmethod.
+[php]
+Em Item, emprestar() confere se já está emprestado, marca e termina com
+return $this->prazo(); Quem responde é a filha: abstract protected function
+prazo(): int;
+[cpp]
+Em Item, emprestar() confere se já está emprestado, marca e termina com
+return prazo(); Quem responde é a filha: virtual int prazo() const = 0;
+~
+[java]
+Na Biblioteca, emprestar percorre os itens. Achou: return item.emprestar();
+O throw fica depois do laço, porque só ali se sabe que nenhum serviu.
+[csharp]
+Na Biblioteca, Emprestar percorre os itens. Achou: return item.Emprestar();
+O throw fica depois do laço, porque só ali se sabe que nenhum serviu.
+[python]
+Na Biblioteca, emprestar percorre os itens. Achou: return item.emprestar() O
+raise fica depois do laço, porque só ali se sabe que nenhum serviu.
+[php]
+Na Biblioteca, emprestar percorre os itens. Achou: return
+$item->emprestar(); O throw fica depois do laço, porque só ali se sabe que
+nenhum serviu.
+[cpp]
+Na Biblioteca, a lista é std::vector<std::unique_ptr<Item>>. Guardar é
+itens.push_back(std::move(item)); e percorrer pede & no laço, porque um
+unique_ptr não é copiado.

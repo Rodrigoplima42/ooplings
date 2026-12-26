@@ -1,0 +1,83 @@
+Todas guardam uma lista de quem cumpre o combinado e a percorrem. É o
+polimorfismo trabalhando.
+[java]
+    class Canal {
+        private List<Inscrito> inscritos = new ArrayList<>();
+        void inscrever(Inscrito novo) {
+            inscritos.add(novo);
+        }
+        void publicar(String video) {
+            for (Inscrito inscrito : inscritos) {
+                inscrito.avisar(video);
+            }
+        }
+    }
+
+Uma lista da interface aceita qualquer classe que a cumpra. Só entra quem
+sabe ser avisado.
+[csharp]
+    class Canal
+    {
+        private List<IInscrito> inscritos = [];
+        public void Inscrever(IInscrito novo)
+        {
+            inscritos.Add(novo);
+        }
+        public void Publicar(string video)
+        {
+            foreach (IInscrito inscrito in inscritos)
+            {
+                inscrito.Avisar(video);
+            }
+        }
+    }
+
+Feito à mão, fica como em Java. No dia a dia, usa-se event, que já traz a
+lista e o laço.
+[python]
+    class Canal:
+        def __init__(self):
+            self.__inscritos = []
+        def inscrever(self, novo):
+            self.__inscritos.append(novo)
+        def publicar(self, video):
+            for inscrito in self.__inscritos:
+                inscrito.avisar(video)
+
+A lista aceita qualquer coisa. Se alguém sem avisar entrar, o erro só vem na
+hora de publicar.
+[php]
+    class Canal
+    {
+        private array $inscritos = [];
+        public function inscrever(Inscrito $novo): void
+        {
+            $this->inscritos[] = $novo;
+        }
+        public function publicar(string $video): void
+        {
+            foreach ($this->inscritos as $inscrito) {
+                $inscrito->avisar($video);
+            }
+        }
+    }
+
+O array aceita tudo, mas o tipo do parâmetro de inscrever só deixa passar
+quem cumpre a interface.
+[cpp]
+    class Canal {
+    public:
+        void inscrever(Inscrito& novo) {
+            inscritos.push_back(&novo);
+        }
+        void publicar(std::string video) {
+            for (Inscrito* inscrito : inscritos) {
+                inscrito->avisar(video);
+            }
+        }
+    private:
+        std::vector<Inscrito*> inscritos;
+    };
+
+A lista guarda endereços: o canal não é dono das pessoas, que precisam durar
+mais que ele.

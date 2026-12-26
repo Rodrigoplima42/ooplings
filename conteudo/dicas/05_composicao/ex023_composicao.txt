@@ -1,0 +1,34 @@
+Ao herdar, o avião vira um motor só, e não há como herdar duas vezes. Como
+dado, cabem quantos forem precisos.
+~
+Sem a herança, o avião perde ligar e forca. Escreva os dois nele, e cada um
+só repassa o pedido aos motores.
+~
+[java]
+private Motor esquerdo = new Motor(); e o mesmo para o direito.
+[csharp]
+private Motor esquerdo = new Motor(); e o mesmo para o direito.
+[python]
+No __init__: self.__esquerdo = Motor() e o mesmo para o direito.
+[php]
+Declare private Motor $esquerdo; e, no __construct, $this->esquerdo = new
+Motor(); O mesmo para o direito.
+[cpp]
+Depois de private: basta Motor esquerdo; e Motor direito; O public: vem
+antes dos métodos.
+~
+[java]
+Em ligar, chame esquerdo.ligar() e direito.ligar(). Em forca, devolva
+esquerdo.forca() + direito.forca().
+[csharp]
+Em Ligar, chame esquerdo.Ligar() e direito.Ligar(). Em Forca, devolva
+esquerdo.Forca() + direito.Forca().
+[python]
+Em ligar, chame self.__esquerdo.ligar() e o do direito. Em forca, devolva a
+soma das duas forças.
+[php]
+Em ligar, chame $this->esquerdo->ligar() e o do direito. Em forca, devolva a
+soma das duas forças.
+[cpp]
+Em ligar, chame esquerdo.ligar() e direito.ligar(). Em forca, devolva
+esquerdo.forca() + direito.forca().

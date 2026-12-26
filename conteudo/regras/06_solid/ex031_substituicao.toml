@@ -1,0 +1,9 @@
+[[regra]]
+linguagens = ["java", "csharp", "php", "cpp"]
+proibe = '\btry\b'
+mensagem = "Quem chama não deveria precisar se proteger da filha. Faça a Poupanca devolver false, como a mãe."
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\btry\b'
+mensagem = "Quem chama não deveria precisar se proteger da filha. Faça a Poupanca devolver False, como a mãe."

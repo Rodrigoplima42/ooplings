@@ -1,0 +1,81 @@
+O combinado é o mesmo nas cinco. Três têm uma palavra para ele, e duas usam
+uma classe abstrata.
+[java]
+    interface Avisador {
+        String enviar(String texto);
+    }
+    ...
+    class Sms implements Avisador {
+        private String numero;
+    ...
+    @Override
+    public String enviar(String texto) {
+        return "SMS para " + numero + ": " + texto;
+    }
+
+Promete-se com implements. Os métodos da interface são public sem dizer, e
+na classe é preciso dizer.
+[csharp]
+    interface IAvisador
+    {
+        string Enviar(string texto);
+    }
+    ...
+    class Sms : IAvisador
+    {
+        private string numero;
+    ...
+    public string Enviar(string texto)
+    {
+        return $"SMS para {numero}: {texto}";
+    }
+
+Usa os mesmos dois pontos da herança. O I no começo do nome é só costume,
+mas todos seguem.
+[python]
+    class Avisador(ABC):
+        @abstractmethod
+        def enviar(self, texto):
+            """Devolve o que foi enviado."""
+    ...
+    class Sms(Avisador):
+        def __init__(self, numero):
+            self.numero = numero
+        def enviar(self, texto):
+            return f"SMS para {self.numero}: {texto}"
+
+Não há interface: é uma classe abstrata, e a herança é opcional. Para o
+laço, basta que o método exista.
+[php]
+    interface Avisador
+    {
+        public function enviar(string $texto): string;
+    }
+    ...
+    class Sms implements Avisador
+    {
+        public function __construct(private string $numero)
+        {
+        }
+        public function enviar(string $texto): string
+        {
+            return "SMS para $this->numero: $texto";
+        }
+    }
+
+Como em Java, com implements. A promessa é conferida ao carregar o arquivo.
+[cpp]
+    class Avisador {
+    public:
+        virtual std::string enviar(std::string texto) const = 0;
+    };
+    ...
+    class Sms : public Avisador {
+    public:
+        Sms(std::string numero) : numero(numero) {}
+        std::string enviar(std::string texto) const override {
+            return "SMS para " + numero + ": " + texto;
+        }
+
+Uma classe só com métodos = 0 faz o papel. Promete-se com a mesma herança de
+sempre.

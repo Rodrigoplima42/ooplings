@@ -1,0 +1,39 @@
+Todas têm um lugar combinado para dizer como o objeto fica em texto, e o
+chamam sozinhas na hora de mostrar.
+[java]
+    @Override
+    public String toString() {
+        return titulo + " (" + duracao() + ")";
+    }
+
+Vem de Object, então todo objeto já tem um, só que ruim. Por isso o
+@Override.
+[csharp]
+    public override string ToString()
+    {
+        return $"{titulo} ({Duracao()})";
+    }
+
+Vem de object, como em Java. Dentro de um texto com $, ele é chamado sem
+ninguém pedir.
+[python]
+    def __str__(self):
+        return f"{self.titulo} ({self.duracao()})"
+
+São dois: __str__, para mostrar, e __repr__, para quem programa. Uma lista
+impressa usa o segundo.
+[php]
+    public function __toString(): string
+    {
+        return "$this->titulo ({$this->duracao()})";
+    }
+
+Nada vem pronto: sem o __toString(), usar o objeto como texto derruba o
+programa.
+[cpp]
+    std::ostream& operator<<(std::ostream& saida, const Musica& musica) {
+        return saida << musica.nome() << " (" << musica.duracao() << ")";
+    }
+
+Não é um método, e sim uma função de fora, porque quem recebe é o cout. Sem
+ela, mostrar o objeto nem compila.

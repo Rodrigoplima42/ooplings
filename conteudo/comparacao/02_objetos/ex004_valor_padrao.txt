@@ -1,0 +1,45 @@
+Um valor que quase sempre é o mesmo não deveria ser obrigatório. Quatro das
+cinco resolvem isso no próprio parâmetro.
+[java]
+    Cafe(String tamanho) {
+        this(tamanho, 0);
+    }
+    Cafe() {
+        this("médio", 0);
+    }
+
+Não existe valor padrão em parâmetro. São vários construtores, e os menores
+chamam o completo com this(...), para a regra ficar em um lugar só.
+[csharp]
+    public Cafe(string tamanho = "médio", int acucar = 0)
+    {
+        this.tamanho = tamanho;
+        this.acucar = acucar;
+    }
+
+Dá para pular o primeiro e mudar só o segundo, dizendo o nome: new
+Cafe(acucar: 3).
+[python]
+    def __init__(self, tamanho="médio", acucar=0):
+        self.tamanho = tamanho
+        self.acucar = acucar
+
+Dá para pular o primeiro e mudar só o segundo, dizendo o nome:
+Cafe(acucar=3). Um segundo __init__ apagaria o primeiro.
+[php]
+    public function __construct(string $tamanho = "médio", int $acucar = 0)
+    {
+        $this->tamanho = $tamanho;
+        $this->acucar = $acucar;
+    }
+
+Dá para pular o primeiro e mudar só o segundo, dizendo o nome: new
+Cafe(acucar: 3). Um segundo __construct é um erro.
+[cpp]
+    Cafe(std::string tamanho = "médio", int acucar = 0) {
+        this->tamanho = tamanho;
+        this->acucar = acucar;
+    }
+
+Só o que está no fim pode ficar de fora: não há como dizer o nome do
+parâmetro. Também valem vários construtores, como em Java.

@@ -1,0 +1,5 @@
+[[regra]]
+exige = 'Pedido\s*(\.|::)\s*[qQ]uantos\('
+mensagem = """
+Pergunte a contagem à própria classe, com Pedido e o método quantos, sem
+escrever o 3 à mão."""

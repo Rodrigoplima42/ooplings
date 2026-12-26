@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "php"]
+exige = 'class\s+Mago\s+extends\s+Personagem\b'
+mensagem = "O mago não deve repetir o que Personagem já sabe. Faça-o herdar dele."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'class\s+Mago\s*(\(\s*\))?\s*:\s*Personagem\b'
+mensagem = "O mago não deve repetir o que Personagem já sabe. Faça-o herdar dele."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Mago\s*\(\s*Personagem\b'
+mensagem = "O mago não deve repetir o que Personagem já sabe. Faça-o herdar dele."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = '(class|struct)\s+Mago\s*(final\s*)?:\s*(public\s+)?Personagem\b'
+mensagem = "O mago não deve repetir o que Personagem já sabe. Faça-o herdar dele."

@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "cpp"]
+exige = 'publicar\s*\([^)]*\)\s*\{[\s\S]*?(\bfor\b|forEach|for_each|while)'
+mensagem = "O canal precisa percorrer a lista de inscritos e avisar cada um."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'Publicar\s*\(\s*string[\s\S]*?(foreach|ForEach|\bfor\b|while|Invoke)'
+mensagem = "O canal precisa percorrer a lista de inscritos e avisar cada um."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'def\s+publicar\([\s\S]*?\bfor\b'
+mensagem = "O canal precisa percorrer a lista de inscritos e avisar cada um."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'function\s+publicar\([\s\S]*?(foreach|array_walk|array_map|\bfor\b)'
+mensagem = "O canal precisa percorrer a lista de inscritos e avisar cada um."

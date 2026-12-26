@@ -1,0 +1,117 @@
+Construtor da mãe
+Um objeto da filha tem uma parte que é da mãe, e cada construtor cuida da
+sua. A da mãe vem primeiro, porque a filha pode precisar dela pronta.
+
+Isso também mantém a promessa da mãe: se o construtor dela recusa um preço
+negativo, nenhuma filha escapa.
+
+[java]
+    class Animal {
+        String nome;
+
+        Animal(String nome) { this.nome = nome; }
+    }
+
+    class Cachorro extends Animal {
+        String raca;
+
+        Cachorro(String nome, String raca) {
+            super(nome);
+            this.raca = raca;
+        }
+    }
+
+    new Cachorro("Rex", "boxer").nome   // "Rex"
+
+Se você não escreve super(...), o Java põe um super() sem nada. Isso só
+funciona se a mãe tiver um construtor sem parâmetros.
+
+Onde se erra: a filha não herda os construtores. Se a mãe tem três, a filha
+começa sem nenhum deles.
+[csharp]
+    class Animal(string nome)
+    {
+        public string Nome { get; } = nome;
+    }
+
+    class Cachorro : Animal
+    {
+        public string Raca { get; }
+
+        public Cachorro(string nome, string raca) : base(nome)
+        {
+            Raca = raca;
+        }
+    }
+
+    new Cachorro("Rex", "boxer").Nome   // "Rex"
+
+Se você não escreve base(...), o C# chama o construtor sem parâmetros da
+mãe. Se ela não tiver um, não compila.
+
+Onde se erra: a filha não herda os construtores. Se a mãe tem três, a filha
+começa sem nenhum deles.
+[python]
+    class Animal:
+        def __init__(self, nome):
+            self.nome = nome
+
+    class Cachorro(Animal):
+        def __init__(self, nome, raca):
+            super().__init__(nome)
+            self.raca = raca
+
+    class Gato(Animal):
+        """Sem __init__, vale o da mãe."""
+
+    Cachorro("Rex", "boxer").nome   # "Rex"
+    Gato("Mia").nome                # "Mia"
+
+O super() é a mãe. Por ele, o self vai sozinho, sem ser escrito.
+
+Onde se erra: esquecer a chamada não dá erro ali. Ele só aparece depois,
+quando alguém procura um dado que nunca foi guardado.
+[php]
+    class Animal
+    {
+        public function __construct(public string $nome)
+        {
+        }
+    }
+
+    class Cachorro extends Animal
+    {
+        public function __construct(string $nome, public string $raca)
+        {
+            parent::__construct($nome);
+        }
+    }
+
+    (new Cachorro("Rex", "boxer"))->nome   // "Rex"
+
+Uma filha sem __construct usa o da mãe.
+
+Onde se erra: repetir public no $nome da filha. Isso cria a propriedade de
+novo, quando ela já veio da mãe. Só o que é novo leva public.
+[cpp]
+    class Animal {
+    public:
+        std::string nome;
+        Animal(std::string nome) : nome(nome) {}
+    };
+
+    class Cachorro : public Animal {
+    public:
+        std::string raca;
+
+        Cachorro(std::string nome, std::string raca)
+            : Animal(nome), raca(raca) {}
+    };
+
+    Cachorro("Rex", "boxer").nome   // "Rex"
+
+Depois dos dois pontos vem a lista de inicialização: primeiro a mãe, depois
+os dados. Tudo ali acontece antes do corpo.
+
+Onde se erra: escrever Animal(nome); no corpo do construtor. Isso não monta
+a parte da mãe, e sim outra coisa, solta.

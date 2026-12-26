@@ -1,0 +1,27 @@
+São duas portas abertas: a lista que saiu da turma e a que entrou nela. Nos
+dois casos, há duas pessoas com a mesma lista na mão.
+~
+[java]
+Copie nas duas portas. O new ArrayList<>(lista) cria outra lista com os
+mesmos itens.
+[csharp]
+Copie nas duas portas. O new List<string>(lista) cria outra lista com os
+mesmos itens.
+[python]
+Copie nas duas portas. O list(lista) cria outra lista com os mesmos itens.
+[cpp]
+Em C++, copiar é o normal, e quem impede é o &. Procure onde ele aparece na
+classe.
+~
+[java]
+Na entrada, this.alunos = new ArrayList<>(alunos); e, na saída, return new
+ArrayList<>(alunos);
+[csharp]
+Na entrada, this.alunos = new List<string>(alunos); e, na saída, return new
+List<string>(alunos);
+[python]
+Na entrada, self.__alunos = list(alunos) e, na saída, return
+list(self.__alunos)
+[cpp]
+Tire o & do tipo que ver_alunos devolve e o do dado alunos, em private:. O
+do parâmetro pode ficar.

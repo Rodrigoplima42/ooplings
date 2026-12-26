@@ -1,0 +1,119 @@
+Decorador (Decorator)
+É composição e polimorfismo juntos: o objeto de fora cumpre a mesma promessa
+do de dentro, repassa o pedido e acrescenta algo antes ou depois. Quem usa
+não percebe a diferença.
+
+Com herança, três acréscimos dariam oito classes, uma para cada mistura. Com
+decoradores, são três, combinadas na hora.
+
+[java]
+    interface Texto { String ver(); }
+
+    class Puro implements Texto {
+        public String ver() { return "oi"; }
+    }
+
+    class Entre implements Texto {
+        private Texto texto;
+        Entre(Texto texto) { this.texto = texto; }
+
+        public String ver() { return "[" + texto.ver() + "]"; }
+    }
+
+    new Entre(new Puro()).ver()              // "[oi]"
+    new Entre(new Entre(new Puro())).ver()   // "[[oi]]"
+
+A leitura de arquivos do Java é montada assim: new BufferedReader(new
+FileReader(nome)).
+
+Onde se erra: a ordem importa quando os acréscimos dependem um do outro. Um
+desconto de 10% antes do frete não é o mesmo que depois.
+[csharp]
+    interface ITexto { string Ver(); }
+
+    class Puro : ITexto { public string Ver() => "oi"; }
+
+    class Entre(ITexto texto) : ITexto
+    {
+        public string Ver() => "[" + texto.Ver() + "]";
+    }
+
+    new Entre(new Puro()).Ver()              // "[oi]"
+    new Entre(new Entre(new Puro())).Ver()   // "[[oi]]"
+
+O .NET faz assim com arquivos: um GZipStream embrulha outro Stream e também
+é um Stream.
+
+Onde se erra: a ordem importa quando os acréscimos dependem um do outro. Um
+desconto de 10% antes do frete não é o mesmo que depois.
+[python]
+    class Puro:
+        def ver(self):
+            return "oi"
+
+    class Entre:
+        def __init__(self, texto):
+            self.__texto = texto
+
+        def ver(self):
+            return "[" + self.__texto.ver() + "]"
+
+    Entre(Puro()).ver()          # "[oi]"
+    Entre(Entre(Puro())).ver()   # "[[oi]]"
+
+O @algo que se escreve em cima de uma função é a mesma ideia aplicada a
+funções: ela é trocada por outra que a embrulha.
+
+Onde se erra: a ordem importa quando os acréscimos dependem um do outro. Um
+desconto de 10% antes do frete não é o mesmo que depois.
+[php]
+    interface Texto { public function ver(): string; }
+
+    class Puro implements Texto
+    {
+        public function ver(): string { return "oi"; }
+    }
+
+    class Entre implements Texto
+    {
+        public function __construct(private Texto $texto) { }
+
+        public function ver(): string
+        {
+            return "[" . $this->texto->ver() . "]";
+        }
+    }
+
+    (new Entre(new Puro()))->ver()              // "[oi]"
+    (new Entre(new Entre(new Puro())))->ver()   // "[[oi]]"
+
+Os middlewares do Laravel são a mesma ideia: cada um embrulha o próximo.
+
+Onde se erra: a ordem importa quando um acréscimo depende do outro.
+[cpp]
+    class Texto {
+    public:
+        virtual std::string ver() const = 0;
+    };
+
+    class Puro : public Texto {
+    public:
+        std::string ver() const override { return "oi"; }
+    };
+
+    class Entre : public Texto {
+    public:
+        Entre(const Texto& texto) : texto(texto) {}
+        std::string ver() const override { return "[" + texto.ver() + "]"; }
+
+    private:
+        const Texto& texto;
+    };
+
+    Entre(Puro()).ver()   // "[oi]"
+
+Com referências, os de dentro precisam durar tanto quanto os de fora. Para o
+de fora ser o dono, guarda-se um unique_ptr.
+
+Onde se erra: escrever Entre(Entre(Puro())). O C++ entende uma cópia, e não
+um embrulho no outro.

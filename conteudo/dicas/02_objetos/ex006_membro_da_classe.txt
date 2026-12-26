@@ -1,0 +1,32 @@
+Hoje cada pedido nasce com a contagem em 0, soma 1 e fica com 1. Os pedidos
+não enxergam a contagem uns dos outros.
+~
+[java]
+A palavra static, antes do tipo, faz o dado ser da classe: um só, dividido
+por todos os objetos.
+[csharp]
+A palavra static, antes do tipo, faz o dado ser da classe: um só, dividido
+por todos os objetos.
+[python]
+Escrever em self.criados cria um dado novo, só daquele objeto. O da classe
+continua em 0. Para mudar o da classe, use o nome dela.
+[php]
+A palavra static, depois de private, faz o dado ser da classe. Ele não é
+mais de $this: chega-se a ele com self::$criados.
+[cpp]
+As palavras inline static, antes do tipo, fazem o dado ser da classe: um só,
+dividido por todos os objetos.
+~
+[java]
+static int quantos() { return criados; } e, no programa, Pedido.quantos().
+[csharp]
+public static int Quantos() { return criados; } e, no programa,
+Pedido.Quantos().
+[python]
+Pedido.criados += 1 no __init__. O método leva @classmethod na linha de cima
+e recebe cls no lugar de self.
+[php]
+public static function quantos(): int { return self::$criados; } e, no
+programa, Pedido::quantos().
+[cpp]
+static int quantos() { return criados; } e, no programa, Pedido::quantos().

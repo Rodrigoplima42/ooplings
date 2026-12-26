@@ -1,0 +1,111 @@
+Objeto sempre válido
+Uma classe pode prometer algo sobre os próprios dados, como "a hora está
+entre 0 e 23". Essa promessa se chama invariante. O construtor a faz valer
+no começo, e cada método a mantém depois.
+
+Lançar o erro no construtor impede o objeto de existir. Se ele só avisasse
+na tela, o programa seguiria com um objeto quebrado, e o problema apareceria
+longe dali.
+
+[java]
+    class Nota {
+        private final int valor;
+
+        Nota(int valor) {
+            if (valor > 10) {
+                throw new IllegalArgumentException("maior que 10");
+            }
+            this.valor = valor;
+        }
+
+        int getValor() {
+            return valor;
+        }
+    }
+
+    new Nota(8).getValor()    // 8
+    new Nota(11).getValor()   // IllegalArgumentException
+
+O final impede que o valor mude depois, então basta conferir uma vez.
+
+Onde se erra: guardar primeiro e conferir depois. A regra fica mais segura
+no começo do construtor.
+[csharp]
+    class Nota
+    {
+        public int Valor { get; }
+
+        public Nota(int valor)
+        {
+            if (valor > 10)
+            {
+                throw new ArgumentException("maior que 10");
+            }
+            Valor = valor;
+        }
+    }
+
+    new Nota(8).Valor    // 8
+    new Nota(11).Valor   // ArgumentException
+
+Sem set, o valor não muda depois, então basta conferir uma vez.
+
+Onde se erra: ArgumentException recebe a mensagem primeiro, mas
+ArgumentOutOfRangeException recebe primeiro o nome do parâmetro.
+[python]
+    class Nota:
+        def __init__(self, valor):
+            if valor > 10:
+                raise ValueError("maior que 10")
+            self.valor = valor
+
+    Nota(8).valor    # 8
+    Nota(11).valor   # ValueError
+
+ValueError é para um valor que não serve, e TypeError, para um tipo que não
+serve.
+
+Onde se erra: usar assert para isso. Com a opção -O, o Python ignora todos
+os assert, e a regra some junto.
+[php]
+    class Nota
+    {
+        public readonly int $valor;
+
+        public function __construct(int $valor)
+        {
+            if ($valor > 10) {
+                throw new InvalidArgumentException("maior que 10");
+            }
+            $this->valor = $valor;
+        }
+    }
+
+    (new Nota(8))->valor    // 8
+    (new Nota(11))->valor   // InvalidArgumentException
+
+O readonly impede que o valor mude depois, então basta conferir uma vez.
+
+Onde se erra: um return no meio do construtor não impede o objeto de nascer.
+Só o erro impede.
+[cpp]
+    class Nota {
+    public:
+        Nota(int valor) {
+            if (valor > 10) {
+                throw std::invalid_argument("maior que 10");
+            }
+            this->valor = valor;
+        }
+
+        int ver() { return valor; }
+
+    private:
+        int valor;
+    };
+
+    Nota(8).ver()    // 8
+    Nota(11).ver()   // std::invalid_argument
+
+Onde se erra: pegar o erro por valor, em catch (std::exception e), copia só
+uma parte dele e perde a mensagem. Use const std::exception& e.

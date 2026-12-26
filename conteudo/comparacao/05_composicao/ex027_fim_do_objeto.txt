@@ -1,0 +1,71 @@
+Todas prendem o fechamento ao objeto. Três pedem um bloco especial na hora
+de usar, e duas fazem isso sozinhas.
+[java]
+    void processar() {
+        try (Arquivo arquivo = new Arquivo()) {
+            arquivo.ler();
+        }
+    }
+    ...
+    class Arquivo implements AutoCloseable {
+    ...
+    @Override
+    public void close() {
+        System.out.println("fechou");
+    }
+
+O try com parênteses chama close() na saída. Quem usa precisa lembrar de
+escrevê-lo assim.
+[csharp]
+    void Processar()
+    {
+        using var arquivo = new Arquivo();
+        arquivo.Ler();
+    }
+    ...
+    class Arquivo : IDisposable
+    ...
+    public void Dispose()
+    {
+        Console.WriteLine("fechou");
+    }
+
+Uma palavra só, using, antes da variável. O Dispose vem no fim do bloco.
+[python]
+    def __enter__(self):
+        return self
+    def __exit__(self, *erro):
+        print("fechou")
+    ...
+    def processar():
+        with Arquivo() as arquivo:
+            arquivo.ler()
+
+O with chama __enter__ na entrada e __exit__ na saída, até com um erro no
+meio.
+[php]
+    public function __destruct()
+    {
+        echo "fechou\n";
+    }
+    ...
+    function processar(): void
+    {
+        $arquivo = new Arquivo();
+        $arquivo->ler();
+    }
+
+O __destruct roda quando ninguém mais usa o objeto. Quem usa não precisa
+fazer nada.
+[cpp]
+    ~Arquivo() {
+        std::cout << "fechou\n";
+    }
+    ...
+    void processar() {
+        Arquivo arquivo;
+        arquivo.ler();
+    }
+
+O destrutor roda no fim do bloco, sempre, e em um momento certo. Quem usa
+não precisa fazer nada.

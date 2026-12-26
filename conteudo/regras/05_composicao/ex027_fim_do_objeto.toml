@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'try\s*\(\s*(final\s+)?(Arquivo|var)\s+\w+\s*='
+mensagem = "Quem fecha deve ser o Java. Crie o arquivo dentro dos parênteses do try."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = '\busing\s*\(?\s*(var|Arquivo)\s+\w+\s*='
+mensagem = "Quem fecha deve ser o C#. Crie o arquivo com using."
+
+[[regra]]
+linguagens = ["python"]
+exige = '\bwith\s+Arquivo\('
+mensagem = "Quem fecha deve ser o Python. Crie o arquivo com with."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'function\s+__destruct\('
+mensagem = "Quem fecha deve ser o próprio objeto, em __destruct."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = '~Arquivo\('
+mensagem = "Quem fecha deve ser o próprio objeto, no destrutor."

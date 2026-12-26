@@ -1,0 +1,112 @@
+Igualdade
+Há duas perguntas diferentes: "é o mesmo objeto?" e "vale a mesma coisa?".
+Duas notas de 10 reais não são a mesma nota, mas valem o mesmo. Só quem
+escreve a classe sabe quais dados contam.
+
+[java]
+O == pergunta se é o mesmo objeto, e equals, se vale a mesma coisa.
+
+    class Cor {
+        String nome;
+        Cor(String nome) { this.nome = nome; }
+
+        @Override
+        public boolean equals(Object outro) {
+            return outro instanceof Cor cor && nome.equals(cor.nome);
+        }
+
+        @Override
+        public int hashCode() { return nome.hashCode(); }
+    }
+
+    new Cor("azul") == new Cor("azul")        // false
+    new Cor("azul").equals(new Cor("azul"))   // true
+
+HashSet e HashMap primeiro olham o hashCode, para saber onde procurar.
+Objetos iguais precisam ter o mesmo. Um record já vem com os dois prontos.
+
+Onde se erra: em equals(Cor outro), o parâmetro é outro, e as coleções
+continuam usando o de Object.
+[csharp]
+O == entre objetos de uma classe pergunta se é o mesmo objeto, e Equals, se
+vale a mesma coisa.
+
+    class Cor(string nome)
+    {
+        private string nome = nome;
+
+        public override bool Equals(object? outro) =>
+            outro is Cor cor && nome == cor.nome;
+
+        public override int GetHashCode() => nome.GetHashCode();
+    }
+
+    new Cor("azul") == new Cor("azul")        // false
+    new Cor("azul").Equals(new Cor("azul"))   // true
+
+HashSet, Dictionary e Distinct primeiro olham o GetHashCode. Objetos iguais
+precisam ter o mesmo. Um record já vem com tudo pronto, até o ==.
+
+Onde se erra: escrever Equals não muda o ==. São duas coisas separadas.
+[python]
+O is pergunta se é o mesmo objeto, e o ==, se vale a mesma coisa.
+
+    class Cor:
+        def __init__(self, nome):
+            self.nome = nome
+
+        def __eq__(self, outro):
+            return isinstance(outro, Cor) and self.nome == outro.nome
+
+    Cor("azul") is Cor("azul")   # False
+    Cor("azul") == Cor("azul")   # True
+    hash(Cor("azul"))            # TypeError
+
+Um set e as chaves de um dict usam o hash para saber onde procurar. Uma
+@dataclass já vem com o __eq__ pronto.
+
+Onde se erra: ao escrever só o __eq__, a classe perde o hash que tinha, e o
+objeto não entra mais em um set. Escreva os dois.
+[php]
+O === pergunta se é o mesmo objeto. O == compara a classe e cada
+propriedade, sem precisar escrever nada.
+
+    class Cor
+    {
+        public function __construct(private string $nome)
+        {
+        }
+    }
+
+    $a = new Cor("azul");
+    $a === new Cor("azul")   // false
+    $a == new Cor("azul")    // true
+    $a == new Cor("verde")   // false
+
+Se só alguns dados contam, escreva um método que compare apenas esses.
+
+Onde se erra: o == também compara cada propriedade com ==, então um texto
+"10" e um "1e1" contam como iguais.
+[cpp]
+O == não existe para uma classe até ela dizer como é. Para saber se é o
+mesmo objeto, comparam-se os endereços, com &a == &b.
+
+    class Cor {
+    public:
+        std::string nome;
+
+        bool operator==(const Cor& outra) const {
+            return nome == outra.nome;
+        }
+    };
+
+    Cor a{"azul"};
+    Cor b{"azul"};
+    a == b     // true
+    a != b     // false
+    &a == &b   // false
+
+Desde o C++20, o != sai do == de graça, e = default pede que o próprio
+compilador compare todos os dados.
+
+Onde se erra: comparar ponteiros achando que compara os objetos.

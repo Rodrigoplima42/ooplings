@@ -1,0 +1,7 @@
+[[regra]]
+proibe = '\b(instanceof|isinstance|dynamic_cast)\b|\bis\s+Metade\b'
+mensagem = "O carrinho não precisa saber qual é o desconto. Peça ao desconto em uso que faça a conta."
+
+[[regra]]
+proibe = '\b(50|85)\b'
+mensagem = "O total deve sair do desconto em uso, e não de um número escrito à mão."

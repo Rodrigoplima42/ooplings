@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java", "csharp", "php"]
+proibe = 'class\s+Cadastro\b(?:(?!\bclass\s)[\s\S])*\bnew\s+(Email|Sms)\b'
+mensagem = "O Cadastro ainda escolhe o canal sozinho. Receba-o pronto no construtor."
+
+[[regra]]
+linguagens = ["python"]
+proibe = 'class\s+Cadastro\b(?:(?!\n\S)[\s\S])*\b(Email|Sms)\s*\('
+mensagem = "O Cadastro ainda escolhe o canal sozinho. Receba-o pronto no __init__."
+
+[[regra]]
+linguagens = ["java", "csharp"]
+exige = '\bCadastro\s*\(\s*I?Canal\s+\w+'
+mensagem = "O Cadastro deve receber a promessa, e não uma das classes que a cumprem."
+
+[[regra]]
+linguagens = ["php"]
+exige = '__construct\s*\([^)]*\bCanal\s+\$'
+mensagem = "O Cadastro deve receber a promessa, e não uma das classes que a cumprem."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = '\bCadastro\s*\(\s*(const\s+)?Canal\s*&'
+mensagem = "O Cadastro deve receber a promessa, e não uma das classes que a cumprem."

@@ -1,0 +1,116 @@
+O: aberto e fechado
+O O vem de Open/Closed: aberto para crescer, fechado para mudar. Uma
+novidade deve entrar como uma classe nova, e não como mais um if no meio de
+um código que já funcionava e estava testado.
+
+O sinal de alerta é uma sequência de perguntas sobre o tipo. Quase sempre
+ela se repete em outros lugares, e um deles fica esquecido.
+
+[java]
+    interface Imposto { int sobre(int valor); }
+
+    class Local implements Imposto {
+        public int sobre(int valor) { return valor / 10; }
+    }
+
+    class Isento implements Imposto {
+        public int sobre(int valor) { return 0; }
+    }
+
+    int comImposto(int valor, Imposto imposto) {
+        return valor + imposto.sobre(valor);
+    }
+
+    comImposto(200, new Local())    // 220
+    comImposto(200, new Isento())   // 200
+
+Um imposto novo é uma classe nova, e comImposto nunca é reaberta.
+
+Onde se erra: criar interfaces para tudo o que talvez mude um dia. Espere a
+segunda variação aparecer.
+[csharp]
+    interface IImposto { int Sobre(int valor); }
+
+    class Local : IImposto { public int Sobre(int valor) => valor / 10; }
+
+    class Isento : IImposto { public int Sobre(int valor) => 0; }
+
+    int ComImposto(int valor, IImposto imposto)
+    {
+        return valor + imposto.Sobre(valor);
+    }
+
+    ComImposto(200, new Local())    // 220
+    ComImposto(200, new Isento())   // 200
+
+Um imposto novo é uma classe nova, e ComImposto nunca é reaberta.
+
+Onde se erra: criar interfaces para tudo o que talvez mude um dia. Espere a
+segunda variação aparecer.
+[python]
+    class Local:
+        def sobre(self, valor):
+            return valor // 10
+
+    class Isento:
+        def sobre(self, valor):
+            return 0
+
+    def com_imposto(valor, imposto):
+        return valor + imposto.sobre(valor)
+
+    com_imposto(200, Local())    # 220
+    com_imposto(200, Isento())   # 200
+
+Um imposto novo é uma classe nova, e com_imposto nunca é reaberta. Nem é
+preciso uma mãe comum.
+
+Onde se erra: preparar o código para tudo o que talvez mude um dia. Espere a
+segunda variação aparecer.
+[php]
+    interface Imposto { public function sobre(int $valor): int; }
+
+    class Local implements Imposto
+    {
+        public function sobre(int $valor): int
+        {
+            return intdiv($valor, 10);
+        }
+    }
+
+    class Isento implements Imposto
+    {
+        public function sobre(int $valor): int { return 0; }
+    }
+
+    function comImposto(int $valor, Imposto $imposto): int
+    {
+        return $valor + $imposto->sobre($valor);
+    }
+
+    comImposto(200, new Local())    // 220
+    comImposto(200, new Isento())   // 200
+
+Onde se erra: criar interfaces para tudo o que talvez mude um dia. Espere a
+segunda variação aparecer.
+[cpp]
+    class Imposto {
+    public:
+        virtual int sobre(int valor) const = 0;
+    };
+
+    class Local : public Imposto {
+    public:
+        int sobre(int valor) const override { return valor / 10; }
+    };
+
+    int com_imposto(int valor, const Imposto& imposto) {
+        return valor + imposto.sobre(valor);
+    }
+
+    com_imposto(200, Local())   // 220
+
+Um imposto novo é uma classe nova, e com_imposto nunca é reaberta.
+
+Onde se erra: criar classes abstratas para tudo o que talvez mude um dia.
+Espere a segunda variação aparecer.

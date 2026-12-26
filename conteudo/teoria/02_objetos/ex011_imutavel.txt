@@ -1,0 +1,108 @@
+Objeto imutável
+Se um objeto nunca muda, dá para passá-lo a qualquer parte do programa sem
+medo de que alguém o altere no caminho. Ele também não precisa ser copiado,
+e uma conferência feita no construtor vale para sempre.
+
+É bom para o que é um valor, como uma data ou uma cor. O que tem uma
+história, como uma conta ou um carrinho, costuma mudar mesmo.
+
+[java]
+Um record declara os dados na primeira linha e já dá o construtor, os
+métodos de leitura, equals, hashCode e toString:
+
+    record Cor(int brilho) {
+        Cor clarear() {
+            return new Cor(brilho + 10);
+        }
+    }
+
+    Cor azul = new Cor(50);
+    azul.clarear().brilho()   // 60
+    azul.brilho()             // 50
+    azul                      // "Cor[brilho=50]"
+
+String também é imutável: toUpperCase() devolve outra.
+
+Onde se erra: chamar azul.clarear() sem guardar o resultado. Nada acontece
+com azul.
+[csharp]
+Um record declara os dados na primeira linha e já dá o construtor, as
+propriedades, a comparação e o texto:
+
+    record Cor(string Nome, int Brilho);
+
+    var azul = new Cor("azul", 50);
+    var claro = azul with { Brilho = 60 };
+    claro.Brilho   // 60
+    claro.Nome     // "azul"
+    azul.Brilho    // 50
+
+O with copia o objeto e troca só o que está entre as chaves.
+
+Onde se erra: chamar um método que devolve outro objeto e não guardar o
+resultado. O original continua igual, e parece que nada funcionou.
+[python]
+A @dataclass escreve o __init__, o __eq__ e o __repr__ a partir dos dados
+declarados. O frozen=True proíbe mudá-los.
+
+    from dataclasses import dataclass, replace
+
+    @dataclass(frozen=True)
+    class Cor:
+        nome: str
+        brilho: int
+
+    azul = Cor("azul", 50)
+    claro = replace(azul, brilho=60)
+    claro.brilho   # 60
+    azul.brilho    # 50
+
+O replace copia o objeto e troca só o que foi dito.
+
+Onde se erra: chamar um método que devolve outro objeto e não guardar o
+resultado. O original continua igual.
+[php]
+Uma propriedade readonly recebe um valor uma vez, dentro da classe, e nunca
+mais muda. Uma readonly class faz isso com todas.
+
+    final readonly class Cor
+    {
+        public function __construct(public int $brilho)
+        {
+        }
+
+        public function clarear(): Cor
+        {
+            return new Cor($this->brilho + 10);
+        }
+    }
+
+    $azul = new Cor(50);
+    $azul->clarear()->brilho   // 60
+    $azul->brilho              // 50
+
+Como não muda, a propriedade pode ser public sem perigo.
+
+Onde se erra: chamar $azul->clarear() sem guardar o resultado.
+[cpp]
+Um dado const recebe o valor na lista depois dos dois pontos, antes do corpo
+do construtor, e nunca mais muda:
+
+    class Cor {
+    public:
+        const int brilho;
+
+        Cor(int brilho) : brilho(brilho) {}
+
+        Cor clarear() const { return Cor(brilho + 10); }
+    };
+
+    Cor azul(50);
+    azul.clarear().brilho   // 60
+    azul.brilho             // 50
+
+Com um dado const, também não dá para fazer azul = outra. Muita gente
+prefere deixá-lo private e só não escrever um método que o mude.
+
+Onde se erra: tentar preencher um const dentro do corpo do construtor. Ali
+já é tarde.

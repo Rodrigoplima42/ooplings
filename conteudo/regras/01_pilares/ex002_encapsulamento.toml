@@ -1,0 +1,38 @@
+[[regra]]
+linguagens = ["java", "php"]
+exige = 'private\s+int\s+\$?saldo\b'
+mensagem = """
+O saldo precisa continuar private. É isso que obriga todo mundo a passar pela
+conta, que confere se pode."""
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'private\s+set\b|private\s+int\s+_?saldo\b'
+mensagem = """
+O set do Saldo precisa continuar private. É isso que obriga todo mundo a
+passar pela conta, que confere se pode."""
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'private:((?!public:)[\s\S])*\bint\s+saldo\b'
+mensagem = """
+O saldo precisa continuar depois de private:. É isso que obriga todo mundo a
+passar pela conta, que confere se pode."""
+
+[[regra]]
+linguagens = ["python"]
+exige = 'self\.__saldo\b'
+mensagem = """
+O saldo precisa continuar com os dois sublinhados. É isso que avisa a todos
+que devem passar pela conta, que confere se pode."""
+
+[[regra]]
+linguagens = ["python"]
+proibe = '_Conta__saldo'
+mensagem = """
+_Conta__saldo é o nome que o Python dá ao saldo por dentro. Usá-lo aqui fora é
+furar a proteção: peça à conta por um método."""
+
+[[regra]]
+exige = '[dD]epositar\(\s*50\s*\)'
+mensagem = "Some os 50 com um depósito, pelo método que a conta já tem para isso."

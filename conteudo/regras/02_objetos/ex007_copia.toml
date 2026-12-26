@@ -1,0 +1,5 @@
+[[regra]]
+proibe = '''Receita\w*\s*(festa)?\s*\(\s*["']festa'''
+mensagem = """
+A festa deve partir de uma cópia do almoço, e não de uma receita escrita do
+zero."""

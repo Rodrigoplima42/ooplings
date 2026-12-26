@@ -1,0 +1,20 @@
+[[regra]]
+linguagens = ["java", "php", "csharp"]
+proibe = '\b(default\s*(->|=>)|_\s*=>)(?!\s*throw\b)'
+mensagem = """
+Com um caso para "todo o resto", um tamanho novo receberia o preço errado sem
+ninguém avisar. Escreva o caso do grande."""
+
+[[regra]]
+linguagens = ["cpp"]
+proibe = '\bdefault\s*:(?!\s*throw\b)'
+mensagem = """
+Com um caso para "todo o resto", um tamanho novo receberia o preço errado sem
+ninguém avisar. Escreva o caso do grande."""
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\bcase\s+_\s*:(?!\s*raise\b)'
+mensagem = """
+Com um caso para "todo o resto", um tamanho novo receberia o preço errado sem
+ninguém avisar. Escreva o caso do grande."""

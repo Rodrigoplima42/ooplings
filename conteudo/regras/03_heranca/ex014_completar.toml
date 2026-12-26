@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'super\.ingredientes\(\)[\s\S]*super\.ingredientes\(\)'
+mensagem = "As duas devem partir da lista da mãe, com super, e só acrescentar o que falta."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'base\.Ingredientes\(\)[\s\S]*base\.Ingredientes\(\)'
+mensagem = "As duas devem partir da lista da mãe, com base, e só acrescentar o que falta."
+
+[[regra]]
+linguagens = ["python"]
+exige = '(super\(.*?\)|Pizza)\.ingredientes\([\s\S]*(super\(.*?\)|Pizza)\.ingredientes\('
+mensagem = "As duas devem partir da lista da mãe, com super(), e só acrescentar o que falta."
+
+[[regra]]
+linguagens = ["php"]
+exige = '(parent|Pizza)::ingredientes\(\)[\s\S]*(parent|Pizza)::ingredientes\(\)'
+mensagem = "As duas devem partir da lista da mãe, com parent, e só acrescentar o que falta."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'Pizza::ingredientes\(\)[\s\S]*Pizza::ingredientes\(\)'
+mensagem = "As duas devem partir da lista da mãe, com Pizza::, e só acrescentar o que falta."

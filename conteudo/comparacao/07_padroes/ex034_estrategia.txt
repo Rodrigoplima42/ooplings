@@ -1,0 +1,143 @@
+Todas guardam o jeito de fazer em uma variável e o trocam depois. O que muda
+é o tipo dela.
+[java]
+    interface Desconto {
+        int aplicar(int preco);
+    }
+    ...
+    class Metade implements Desconto {
+        @Override
+        public int aplicar(int preco) {
+            return preco / 2;
+        }
+    }
+    ...
+    class Carrinho {
+        private int preco;
+        private Desconto desconto = new Nenhum();
+        Carrinho(int preco) {
+            this.preco = preco;
+        }
+        void usar(Desconto novo) {
+            desconto = novo;
+        }
+        int total() {
+            return desconto.aplicar(preco);
+        }
+    }
+
+O tipo é a interface. Como ela tem um método só, dá para entregar uma função
+no lugar de um objeto.
+[csharp]
+    interface IDesconto
+    {
+        int Aplicar(int preco);
+    }
+    ...
+    class Metade : IDesconto
+    {
+        public int Aplicar(int preco)
+        {
+            return preco / 2;
+        }
+    }
+    ...
+    class Carrinho
+    {
+        private int preco;
+        private IDesconto desconto = new Nenhum();
+        public Carrinho(int preco)
+        {
+            this.preco = preco;
+        }
+        public void Usar(IDesconto novo)
+        {
+            desconto = novo;
+        }
+        public int Total()
+        {
+            return desconto.Aplicar(preco);
+        }
+    }
+
+O tipo é a interface. Para entregar uma função, o tipo teria de ser
+Func<int, int>.
+[python]
+    class Metade:
+        def aplicar(self, preco):
+            return preco // 2
+    ...
+    class Carrinho:
+        def __init__(self, preco):
+            self.__preco = preco
+            self.__desconto = Nenhum()
+        def usar(self, novo):
+            self.__desconto = novo
+        def total(self):
+            return self.__desconto.aplicar(self.__preco)
+
+Não há tipo a declarar: qualquer objeto com aplicar serve. Muitos usariam
+direto uma função.
+[php]
+    interface Desconto
+    {
+        public function aplicar(int $preco): int;
+    }
+    ...
+    class Metade implements Desconto
+    {
+        public function aplicar(int $preco): int
+        {
+            return intdiv($preco, 2);
+        }
+    }
+    ...
+    class Carrinho
+    {
+        private Desconto $desconto;
+        public function __construct(private int $preco)
+        {
+            $this->desconto = new Nenhum();
+        }
+        public function usar(Desconto $novo): void
+        {
+            $this->desconto = $novo;
+        }
+        public function total(): int
+        {
+            return $this->desconto->aplicar($this->preco);
+        }
+    }
+
+O objeto inicial é criado no construtor, porque a propriedade não aceita um
+new.
+[cpp]
+    class Desconto {
+    public:
+        virtual ~Desconto() = default;
+        virtual int aplicar(int preco) const = 0;
+    };
+    ...
+    class Metade : public Desconto {
+    public:
+        int aplicar(int preco) const override {
+            return preco / 2;
+        }
+    };
+    ...
+    class Carrinho {
+    public:
+        Carrinho(int preco) : preco(preco) {}
+        void usar(std::unique_ptr<Desconto> novo) {
+            desconto = std::move(novo);
+        }
+        int total() const {
+            return desconto->aplicar(preco);
+        }
+    private:
+        int preco;
+        std::unique_ptr<Desconto> desconto = std::make_unique<Nenhum>();
+    };
+
+Uma variável do tipo Desconto não pode existir. O unique_ptr guarda qualquer
+filha e apaga a anterior na troca.

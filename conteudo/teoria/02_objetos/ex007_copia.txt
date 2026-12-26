@@ -1,0 +1,101 @@
+Dois nomes, um objeto
+Copiar um objeto e dar outro nome a ele são coisas diferentes. Com dois
+nomes para o mesmo, o que se muda por um aparece pelo outro. Isso é útil
+quando se quer dividir, e um susto quando se queria copiar.
+
+[java]
+Uma variável não guarda o objeto, e sim onde ele está. O = copia só essa
+indicação:
+
+    class Lampada {
+        boolean acesa = false;
+    }
+
+    Lampada sala = new Lampada();
+    Lampada outra = sala;
+    outra.acesa = true;
+    sala.acesa      // true
+    outra == sala   // true
+
+Passar para um método é igual: ele recebe a indicação e mexe no mesmo
+objeto. Só os tipos simples, como int e boolean, são copiados de verdade.
+
+Onde se erra: copiar um objeto que tem uma lista dentro. A cópia ganha a
+mesma lista, e não outra igual.
+[csharp]
+Uma variável de uma classe não guarda o objeto, e sim onde ele está. O =
+copia só essa indicação:
+
+    class Lampada
+    {
+        public bool Acesa = false;
+    }
+
+    var sala = new Lampada();
+    var outra = sala;
+    outra.Acesa = true;
+    sala.Acesa      // true
+    outra == sala   // true
+
+O C# também tem struct, que é o contrário: o = copia tudo. É assim com int,
+bool e DateTime.
+
+Onde se erra: copiar um objeto que tem uma lista dentro. A cópia ganha a
+mesma lista, e não outra igual.
+[python]
+Uma variável é só um nome preso a um objeto. O = prende mais um nome:
+
+    class Lampada:
+        def __init__(self):
+            self.acesa = False
+
+    sala = Lampada()
+    outra = sala
+    outra.acesa = True
+    sala.acesa      # True
+    outra is sala   # True
+
+Isso vale para tudo, até para listas. O módulo copy tem copy(), que copia o
+objeto, e deepcopy(), que copia também o que está dentro dele.
+
+Onde se erra: copiar um objeto que tem uma lista dentro. Com copy(), a cópia
+ganha a mesma lista, e não outra igual.
+[php]
+Uma variável não guarda o objeto, e sim onde ele está. O = copia só essa
+indicação:
+
+    class Lampada
+    {
+        public bool $acesa = false;
+    }
+
+    $sala = new Lampada();
+    $outra = $sala;
+    $outra->acesa = true;
+    $sala->acesa       // true
+    $outra === $sala   // true
+
+Com arrays é o contrário: o = copia tudo, sem precisar de clone.
+
+Onde se erra: se há outro objeto dentro, o clone não o copia, e os dois
+ficam com o mesmo. O método __clone serve para copiar o de dentro também.
+[cpp]
+Aqui a variável é o próprio objeto, e o = copia tudo:
+
+    class Lampada {
+    public:
+        bool acesa = false;
+    };
+
+    Lampada sala;
+    Lampada copia = sala;
+    Lampada& mesma = sala;
+    mesma.acesa = true;
+    sala.acesa    // true
+    copia.acesa   // false
+
+O & cria uma referência, que é outro nome para o mesmo objeto. Uma função
+sem & recebe uma cópia.
+
+Onde se erra: copiar sem querer. O costume é receber const Lampada&, que não
+copia e promete não mexer.

@@ -1,0 +1,24 @@
+A conta da área é feita uma vez só, no construtor. Quando a largura muda,
+ninguém a refaz.
+~
+Refazer a conta em alargar() resolveria hoje, mas um método novo que mexesse
+na altura teria o mesmo problema. Quem deve fazer a conta é quem responde
+pela área.
+~
+[java]
+Em area(), troque o que é devolvido por largura * altura. Depois apague o
+dado area e a linha que o preenchia.
+[csharp]
+Com => no lugar das chaves, a conta é refeita a cada leitura: public int
+Area => largura * altura; Depois apague a linha que preenchia Area no
+construtor.
+[python]
+Escreva um método area que devolva a conta e ponha @property na linha de
+cima. É isso que permite ler sem os parênteses. Depois apague a linha que
+preenchia a área.
+[php]
+Em area(), troque o que é devolvido por $this->largura * $this->altura.
+Depois apague a propriedade $area e a linha que a preenchia.
+[cpp]
+Em area(), troque o que é devolvido por largura * altura. Depois apague o
+dado area_ e a linha que o preenchia.

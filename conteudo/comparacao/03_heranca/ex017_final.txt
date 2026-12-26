@@ -1,0 +1,34 @@
+Quatro linguagens proíbem de verdade. O Python fica de fora: ele tem um
+@final, mas só como aviso para ferramentas, e roda mesmo assim.
+[java]
+    @Override
+    final int nota() {
+        return acertos;
+    }
+
+Todo método pode ser trocado até alguém dizer final. A palavra vale também
+para classes e, com outro sentido, para dados.
+[csharp]
+    public sealed override int Nota()
+    {
+        return acertos;
+    }
+
+O contrário: nada pode ser trocado até alguém dizer virtual. O sealed só
+aparece junto de um override.
+[php]
+    #[\Override]
+    final public function nota(): int
+    {
+        return $this->acertos;
+    }
+
+Como em Java, com a palavra antes de public. A cobrança vem ao carregar o
+arquivo.
+[cpp]
+    int nota() final {
+        return acertos;
+    }
+
+Como em C#: sem virtual, não há o que fechar. A palavra vai no fim e pode
+ocupar o lugar do override.

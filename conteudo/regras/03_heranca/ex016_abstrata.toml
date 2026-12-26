@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'abstract\s+class\s+Forma\b[\s\S]*abstract\s+int\s+area\(\s*\)\s*;'
+mensagem = "Falta a mãe cobrar das filhas: Forma e o area() dela precisam ser abstract."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'abstract\s+class\s+Forma\b[\s\S]*abstract\s+int\s+Area\(\s*\)\s*;'
+mensagem = "Falta a mãe cobrar das filhas: Forma e o Area() dela precisam ser abstract."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Forma\s*\(\s*(ABC|metaclass\s*=\s*ABCMeta)\s*\)[\s\S]*@abstractmethod\s+def\s+area\('
+mensagem = "Falta a mãe cobrar das filhas: Forma precisa herdar de ABC, e o area() dela, levar @abstractmethod."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'abstract\s+class\s+Forma\b[\s\S]*abstract\s+(public\s+|protected\s+)?function\s+area\('
+mensagem = "Falta a mãe cobrar das filhas: Forma e o area() dela precisam ser abstract."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'virtual\s+int\s+area\(\s*\)\s*(const\s*)?=\s*0\s*;'
+mensagem = "Falta a mãe cobrar das filhas: o area() de Forma precisa terminar em = 0."

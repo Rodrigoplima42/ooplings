@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "php"]
+proibe = '\binstanceof\b|getClass|get_class|::class\b'
+mensagem = "A conta ainda pergunta o tipo da entrega. Deixe cada classe responder pelo próprio frete."
+
+[[regra]]
+linguagens = ["csharp"]
+proibe = '\b(is|as|case)\s+(not\s+)?(Correio|Moto|Drone)\b|GetType|(Correio|Moto|Drone)\s*=>'
+mensagem = "A conta ainda pergunta o tipo da entrega. Deixe cada classe responder pelo próprio frete."
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\bisinstance\b|\btype\(|__class__|\bcase\s+(Correio|Moto|Drone)\b'
+mensagem = "A conta ainda pergunta o tipo da entrega. Deixe cada classe responder pelo próprio frete."
+
+[[regra]]
+linguagens = ["cpp"]
+proibe = '\bdynamic_cast\b|\btypeid\b'
+mensagem = "A conta ainda pergunta o tipo da entrega. Deixe cada classe responder pelo próprio frete."

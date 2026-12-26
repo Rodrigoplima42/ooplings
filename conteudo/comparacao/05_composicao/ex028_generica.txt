@@ -1,0 +1,55 @@
+Três linguagens conferem o tipo do que está na caixa. Python e PHP ficam de
+fora, porque nelas uma caixa comum já aceita tudo.
+[java]
+    class Caixa<T> {
+        private T conteudo;
+        Caixa(T conteudo) {
+            this.conteudo = conteudo;
+        }
+        T abrir() {
+            return conteudo;
+        }
+        void trocar(T novo) {
+            conteudo = novo;
+        }
+    }
+
+O tipo só existe durante a compilação. Com o programa rodando, Caixa<String>
+e Caixa<Integer> são a mesma classe.
+[csharp]
+    class Caixa<T>
+    {
+        private T conteudo;
+        public Caixa(T conteudo)
+        {
+            this.conteudo = conteudo;
+        }
+        public T Abrir()
+        {
+            return conteudo;
+        }
+        public void Trocar(T novo)
+        {
+            conteudo = novo;
+        }
+    }
+
+O tipo continua existindo com o programa rodando, e um int é guardado como
+int, sem virar objeto.
+[cpp]
+    template <typename T>
+    class Caixa {
+    public:
+        Caixa(T conteudo) : conteudo(conteudo) {}
+        T abrir() const {
+            return conteudo;
+        }
+        void trocar(T novo) {
+            conteudo = novo;
+        }
+    private:
+        T conteudo;
+    };
+
+O compilador escreve uma classe nova para cada tipo. É rápido, mas as
+mensagens de erro ficam longas.

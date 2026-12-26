@@ -1,0 +1,46 @@
+[java]
+Sem um equals seu, vale o que vem de Object, que só pergunta se os dois são
+o mesmo objeto.
+[csharp]
+Sem um Equals seu, vale o que vem de object, que só pergunta se os dois são
+o mesmo objeto.
+[python]
+Sem um __eq__ seu, o == só pergunta se os dois são o mesmo objeto.
+[php]
+O PHP tem dois operadores: um compara os dados e o outro pergunta se é o
+mesmo objeto.
+[cpp]
+Um operador é um método com um nome especial: operator seguido do sinal.
+~
+[java]
+O parâmetro precisa ser Object, e não Ponto. Por isso, primeiro confira o
+tipo, com outro instanceof Ponto ponto, e só depois compare x e y.
+[csharp]
+O parâmetro precisa ser object?, e não Ponto. Por isso, primeiro confira o
+tipo, com outro is Ponto ponto, e só depois compare x e y.
+[python]
+O __eq__ recebe self e outro, e devolve se self.x é igual a outro.x e self.y
+é igual a outro.y.
+[php]
+Com três sinais, a pergunta é "são o mesmo objeto?". Com dois, é "têm os
+mesmos dados?".
+[cpp]
+Ele recebe o outro ponto, por const Ponto&, e devolve um bool. O const no
+fim promete que comparar não muda nada.
+~
+[java]
+public boolean equals(Object outro) { return outro instanceof Ponto ponto &&
+x == ponto.x && y == ponto.y; } O hashCode é public int hashCode() e devolve
+java.util.Objects.hash(x, y).
+[csharp]
+public override bool Equals(object? outro) { return outro is Ponto ponto &&
+x == ponto.x && y == ponto.y; } O outro é public override int GetHashCode()
+e devolve HashCode.Combine(x, y).
+[python]
+return self.x == outro.x and self.y == outro.y. O __hash__ devolve
+hash((self.x, self.y)), com um parêntese a mais, porque é uma tupla.
+[php]
+return $this == $outro;
+[cpp]
+bool operator==(const Ponto& outro) const { return x == outro.x && y ==
+outro.y; }

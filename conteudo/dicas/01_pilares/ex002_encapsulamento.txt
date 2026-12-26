@@ -1,0 +1,29 @@
+Não abra o saldo para todo mundo. A conta já tem um método que soma um
+valor, e é a ele que o programa deve pedir.
+~
+[java]
+No lugar de conta.saldo += 50, chame conta.depositar(50);
+[csharp]
+No lugar de conta.Saldo += 50, chame conta.Depositar(50);
+[python]
+No lugar de conta.__saldo += 50, chame conta.depositar(50)
+[php]
+No lugar de $conta->saldo += 50, chame $conta->depositar(50);
+[cpp]
+No lugar de conta.saldo += 50, chame conta.depositar(50);
+~
+O saque de 500 é a hora de a conta dizer não. A pergunta vem antes de tirar
+o dinheiro: o valor é maior que o saldo?
+~
+Se for maior, devolva falso ali mesmo. O método acaba nesse ponto, e a linha
+que tira o dinheiro nem chega a rodar.
+[java]
+if (valor > saldo) { return false; }
+[csharp]
+if (valor > Saldo) { return false; }
+[python]
+if valor > self.__saldo: e, embaixo, com mais recuo, return False
+[php]
+if ($valor > $this->saldo) { return false; }
+[cpp]
+if (valor > saldo) { return false; }

@@ -1,0 +1,120 @@
+Valor calculado
+Guardar algo que sai de outros dados cria duas versões da verdade, e um dia
+elas discordam. Calcular na hora de responder elimina o problema: só existe
+o dado de origem.
+
+Guardar só compensa quando a conta é cara. Aí é preciso cuidar de refazê-la
+a cada mudança.
+
+[java]
+    class Prova {
+        int certas;
+        int total;
+
+        Prova(int certas, int total) {
+            this.certas = certas;
+            this.total = total;
+        }
+
+        int porcento() {
+            return 100 * certas / total;
+        }
+    }
+
+    Prova prova = new Prova(7, 10);
+    prova.porcento()   // 70
+    prova.certas = 9;
+    prova.porcento()   // 90
+
+Em Java não há como ler um valor calculado sem os parênteses. Muita gente
+põe get no nome, como em getPorcento(), porque várias bibliotecas procuram
+por ele.
+
+Onde se erra: trocar um dado por um método obriga a mudar todos que o liam.
+Por isso se costuma começar com private.
+[csharp]
+Uma propriedade parece um dado para quem lê, mas roda código:
+
+    class Prova(int certas, int total)
+    {
+        public int Certas { get; set; } = certas;
+
+        public int Porcento => 100 * Certas / total;
+    }
+
+    var prova = new Prova(7, 10);
+    prova.Porcento   // 70
+    prova.Certas = 9;
+    prova.Porcento   // 90
+
+Dá para trocar um dado guardado por um calculado sem mexer em quem o usa.
+
+Onde se erra: o = e o => são parecidos. Em { get; } = conta, ela é feita uma
+vez, no nascimento. Em => conta, a cada leitura.
+[python]
+Com @property, um método é lido como se fosse um dado:
+
+    class Prova:
+        def __init__(self, certas, total):
+            self.certas = certas
+            self.total = total
+
+        @property
+        def porcento(self):
+            return 100 * self.certas // self.total
+
+    prova = Prova(7, 10)
+    prova.porcento   # 70
+    prova.certas = 9
+    prova.porcento   # 90
+
+Dá para trocar um dado guardado por um calculado sem mexer em quem o usa.
+
+Onde se erra: guardar algo em self.porcento no __init__. Com o @property,
+esse nome só pode ser lido, e o Python reclama.
+[php]
+    class Prova
+    {
+        public function __construct(
+            public int $certas,
+            private int $total,
+        ) {
+        }
+
+        public function porcento(): int
+        {
+            return intdiv(100 * $this->certas, $this->total);
+        }
+    }
+
+    $prova = new Prova(7, 10);
+    $prova->porcento()   // 70
+    $prova->certas = 9;
+    $prova->porcento()   // 90
+
+Desde o PHP 8.4, uma propriedade também pode ser calculada na leitura, com
+um get entre chaves.
+
+Onde se erra: esquecer os parênteses. Sem eles, o PHP procura uma
+propriedade com esse nome.
+[cpp]
+    class Prova {
+    public:
+        int certas;
+        int total;
+
+        int porcento() const {
+            return 100 * certas / total;
+        }
+    };
+
+    Prova prova{7, 10};
+    prova.porcento()   // 70
+    prova.certas = 9;
+    prova.porcento()   // 90
+
+O const no fim promete que o método só lê. Sem ele, o método não pode ser
+chamado em um objeto const.
+
+Onde se erra: um método e um dado não podem ter o mesmo nome. Por isso o
+costume de terminar o dado com um sublinhado, como em area_.

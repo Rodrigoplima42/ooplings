@@ -1,0 +1,116 @@
+Observador (Observer)
+Se o canal chamasse o celular, o e-mail e a TV pelo nome, cada novidade
+mexeria nele. Aqui a ligação é ao contrário: quem quer saber se inscreve, e
+o canal avisa a lista. É como funcionam os botões das telas, os eventos dos
+jogos e os sites.
+
+Quando o aviso cabe em uma função, guarda-se uma lista de funções:
+
+[java]
+    class Botao {
+        private List<Runnable> acoes = new ArrayList<>();
+
+        void aoClicar(Runnable acao) { acoes.add(acao); }
+
+        void clicar() {
+            for (Runnable acao : acoes) { acao.run(); }
+        }
+    }
+
+    Botao botao = new Botao();
+    botao.aoClicar(() -> System.out.print("salva "));
+    botao.aoClicar(() -> System.out.println("fecha"));
+    botao.clicar();   // salva fecha
+
+Onde se erra: esquecer de sair da lista. Enquanto está nela, o objeto
+continua vivo e recebendo avisos, mesmo que ninguém mais o use. Por isso,
+costuma haver também um método para cancelar.
+[csharp]
+O C# tem isso pronto, com a palavra event:
+
+    class Botao
+    {
+        public event Action? AoClicar;
+
+        public void Clicar() => AoClicar?.Invoke();
+    }
+
+    var botao = new Botao();
+    botao.AoClicar += () => Console.Write("salva ");
+    botao.AoClicar += () => Console.WriteLine("fecha");
+    botao.Clicar();   // salva fecha
+
+O += inscreve e o -= cancela. De fora, só dá para fazer isso: quem dispara o
+evento é a própria classe.
+
+Onde se erra: esquecer o -=. Enquanto está inscrito, o objeto continua vivo
+e recebendo avisos, mesmo que ninguém mais o use.
+[python]
+    class Botao:
+        def __init__(self):
+            self.__acoes = []
+
+        def ao_clicar(self, acao):
+            self.__acoes.append(acao)
+
+        def clicar(self):
+            for acao in self.__acoes:
+                acao()
+
+    botao = Botao()
+    botao.ao_clicar(lambda: print("salva", end=" "))
+    botao.ao_clicar(lambda: print("fecha"))
+    botao.clicar()   # salva fecha
+
+Um método de um objeto também serve: ao_clicar(tela.fechar), sem os
+parênteses.
+
+Onde se erra: tirar alguém da lista no meio do aviso. O laço pula o
+seguinte. Percorra uma cópia: for acao in list(self.__acoes).
+[php]
+    class Botao
+    {
+        private array $acoes = [];
+
+        public function aoClicar(Closure $acao): void
+        {
+            $this->acoes[] = $acao;
+        }
+
+        public function clicar(): void
+        {
+            foreach ($this->acoes as $acao) { $acao(); }
+        }
+    }
+
+    $botao = new Botao();
+    $botao->aoClicar(function () { echo "salva "; });
+    $botao->aoClicar(function () { echo "fecha\n"; });
+    $botao->clicar();   // salva fecha
+
+O PHP traz as interfaces SplSubject e SplObserver, mas quase todos escrevem
+as próprias.
+
+Onde se erra: um inscrito que lança um erro impede o aviso aos seguintes.
+[cpp]
+    class Botao {
+    public:
+        void ao_clicar(std::function<void()> acao) {
+            acoes.push_back(acao);
+        }
+
+        void clicar() {
+            for (auto& acao : acoes) { acao(); }
+        }
+
+    private:
+        std::vector<std::function<void()>> acoes;
+    };
+
+    Botao botao;
+    botao.ao_clicar([] { std::cout << "salva "; });
+    botao.ao_clicar([] { std::cout << "fecha\n"; });
+    botao.clicar();   // salva fecha
+
+Onde se erra: um inscrito que some antes do canal. O ponteiro continua na
+lista, apontando para o nada, e o próximo aviso é um desastre.

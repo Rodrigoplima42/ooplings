@@ -1,0 +1,7 @@
+# O que a saída sozinha não mostra. Os comentários do código não contam.
+
+[[regra]]
+exige = '''Vidas Secas["']\s*,\s*(paginas\s*[:=]\s*)?176'''
+mensagem = """
+O segundo livro precisa nascer da mesma classe: passe o título e as páginas
+ao construtor, como no primeiro."""

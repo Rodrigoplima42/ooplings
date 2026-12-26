@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "cpp"]
+exige = 'for\s*\([^)]*:\s*playlist\s*\)'
+mensagem = "O programa deve percorrer a própria playlist, sem pedir a lista de dentro."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'foreach\s*\([^)]*\bin\s+playlist\s*\)'
+mensagem = "O programa deve percorrer a própria playlist, sem pedir a lista de dentro."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'for\s+\w+\s+in\s+playlist\s*:'
+mensagem = "O programa deve percorrer a própria playlist, sem pedir a lista de dentro."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'foreach\s*\(\s*\$playlist\s+as\b'
+mensagem = "O programa deve percorrer a própria playlist, sem pedir a lista de dentro."

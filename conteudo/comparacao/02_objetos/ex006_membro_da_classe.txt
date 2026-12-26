@@ -1,0 +1,74 @@
+Uma contagem só, dividida por todos os pedidos, e um método que não precisa
+de pedido nenhum.
+[java]
+    System.out.println("Pedidos feitos: " + Pedido.quantos());
+    ...
+    private static int criados = 0;
+    ...
+    criados++;
+    numero = criados;
+    ...
+    static int quantos() {
+        return criados;
+    }
+
+Dentro da classe, usa-se o nome sozinho, como se fosse um dado comum. Só a
+palavra static mostra que ele é de todos.
+[csharp]
+    Console.WriteLine($"Pedidos feitos: {Pedido.Quantos()}");
+    ...
+    private static int criados = 0;
+    ...
+    criados++;
+    numero = criados;
+    ...
+    public static int Quantos()
+    {
+        return criados;
+    }
+
+Como em Java. A diferença é que o C# não deixa chamar Quantos() por um
+objeto, só pelo nome da classe.
+[python]
+    criados = 0
+    ...
+    Pedido.criados += 1
+    self.numero = Pedido.criados
+    ...
+    @classmethod
+    def quantos(cls):
+        return cls.criados
+    ...
+    print("Pedidos feitos:", Pedido.quantos())
+
+Todo nome no corpo da classe já é dela, sem palavra nenhuma. Mas ler por
+self funciona e escrever por self cria outro dado: daí o engano.
+[php]
+    private static int $criados = 0;
+    ...
+    self::$criados++;
+    $this->numero = self::$criados;
+    ...
+    public static function quantos(): int
+    {
+        return self::$criados;
+    }
+    ...
+    echo "Pedidos feitos: ", Pedido::quantos(), "\n";
+
+O que é da classe usa ::, e o que é do objeto usa a seta. A diferença fica
+visível em cada linha.
+[cpp]
+    criados++;
+    numero = criados;
+    ...
+    static int quantos() {
+        return criados;
+    }
+    ...
+    inline static int criados = 0;
+    ...
+    std::cout << "Pedidos feitos: " << Pedido::quantos() << "\n";
+
+Também usa ::, mas dentro da classe o nome sozinho basta. O inline permite
+dar o valor inicial ali mesmo.

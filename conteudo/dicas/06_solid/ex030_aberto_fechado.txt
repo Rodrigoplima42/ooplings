@@ -1,0 +1,31 @@
+Mais um if resolveria o drone. Mas a próxima entrega pediria outro, em cada
+função que pergunta o tipo.
+~
+Cada entrega sabe a própria conta. Quando todas tiverem o mesmo método, a
+função não precisa saber qual delas recebeu.
+~
+[java]
+Na interface: int frete(int peso); Em Correio: public int frete(int peso) {
+return 10 + 2 * peso; }
+[csharp]
+Na interface: int Frete(int peso); Em Correio: public int Frete(int peso) {
+return 10 + 2 * peso; }
+[python]
+Em Correio: def frete(self, peso): e, embaixo, return 10 + 2 * peso
+[php]
+Na interface: public function frete(int $peso): int; Em Correio, o mesmo com
+corpo: return 10 + 2 * $peso;
+[cpp]
+Em Entrega: virtual int frete(int peso) const = 0; Em Correio, depois de um
+public: int frete(int peso) const override { return 10 + 2 * peso; }
+~
+[java]
+A função fica com uma linha: return entrega.frete(peso);
+[csharp]
+A função fica com uma linha: return entrega.Frete(peso);
+[python]
+A função fica com uma linha: return entrega.frete(peso)
+[php]
+A função fica com uma linha: return $entrega->frete($peso);
+[cpp]
+A função fica com uma linha: return entrega.frete(peso);

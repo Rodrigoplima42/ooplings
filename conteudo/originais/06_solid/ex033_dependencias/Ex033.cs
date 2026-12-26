@@ -1,0 +1,44 @@
+// Exercício 33: D: receber em vez de criar
+//
+// O D de SOLID diz que uma classe deve depender de uma promessa, e não de uma
+// classe pronta. O Cadastro cria um Email por conta própria, e não há como
+// fazê-lo avisar por SMS.
+//
+// 1. Escreva a interface ICanal, com void Enviar(string nome), e faça Email e
+//    Sms a cumprirem.
+// 2. O Cadastro recebe um ICanal no construtor, em vez de criar um Email.
+//
+// Saída esperada:
+//   e-mail para Ana
+//   SMS para Davi
+
+new Cadastro(new Email()).Inscrever("Ana");
+new Cadastro(new Sms()).Inscrever("Davi");
+
+// TODO: a interface ICanal
+
+class Cadastro
+{
+    private Email canal = new Email();
+
+    public void Inscrever(string nome)
+    {
+        canal.Enviar(nome);
+    }
+}
+
+class Email
+{
+    public void Enviar(string nome)
+    {
+        Console.WriteLine($"e-mail para {nome}");
+    }
+}
+
+class Sms
+{
+    public void Enviar(string nome)
+    {
+        Console.WriteLine($"SMS para {nome}");
+    }
+}

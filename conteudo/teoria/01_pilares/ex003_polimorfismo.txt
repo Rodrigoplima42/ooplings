@@ -1,0 +1,106 @@
+Polimorfismo
+
+Quem chama só conhece a mãe. A versão do método que roda é escolhida na
+hora, pelo objeto que está lá. Sem isso, cada lugar do programa teria um if
+para cada tipo, e uma classe nova obrigaria a mexer em todos.
+
+Trocar um método herdado se chama sobrescrever. O nome e os parâmetros
+precisam ser os mesmos: se mudam, é outro método, e o da mãe continua lá.
+
+[java]
+Todo método já pode ser trocado, a não ser que seja private, static ou
+final.
+
+    class Veiculo {
+        int rodas() { return 4; }
+    }
+
+    class Moto extends Veiculo {
+        @Override
+        int rodas() { return 2; }
+    }
+
+    Veiculo v = new Moto();
+    v.rodas()   // 2
+
+A variável é do tipo Veiculo, mas o objeto é uma Moto, e é ele que decide.
+
+Onde se erra: o @Override não muda o programa. Ele só pede ao Java que
+confira, e sem ele um nome trocado passa em silêncio.
+[csharp]
+A troca precisa ser combinada: a mãe permite, e a filha confirma.
+
+    class Veiculo
+    {
+        public virtual int Rodas() { return 4; }
+    }
+
+    class Moto : Veiculo
+    {
+        public override int Rodas() { return 2; }
+    }
+
+    Veiculo v = new Moto();
+    v.Rodas()   // 2
+
+Onde se erra: sem as duas palavras, são dois métodos com o mesmo nome, e
+vale o do tipo da variável. O resultado seria 4. O compilador só avisa, e
+aqui esse aviso reprova.
+[python]
+O Python procura o método na classe do objeto e, se não achar, na mãe.
+
+    class Veiculo:
+        def rodas(self):
+            return 4
+
+    class Moto(Veiculo):
+        def rodas(self):
+            return 2
+
+    v = Moto()
+    v.rodas()   # 2
+
+A mãe nem é obrigatória: qualquer objeto que tenha rodas() serve, mesmo sem
+parentesco nenhum.
+
+Onde se erra: ninguém confere a troca. Um nome diferente ou um recuo errado
+deixa valendo a versão da mãe, sem aviso.
+[php]
+Todo método já pode ser trocado, a não ser que seja private ou final.
+
+    class Veiculo
+    {
+        public function rodas(): int { return 4; }
+    }
+
+    class Moto extends Veiculo
+    {
+        #[\Override]
+        public function rodas(): int { return 2; }
+    }
+
+    $v = new Moto();
+    $v->rodas()   // 2
+
+Onde se erra: o #[\Override] é opcional. Ele só pede ao PHP que confira, e
+sem ele um nome trocado passa em silêncio.
+[cpp]
+A mãe permite a troca com virtual. O override, na filha, é opcional: pede ao
+compilador que confira.
+
+    class Veiculo {
+    public:
+        virtual int rodas() { return 4; }
+    };
+
+    class Moto : public Veiculo {
+    public:
+        int rodas() override { return 2; }
+    };
+
+    Moto moto;
+    Veiculo* v = &moto;
+    v->rodas()   // 2
+
+Onde se erra: só funciona por ponteiro ou referência. Em Veiculo v = moto, o
+C++ copia só a parte que é Veiculo, e a moto se perde: o resultado é 4.

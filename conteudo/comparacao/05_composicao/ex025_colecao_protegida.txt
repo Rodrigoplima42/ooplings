@@ -1,0 +1,40 @@
+Em quatro linguagens, uma lista entregue é uma lista dividida. O PHP fica de
+fora: lá, um array é copiado sempre que muda de mãos.
+[java]
+    Turma(List<String> alunos) {
+        this.alunos = new ArrayList<>(alunos);
+    }
+    List<String> getAlunos() {
+        return new ArrayList<>(alunos);
+    }
+
+Uma lista é um objeto, então é dividida. O costume é copiar na entrada e na
+saída, ou usar List.copyOf, que nem deixa mudar.
+[csharp]
+    public Turma(List<string> alunos)
+    {
+        this.alunos = new List<string>(alunos);
+    }
+    public List<string> VerAlunos()
+    {
+        return new List<string>(alunos);
+    }
+
+Como em Java. Também é comum devolver IReadOnlyList, que só lê e não precisa
+copiar.
+[python]
+    def __init__(self, alunos):
+        self.__alunos = list(alunos)
+    def ver_alunos(self):
+        return list(self.__alunos)
+
+Como em Java. O list(...) copia, e uma tupla nem deixa mudar.
+[cpp]
+        std::vector<std::string> ver_alunos() {
+            return alunos;
+        }
+    private:
+        std::vector<std::string> alunos;
+
+Só há divisão porque alguém escreveu &. Sem ele, tudo é copiado sozinho, na
+entrada e na saída.

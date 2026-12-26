@@ -1,0 +1,9 @@
+[[regra]]
+linguagens = ["java", "csharp", "php", "cpp"]
+proibe = '\b(if|switch|match)\s*\(|\binstanceof\b'
+mensagem = "A saída está certa, mas aqui a ideia é não perguntar em que estado se está. Deixe cada estado responder."
+
+[[regra]]
+linguagens = ["python"]
+proibe = '\b(if|match|isinstance)\b'
+mensagem = "A saída está certa, mas aqui a ideia é não perguntar em que estado se está. Deixe cada estado responder."

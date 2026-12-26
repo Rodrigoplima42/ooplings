@@ -1,0 +1,37 @@
+Escrever ", servir" no chá acertaria a saída. Mas a receita continuaria
+copiada, e a próxima bebida poderia esquecer outro passo.
+~
+A mãe chama um método que ela mesma não escreveu. Quando a receita roda,
+quem responde é a filha.
+~
+[java]
+Na mãe: protected abstract String meio(); e, em preparar, return "ferver, "
++ meio() + ", servir";
+[csharp]
+Na mãe: protected abstract string Meio(); e, em Preparar, return $"ferver,
+{Meio()}, servir";
+[python]
+Na mãe, meio com @abstractmethod e pass. Em preparar, return f"ferver,
+{self.meio()}, servir"
+[php]
+Na mãe: abstract protected function meio(): string; e, em preparar, return
+"ferver, {$this->meio()}, servir";
+[cpp]
+Na mãe: virtual std::string meio() const = 0; e, em preparar, return
+"ferver, " + meio() + ", servir";
+~
+[java]
+Nas filhas, troque preparar por: @Override protected String meio() { return
+"coar"; } No chá, "esperar".
+[csharp]
+Nas filhas, troque Preparar por: protected override string Meio() { return
+"coar"; } No chá, "esperar".
+[python]
+Nas filhas, troque preparar por def meio(self): com return "coar" no café e
+return "esperar" no chá.
+[php]
+Nas filhas, troque preparar por: protected function meio(): string { return
+"coar"; } No chá, "esperar".
+[cpp]
+Nas filhas, troque preparar por: std::string meio() const override { return
+"coar"; } No chá, "esperar".

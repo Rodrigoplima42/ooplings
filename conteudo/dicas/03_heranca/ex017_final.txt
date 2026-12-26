@@ -1,0 +1,16 @@
+Só apagar a troca resolve hoje, mas a próxima prova poderia fazer igual. A
+proibição precisa ficar na mãe.
+~
+[java]
+O final vem antes do tipo: final int nota(). O @Override continua em cima,
+porque Prova troca o método de Avaliacao.
+[csharp]
+O sealed vem junto do override: public sealed override int Nota().
+[php]
+O final vem antes de public: final public function nota(): int.
+[cpp]
+O final fica no fim, onde estava o override: int nota() final. Ele já diz
+que o método troca um da mãe.
+~
+Depois disso, a prova de matemática deixa de ser aceita. Apague dela o
+método inteiro: a conta da mãe já serve.

@@ -1,0 +1,111 @@
+Classe e objeto
+
+A classe diz o que um tipo de coisa sabe e o que faz, mas sozinha não guarda
+dado nenhum. Cada objeto criado a partir dela tem a própria cópia dos dados,
+e mudar um não mexe no outro.
+
+O construtor roda uma vez, no nascimento do objeto. O que chega pelos
+parâmetros some quando ele termina, então é a hora de guardar no objeto o
+que vai ser preciso depois.
+
+[java]
+O objeto que está nascendo se chama this:
+
+    class Porta {
+        boolean aberta;
+
+        Porta(boolean comeca) {
+            this.aberta = comeca;
+        }
+    }
+
+    Porta sala = new Porta(true);
+    Porta cofre = new Porta(false);
+    sala.aberta    // true
+    cofre.aberta   // false
+
+Quando nenhum parâmetro tem o mesmo nome, o this pode ficar de fora.
+
+Onde se erra: um dado que ninguém guardou não dá erro. O Java o deixa com
+null, 0 ou false, e o problema só aparece mais adiante.
+[csharp]
+O objeto que está nascendo se chama this:
+
+    class Porta
+    {
+        public bool aberta;
+
+        public Porta(bool comeca)
+        {
+            this.aberta = comeca;
+        }
+    }
+
+    var sala = new Porta(true);
+    var cofre = new Porta(false);
+    sala.aberta    // true
+    cofre.aberta   // false
+
+Quando nenhum parâmetro tem o mesmo nome, o this pode ficar de fora.
+
+Onde se erra: sem o public na frente, o construtor é private, e o new de
+fora da classe não funciona.
+[python]
+O construtor é o __init__, e o objeto que está nascendo chega no primeiro
+parâmetro, que todos chamam de self:
+
+    class Porta:
+        def __init__(self, comeca):
+            self.aberta = comeca
+
+    sala = Porta(True)
+    cofre = Porta(False)
+    sala.aberta    # True
+    cofre.aberta   # False
+
+Não há new, nem lista de dados no começo da classe: um dado passa a existir
+quando alguém o guarda.
+
+Onde se erra: aqui o self nunca pode ficar de fora. Sem ele, o nome é uma
+variável comum, que some no fim do método.
+[php]
+O construtor é o __construct, e o objeto que está nascendo se chama $this:
+
+    class Porta
+    {
+        public bool $aberta;
+
+        public function __construct(bool $comeca)
+        {
+            $this->aberta = $comeca;
+        }
+    }
+
+    $sala = new Porta(true);
+    $cofre = new Porta(false);
+    $sala->aberta    // true
+    $cofre->aberta   // false
+
+Onde se erra: o $ vai só no this. Em $this->$aberta, o PHP procuraria uma
+propriedade com o nome que está dentro da variável $aberta.
+[cpp]
+O objeto que está nascendo se chama this, que é um ponteiro e usa seta:
+
+    class Porta {
+    public:
+        bool aberta;
+
+        Porta(bool comeca) {
+            this->aberta = comeca;
+        }
+    };
+
+    Porta sala(true);
+    Porta cofre(false);
+    sala.aberta    // true
+    cofre.aberta   // false
+
+Não há new: a variável já é o objeto, e ele some no fim do bloco.
+
+Onde se erra: um número que ninguém guardou não vale zero. Ele fica com o
+que já estava naquele pedaço da memória.

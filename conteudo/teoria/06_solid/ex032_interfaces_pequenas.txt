@@ -1,0 +1,128 @@
+I: interfaces pequenas
+O I vem de Interface Segregation, separar as interfaces. Uma interface
+grande obriga quem a cumpre a escrever métodos que não fazem sentido, e eles
+acabam vazios ou lançando um erro.
+
+Quem recebe o objeto também ganha: se a função só imprime, ela pede uma
+Impressora e serve para muito mais coisas.
+
+[java]
+    interface Leitura { String ler(); }
+
+    interface Escrita { void escrever(String texto); }
+
+    class Quadro implements Leitura, Escrita {
+        private String texto = "";
+        public String ler() { return texto; }
+        public void escrever(String novo) { texto = novo; }
+    }
+
+    int tamanho(Leitura origem) { return origem.ler().length(); }
+
+    Quadro quadro = new Quadro();
+    quadro.escrever("aviso");
+    tamanho(quadro)          // 5
+    tamanho(() -> "placa!")  // 6
+
+Uma interface com um método só ainda aceita uma função no lugar do objeto.
+
+Onde se erra: partir tudo em pedaços de um método. Se dois são sempre usados
+juntos, devem ficar juntos.
+[csharp]
+    interface ILeitura { string Ler(); }
+
+    interface IEscrita { void Escrever(string texto); }
+
+    class Quadro : ILeitura, IEscrita
+    {
+        private string texto = "";
+        public string Ler() => texto;
+        public void Escrever(string novo) => texto = novo;
+    }
+
+    int Tamanho(ILeitura origem) => origem.Ler().Length;
+
+    var quadro = new Quadro();
+    quadro.Escrever("aviso");
+    Tamanho(quadro)   // 5
+
+O próprio .NET faz assim: IReadOnlyList só lê, e IList também muda.
+
+Onde se erra: partir tudo em pedaços de um método. Se dois são sempre usados
+juntos, devem ficar juntos.
+[python]
+Muitas vezes, a interface nem é escrita. A função usa só o que precisa, e
+serve qualquer objeto que tenha isso:
+
+    class Quadro:
+        def __init__(self):
+            self.__texto = ""
+
+        def ler(self):
+            return self.__texto
+
+        def escrever(self, novo):
+            self.__texto = novo
+
+    def tamanho(origem):
+        return len(origem.ler())
+
+    quadro = Quadro()
+    quadro.escrever("aviso")
+    tamanho(quadro)   # 5
+
+Escrever as classes abstratas compensa quando há várias pessoas ou muitas
+classes cumprindo o mesmo combinado.
+
+Onde se erra: cumprir um método com raise NotImplementedError e deixar
+assim. É o sinal de que a classe prometeu demais.
+[php]
+    interface Leitura { public function ler(): string; }
+
+    interface Escrita { public function escrever(string $texto): void; }
+
+    class Quadro implements Leitura, Escrita
+    {
+        private string $texto = "";
+        public function ler(): string { return $this->texto; }
+        public function escrever(string $t): void { $this->texto = $t; }
+    }
+
+    function tamanho(Leitura $origem): int
+    {
+        return strlen($origem->ler());
+    }
+
+    $quadro = new Quadro();
+    $quadro->escrever("aviso");
+    tamanho($quadro)   // 5
+
+Um parâmetro pode exigir as duas de uma vez: Leitura&Escrita $algo.
+
+Onde se erra: partir tudo em pedaços de um método. Se dois são sempre usados
+juntos, devem ficar juntos.
+[cpp]
+    class Leitura {
+    public:
+        virtual std::string ler() const = 0;
+    };
+
+    class Escrita {
+    public:
+        virtual void escrever(std::string texto) = 0;
+    };
+
+    class Quadro : public Leitura, public Escrita {
+        std::string texto;
+
+    public:
+        std::string ler() const override { return texto; }
+        void escrever(std::string novo) override { texto = novo; }
+    };
+
+    Quadro quadro;
+    quadro.escrever("aviso");
+    quadro.ler()   // "aviso"
+
+Onde se erra: partir tudo em pedaços de um método. Se dois são sempre usados
+juntos, devem ficar juntos.

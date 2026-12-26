@@ -1,0 +1,115 @@
+Composição
+Compor é montar um objeto com outros. Quem está de fora fala só com o de
+fora, e ele repassa o trabalho para as peças. Isso se chama delegar.
+
+As peças podem ser várias, podem ser trocadas e podem mudar por dentro sem
+que ninguém perceba. Com herança, tudo o que a mãe tem de público fica à
+mostra para sempre.
+
+[java]
+    class Lampada {
+        String acender() { return "luz"; }
+    }
+
+    class Abajur {
+        private Lampada lampada = new Lampada();
+
+        String ligar() { return "clique, " + lampada.acender(); }
+
+        void trocar(Lampada nova) { lampada = nova; }
+    }
+
+    new Abajur().ligar()     // "clique, luz"
+    new Abajur().acender()   // não compila
+
+O abajur não é uma lâmpada, então acender() não aparece nele.
+
+Onde se erra: declarar a peça e esquecer o new. Ela fica null, e o erro só
+vem ao usá-la.
+[csharp]
+    class Lampada
+    {
+        public string Acender() => "luz";
+    }
+
+    class Abajur
+    {
+        private Lampada lampada = new();
+
+        public string Ligar() => "clique, " + lampada.Acender();
+
+        public void Trocar(Lampada nova) => lampada = nova;
+    }
+
+    new Abajur().Ligar()     // "clique, luz"
+    new Abajur().Acender()   // não compila
+
+O new() sozinho cria um objeto do tipo que já está escrito à esquerda.
+
+Onde se erra: abrir a peça com uma propriedade public. Aí todos mexem nela
+direto, e o abajur fica sabendo por último.
+[python]
+    class Lampada:
+        def acender(self):
+            return "luz"
+
+    class Abajur:
+        def __init__(self):
+            self.__lampada = Lampada()
+
+        def ligar(self):
+            return "clique, " + self.__lampada.acender()
+
+    Abajur().ligar()     # "clique, luz"
+    Abajur().acender()   # AttributeError
+
+O abajur não é uma lâmpada, então acender() não aparece nele.
+
+Onde se erra: criar a peça no corpo da classe, fora do __init__. Ela seria
+da classe, e todos os abajures dividiriam a mesma lâmpada.
+[php]
+    class Lampada
+    {
+        public function acender(): string { return "luz"; }
+    }
+
+    class Abajur
+    {
+        public function __construct(
+            private Lampada $lampada = new Lampada(),
+        ) {
+        }
+
+        public function ligar(): string
+        {
+            return "clique, " . $this->lampada->acender();
+        }
+    }
+
+    (new Abajur())->ligar()     // "clique, luz"
+    (new Abajur())->acender()   // Error
+
+Onde se erra: escrever = new Lampada() direto na propriedade. O PHP não
+aceita: ali só cabem valores simples. Crie-a no construtor.
+[cpp]
+    class Lampada {
+    public:
+        std::string acender() { return "luz"; }
+    };
+
+    class Abajur {
+    public:
+        std::string ligar() { return "clique, " + lampada.acender(); }
+
+    private:
+        Lampada lampada;
+    };
+
+    Abajur().ligar()     // "clique, luz"
+    Abajur().acender()   // não compila
+
+A lâmpada mora dentro do abajur: nasce e some junto com ele, sem new nem
+delete.
+
+Onde se erra: guardar um ponteiro ou uma referência para uma peça criada em
+outra função. Ela pode sumir antes do dono.

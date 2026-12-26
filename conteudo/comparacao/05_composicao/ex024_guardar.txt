@@ -1,0 +1,101 @@
+A lista guardada nem sabe que está dentro de outra. Por isso, o que ela faz
+por dentro deixa de importar.
+[java]
+    class ListaContada {
+        private Lista lista = new Lista();
+        private int contados = 0;
+        void adicionar(String item) {
+            contados++;
+            lista.adicionar(item);
+        }
+        void adicionarTodos(List<String> novos) {
+            contados += novos.size();
+            lista.adicionarTodos(novos);
+        }
+        int tamanho() {
+            return lista.tamanho();
+        }
+
+Todo método pode ser trocado, então o problema aparece sem ninguém ter
+pedido. Guardar a lista desliga isso.
+[csharp]
+    class ListaContada
+    {
+        private Lista lista = new Lista();
+        private int contados = 0;
+        public void Adicionar(string item)
+        {
+            contados++;
+            lista.Adicionar(item);
+        }
+        public void AdicionarTodos(List<string> novos)
+        {
+            contados += novos.Count;
+            lista.AdicionarTodos(novos);
+        }
+        public int Tamanho()
+        {
+            return lista.Tamanho();
+        }
+
+Só acontece porque os métodos da mãe são virtual. Ao guardar, eles nem
+precisariam ser.
+[python]
+    class ListaContada:
+        def __init__(self):
+            self.__lista = Lista()
+            self.__contados = 0
+        def adicionar(self, item):
+            self.__contados += 1
+            self.__lista.adicionar(item)
+        def adicionar_todos(self, novos):
+            self.__contados += len(novos)
+            self.__lista.adicionar_todos(novos)
+        def tamanho(self):
+            return self.__lista.tamanho()
+
+Todo método pode ser trocado, e o self da mãe é o objeto da filha. Guardar a
+lista faz dela outro objeto, com outro self.
+[php]
+    class ListaContada
+    {
+        private Lista $lista;
+        private int $contados = 0;
+        public function __construct()
+        {
+            $this->lista = new Lista();
+        }
+        public function adicionar(string $item): void
+        {
+            $this->contados++;
+            $this->lista->adicionar($item);
+        }
+        public function adicionarTodos(array $novos): void
+        {
+            $this->contados += count($novos);
+            $this->lista->adicionarTodos($novos);
+        }
+        public function tamanho(): int
+        {
+            return $this->lista->tamanho();
+        }
+
+Como em Java: o $this da mãe é o objeto da filha, e o adicionar que ele
+chama é o trocado.
+[cpp]
+    class ListaContada {
+    public:
+        void adicionar(std::string item) {
+            contados_++;
+            lista.adicionar(item);
+        }
+        void adicionar_todos(std::vector<std::string> novos) {
+            contados_ += novos.size();
+            lista.adicionar_todos(novos);
+        }
+        int tamanho() const {
+            return lista.tamanho();
+        }
+
+Só acontece porque os métodos da mãe são virtual. A lista guardada mora
+dentro do objeto, sem custo a mais.

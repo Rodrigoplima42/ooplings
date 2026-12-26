@@ -1,0 +1,36 @@
+A mesma ideia, com uma palavra diferente para dizer "a versão da minha mãe".
+[java]
+    @Override
+    String ingredientes() {
+        return super.ingredientes() + ", calabresa";
+    }
+
+É super, a mesma palavra do construtor, agora com um ponto.
+[csharp]
+    public override string Ingredientes()
+    {
+        return base.Ingredientes() + ", calabresa";
+    }
+
+É base, a mesma palavra do construtor.
+[python]
+    def ingredientes(self):
+        return super().ingredientes() + ", calabresa"
+
+É super(), com parênteses, porque é uma chamada que devolve o acesso à mãe.
+[php]
+    #[\Override]
+    public function ingredientes(): string
+    {
+        return parent::ingredientes() . ", calabresa";
+    }
+
+É parent::, com os mesmos :: dos membros da classe. Para juntar textos, um
+ponto.
+[cpp]
+    std::string ingredientes() override {
+        return Pizza::ingredientes() + ", calabresa";
+    }
+
+Não há uma palavra para a mãe, porque pode haver várias: escreve-se o nome
+dela.

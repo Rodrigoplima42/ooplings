@@ -1,0 +1,113 @@
+Estratégia (Strategy)
+Os padrões são soluções que se repetem tanto que ganharam nome. Saber o nome
+serve para conversar: "aqui cabe um Strategy".
+
+Neste, uma parte do trabalho pode ser feita de vários jeitos, e o objeto
+recebe o jeito de fora. Se ele cabe em um método só, uma função resolve, sem
+interface nem classes:
+
+[java]
+    class Impressora {
+        private UnaryOperator<String> estilo = texto -> texto;
+
+        void usar(UnaryOperator<String> novo) { estilo = novo; }
+
+        String imprimir(String texto) { return estilo.apply(texto); }
+    }
+
+    Impressora p = new Impressora();
+    p.imprimir("oi")               // "oi"
+    p.usar(String::toUpperCase);
+    p.imprimir("oi")               // "OI"
+
+Uma interface sua com um método só também aceita uma função: o carrinho do
+exercício aceitaria usar(preco -> preco - 5).
+
+Onde se erra: usar o padrão quando só existe um jeito. Uma linha de código
+direto é mais fácil de ler.
+[csharp]
+    class Impressora
+    {
+        private Func<string, string> estilo = texto => texto;
+
+        public void Usar(Func<string, string> novo) => estilo = novo;
+
+        public string Imprimir(string texto) => estilo(texto);
+    }
+
+    var p = new Impressora();
+    p.Imprimir("oi")             // "oi"
+    p.Usar(t => t.ToUpper());
+    p.Imprimir("oi")             // "OI"
+
+Func<string, string> é o tipo de uma função que recebe um texto e devolve
+outro.
+
+Onde se erra: usar o padrão quando só existe um jeito. Uma linha de código
+direto é mais fácil de ler.
+[python]
+    class Impressora:
+        def __init__(self):
+            self.__estilo = str
+
+        def usar(self, novo):
+            self.__estilo = novo
+
+        def imprimir(self, texto):
+            return self.__estilo(texto)
+
+    p = Impressora()
+    p.imprimir("oi")    # "oi"
+    p.usar(str.upper)
+    p.imprimir("oi")    # "OI"
+
+É o que o key do sorted faz: sorted(nomes, key=len) recebe de fora o jeito
+de comparar.
+
+Onde se erra: passar a função já chamada. É usar(str.upper), sem parênteses:
+eles a executariam na hora.
+[php]
+    class Impressora
+    {
+        private ?Closure $estilo = null;
+
+        public function usar(Closure $novo): void { $this->estilo = $novo; }
+
+        public function imprimir(string $texto): string
+        {
+            return $this->estilo ? ($this->estilo)($texto) : $texto;
+        }
+    }
+
+    $p = new Impressora();
+    $p->imprimir("oi")             // "oi"
+    $p->usar(strtoupper(...));
+    $p->imprimir("oi")             // "OI"
+
+O (...) transforma uma função que já existe em um valor.
+
+Onde se erra: escrever $this->estilo($texto). Sem os parênteses em volta, o
+PHP procura um método com esse nome.
+[cpp]
+    class Impressora {
+    public:
+        void usar(std::function<std::string(std::string)> novo) {
+            estilo = novo;
+        }
+
+        std::string imprimir(std::string texto) { return estilo(texto); }
+
+    private:
+        std::function<std::string(std::string)> estilo =
+            [](std::string texto) { return texto; };
+    };
+
+    Impressora p;
+    p.imprimir("oi")                                   // "oi"
+    p.usar([](std::string t) { return t + "!"; });
+    p.imprimir("oi")                                   // "oi!"
+
+O std::function guarda qualquer função com aquela forma.
+
+Onde se erra: chamar um std::function vazio lança bad_function_call. Dê a
+ele um valor inicial.

@@ -1,0 +1,31 @@
+Quem cria o canal escolhe qual é. Se o Cadastro cria, ninguém mais escolhe.
+~
+[java]
+Comece pela promessa: interface Canal { void enviar(String nome); } Os
+métodos que a cumprem precisam ser public.
+[csharp]
+Comece pela promessa: interface ICanal { void Enviar(string nome); } Depois,
+class Email : ICanal e o mesmo em Sms.
+[python]
+O programa já entrega o canal: Cadastro(Sms()). Só falta o __init__ aceitar.
+[php]
+Comece pela promessa: interface Canal { public function enviar(string
+$nome): void; } Depois, implements Canal nos dois.
+[cpp]
+Comece pela promessa: class Canal com virtual void enviar(std::string nome)
+= 0; e um destrutor virtual, tudo em public:.
+~
+[java]
+No Cadastro: private Canal canal; e Cadastro(Canal canal) { this.canal =
+canal; }
+[csharp]
+No Cadastro: private ICanal canal; e public Cadastro(ICanal canal) {
+this.canal = canal; }
+[python]
+def __init__(self, canal): e, embaixo, self.__canal = canal
+[php]
+No Cadastro, troque a propriedade e o construtor por: public function
+__construct(private Canal $canal) { }
+[cpp]
+No Cadastro, Cadastro(Canal& canal) : canal(canal) {} em public: e Canal&
+canal; em private:. O & é preciso, porque Canal é abstrata.

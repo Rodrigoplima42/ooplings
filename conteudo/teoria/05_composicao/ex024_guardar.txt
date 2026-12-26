@@ -1,0 +1,123 @@
+Guardar em vez de herdar
+Herdar prende a filha ao que a mãe faz por dentro, e não só ao que ela
+promete. Uma mudança na mãe, sem mudar o resultado de nada, pode quebrar as
+filhas. Por isso há o conselho antigo: prefira compor a herdar.
+
+Herança vale quando as duas foram feitas para isso. Para só aproveitar
+código pronto, guarde o objeto e repasse o que interessa.
+
+[java]
+    class Pilha {
+        private List<String> itens = new ArrayList<>();
+
+        void por(String item) { itens.add(item); }
+
+        String tirar() { return itens.removeLast(); }
+    }
+
+    Pilha pratos = new Pilha();
+    pratos.por("fundo");
+    pratos.por("raso");
+    pratos.tirar()    // "raso"
+    pratos.clear()    // não compila
+
+Se Pilha herdasse de ArrayList, qualquer um poderia limpar tudo ou tirar o
+do meio. Foi o que aconteceu com a classe Stack, do próprio Java.
+
+Onde se erra: herdar para não ter de escrever os métodos que repassam. São
+poucas linhas, e o ganho é escolher quais existem.
+[csharp]
+    class Pilha
+    {
+        private List<string> itens = [];
+
+        public void Por(string item) => itens.Add(item);
+
+        public string Tirar()
+        {
+            string ultimo = itens[^1];
+            itens.RemoveAt(itens.Count - 1);
+            return ultimo;
+        }
+    }
+
+    var pratos = new Pilha();
+    pratos.Por("fundo");
+    pratos.Por("raso");
+    pratos.Tirar()    // "raso"
+    pratos.Clear()    // não compila
+
+Se Pilha herdasse de List, qualquer um poderia limpar tudo.
+
+Onde se erra: trocar um método de List não funciona, porque eles não são
+virtual. É outro motivo para guardar uma.
+[python]
+    class Pilha:
+        def __init__(self):
+            self.__itens = []
+
+        def por(self, item):
+            self.__itens.append(item)
+
+        def tirar(self):
+            return self.__itens.pop()
+
+    pratos = Pilha()
+    pratos.por("fundo")
+    pratos.por("raso")
+    pratos.tirar()   # "raso"
+    pratos.clear()   # AttributeError
+
+Se Pilha herdasse de list, qualquer um poderia limpar tudo ou tirar o do
+meio.
+
+Onde se erra: herdar de list ou dict e trocar um método. Os outros, escritos
+em C, não chamam o seu, e a troca vale só às vezes.
+[php]
+    class Pilha
+    {
+        private array $itens = [];
+
+        public function por(string $item): void
+        {
+            $this->itens[] = $item;
+        }
+
+        public function tirar(): string
+        {
+            return array_pop($this->itens);
+        }
+    }
+
+    $pratos = new Pilha();
+    $pratos->por("fundo");
+    $pratos->por("raso");
+    $pratos->tirar()   // "raso"
+    $pratos->clear()   // Error
+
+Quem usa só vê os dois métodos, e o array pode virar outra coisa depois.
+
+Onde se erra: herdar para não ter de escrever os métodos que repassam. São
+poucas linhas, e o ganho é escolher quais existem.
+[cpp]
+    class Pilha {
+    public:
+        void por(std::string item) { itens.push_back(item); }
+
+        std::string tirar() {
+            std::string ultimo = itens.back();
+            itens.pop_back();
+            return ultimo;
+        }
+
+    private:
+        std::vector<std::string> itens;
+    };
+
+    Pilha pratos;
+    pratos.por("raso");
+    pratos.tirar()   // "raso"
+    pratos.clear()   // não compila
+
+Onde se erra: herdar de vector ou string. Eles não foram feitos para ter
+filhas: nenhum método é virtual, nem o destrutor.

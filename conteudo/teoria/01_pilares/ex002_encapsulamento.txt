@@ -1,0 +1,117 @@
+Encapsulamento
+
+Esconder um dado não é guardar segredo: é manter uma promessa. Se qualquer
+parte do programa mudasse a temperatura direto, o limite teria de ser
+conferido em todos esses lugares, e bastaria esquecer um. Com o dado
+fechado, só há uma porta, e a regra mora nela.
+
+Quem está de fora depende só dos métodos, então o que está dentro pode mudar
+depois sem quebrar ninguém.
+
+[java]
+    class Forno {
+        private int graus = 20;
+
+        void aquecer(int novo) {
+            if (novo <= 250) {
+                graus = novo;
+            }
+        }
+
+        int getGraus() {
+            return graus;
+        }
+    }
+
+Sem palavra nenhuma na frente, o dado fica aberto para as outras classes da
+mesma pasta.
+
+Onde se erra: criar um setGraus que aceita tudo. O dado é private no papel,
+mas está tão aberto quanto antes.
+[csharp]
+O C# junta o dado e a porta em uma propriedade, em que a leitura e a mudança
+podem ter acessos diferentes:
+
+    class Forno
+    {
+        public int Graus { get; private set; } = 20;
+
+        public void Aquecer(int novo)
+        {
+            if (novo <= 250)
+            {
+                Graus = novo;
+            }
+        }
+    }
+
+Sem palavra nenhuma na frente, tudo dentro da classe já é private.
+
+Onde se erra: escrever { get; set; } por hábito. Aí qualquer um muda o
+valor, e a regra do método deixa de valer.
+[python]
+Com dois sublinhados no começo, o Python troca o nome por dentro: __graus
+vira _Forno__graus, e de fora o nome curto não existe.
+
+    class Forno:
+        def __init__(self):
+            self.__graus = 20
+
+        def aquecer(self, novo):
+            if novo <= 250:
+                self.__graus = novo
+
+        def ver_graus(self):
+            return self.__graus
+
+É um aviso, e não um cadeado. Muita gente usa um sublinhado só, _graus, que
+é um combinado: não mexa nisso de fora.
+
+Onde se erra: de fora, forno.__graus = 900 não dá erro. Cria outro dado com
+esse nome, e o de dentro continua como estava.
+[php]
+    class Forno
+    {
+        private int $graus = 20;
+
+        public function aquecer(int $novo): void
+        {
+            if ($novo <= 250) {
+                $this->graus = $novo;
+            }
+        }
+
+        public function getGraus(): int
+        {
+            return $this->graus;
+        }
+    }
+
+Um método sem palavra nenhuma na frente é public.
+
+Onde se erra: criar um setGraus que aceita tudo. O dado é private no papel,
+mas está tão aberto quanto antes.
+[cpp]
+A palavra vale para tudo o que vem depois dela, até aparecer outra:
+
+    class Forno {
+    public:
+        void aquecer(int novo) {
+            if (novo <= 250) {
+                graus = novo;
+            }
+        }
+
+        int ver_graus() {
+            return graus;
+        }
+
+    private:
+        int graus = 20;
+    };
+
+Em uma class, tudo é private até aparecer um public:. Em um struct, é o
+contrário.
+
+Onde se erra: private separa classes, e não objetos. Um forno pode mexer nos
+graus de outro forno.

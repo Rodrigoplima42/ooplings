@@ -1,0 +1,114 @@
+Classe abstrata
+Uma classe abstrata é um molde incompleto. Ela junta o que as filhas têm em
+comum e deixa em branco o que cada uma precisa responder. Como falta um
+pedaço, não dá para criar um objeto dela.
+
+A vantagem é ser cobrado. Um valor de mentira passa em silêncio; um método
+em branco, não.
+
+[java]
+    abstract class Instrumento {
+        abstract String som();
+
+        String tocar() { return som() + " " + som(); }
+    }
+
+    class Sino extends Instrumento {
+        @Override
+        String som() { return "blem"; }
+    }
+
+    new Sino().tocar()       // "blem blem"
+    new Instrumento() { };   // não compila
+
+O método tocar() já está pronto e usa som(), que ainda nem existe. Quando
+for chamado, haverá uma filha para responder.
+
+Onde se erra: uma filha que não escreve o que falta também precisa ser
+abstract.
+[csharp]
+    abstract class Instrumento
+    {
+        public abstract string Som();
+
+        public string Tocar() => Som() + " " + Som();
+    }
+
+    class Sino : Instrumento
+    {
+        public override string Som() => "blem";
+    }
+
+    new Sino().Tocar()   // "blem blem"
+    new Instrumento()    // não compila
+
+O método Tocar() já está pronto e usa Som(), que ainda nem existe. Quando
+for chamado, haverá uma filha para responder.
+
+Onde se erra: a filha precisa de override também aqui, mesmo que a mãe não
+tenha corpo nenhum.
+[python]
+    from abc import ABC, abstractmethod
+
+    class Instrumento(ABC):
+        @abstractmethod
+        def som(self):
+            """O barulho dele."""
+
+        def tocar(self):
+            return f"{self.som()} {self.som()}"
+
+    class Sino(Instrumento):
+        def som(self):
+            return "blem"
+
+    Sino().tocar()   # "blem blem"
+    Instrumento()    # TypeError
+
+A cobrança vem na hora de criar o objeto, e não ao escrever a classe.
+
+Onde se erra: usar @abstractmethod sem herdar de ABC. Nada é cobrado, e nada
+avisa.
+[php]
+    abstract class Instrumento
+    {
+        abstract public function som(): string;
+
+        public function tocar(): string
+        {
+            return "{$this->som()} {$this->som()}";
+        }
+    }
+
+    class Sino extends Instrumento
+    {
+        public function som(): string { return "blem"; }
+    }
+
+    (new Sino())->tocar()   // "blem blem"
+    new Instrumento()       // Error
+
+A cobrança vem ao carregar o arquivo, antes de qualquer linha rodar.
+
+Onde se erra: uma filha que não escreve o que falta também precisa ser
+abstract.
+[cpp]
+    class Instrumento {
+    public:
+        virtual std::string som() = 0;
+
+        std::string tocar() { return som() + " " + som(); }
+    };
+
+    class Sino : public Instrumento {
+    public:
+        std::string som() override { return "blem"; }
+    };
+
+    Sino().tocar()   // "blem blem"
+    Instrumento()    // não compila
+
+O = 0 cria um método virtual puro. Basta um para a classe ser abstrata.
+
+Onde se erra: o erro aparece onde o objeto é criado, e não na filha que
+esqueceu o método. A nota do g++ diz qual falta.

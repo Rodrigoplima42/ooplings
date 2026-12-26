@@ -1,0 +1,69 @@
+A regra mora em um lugar só, dentro da conta. O que muda é quem faz valer a
+proteção, e quando.
+[java]
+    private int saldo;
+    ...
+    boolean sacar(int valor) {
+        if (valor > saldo) {
+            return false;
+        }
+        saldo -= valor;
+        return true;
+    }
+
+O compilador barra o acesso antes de o programa rodar. Para ler o saldo de
+fora, o costume é um método com get no nome.
+[csharp]
+    public int Saldo { get; private set; }
+    ...
+    public bool Sacar(int valor)
+    {
+        if (valor > Saldo)
+        {
+            return false;
+        }
+        Saldo -= valor;
+        return true;
+    }
+
+Uma propriedade separa ler de mudar: qualquer um lê conta.Saldo, sem
+precisar de um método, mas só a conta muda. Quem barra é o compilador.
+[python]
+    self.__saldo = inicial
+    ...
+    def sacar(self, valor):
+        if valor > self.__saldo:
+            return False
+        self.__saldo -= valor
+        return True
+
+Não há private. Os dois sublinhados só trocam o nome por dentro, e o erro
+aparece com o programa rodando. A proteção é um combinado entre pessoas.
+[php]
+    private int $saldo;
+    ...
+    public function sacar(int $valor): bool
+    {
+        if ($valor > $this->saldo) {
+            return false;
+        }
+        $this->saldo -= $valor;
+        return true;
+    }
+
+O private é de verdade, mas não há compilador que o confira antes: o erro só
+aparece quando o programa chega na linha proibida.
+[cpp]
+    private:
+        int saldo;
+    ...
+    bool sacar(int valor) {
+        if (valor > saldo) {
+            return false;
+        }
+        saldo -= valor;
+        return true;
+    }
+
+O private: vale para tudo o que vem depois dele, e não para um dado só. O
+compilador barra antes, e nada disso custa tempo com o programa rodando.

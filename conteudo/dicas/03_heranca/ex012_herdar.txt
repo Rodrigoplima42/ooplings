@@ -1,0 +1,27 @@
+Não copie os métodos para dentro de Mago. Basta dizer, na primeira linha da
+classe, quem é a mãe dela.
+~
+[java]
+class Mago extends Personagem
+[csharp]
+class Mago : Personagem
+[python]
+class Mago(Personagem):
+[php]
+class Mago extends Personagem
+[cpp]
+class Mago : public Personagem. Sem o public, o mago herda tudo, mas esconde
+de quem está de fora.
+~
+A vida também foi herdada. Em curar, use-a como se tivesse sido escrita ali
+mesmo.
+[java]
+vida += 3;
+[csharp]
+Vida += 3;
+[python]
+self.vida += 3
+[php]
+$this->vida += 3;
+[cpp]
+vida += 3;

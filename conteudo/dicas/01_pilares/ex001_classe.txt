@@ -1,0 +1,49 @@
+No construtor há duas coisas com o nome titulo: o parâmetro, que some quando
+o construtor termina, e o dado do objeto, que fica.
+[java]
+Escrito sozinho, o nome é o do parâmetro. Por isso o dado continua null.
+[csharp]
+Escrito sozinho, o nome é o do parâmetro. A linha guarda o valor nele mesmo.
+[python]
+Escrito sozinho, o nome é o do parâmetro. O do objeto nunca foi criado.
+[php]
+$titulo é sempre o parâmetro. O do objeto nunca recebeu nada.
+[cpp]
+Escrito sozinho, o nome é o do parâmetro. O do objeto ficou com lixo.
+~
+Falta dizer que o lado esquerdo é o dado deste objeto aqui.
+[java]
+Em Java, "este objeto" é this, seguido de um ponto.
+[csharp]
+Em C#, "este objeto" é this, seguido de um ponto.
+[python]
+Em Python, "este objeto" é o primeiro parâmetro, self, seguido de um ponto.
+[php]
+Em PHP, "este objeto" é $this, seguido de uma seta.
+[cpp]
+Em C++, "este objeto" é this, seguido de uma seta, porque this é um
+ponteiro.
+~
+[java]
+this.titulo = titulo; e o mesmo para as páginas.
+[csharp]
+this.titulo = titulo; e o mesmo para as páginas.
+[python]
+self.titulo = titulo, e o mesmo para as páginas.
+[php]
+$this->titulo = $titulo; e o mesmo para as páginas.
+[cpp]
+this->titulo = titulo; e o mesmo para as páginas.
+~
+O segundo livro é criado como o primeiro, com outro nome de variável. A
+classe não precisa mudar.
+[java]
+Livro segundo = new Livro("Vidas Secas", 176);
+[csharp]
+var segundo = new Livro("Vidas Secas", 176);
+[python]
+segundo = Livro("Vidas Secas", 176)
+[php]
+$segundo = new Livro("Vidas Secas", 176);
+[cpp]
+Livro segundo("Vidas Secas", 176);

@@ -1,0 +1,15 @@
+Pegar o erro em pagar consertaria só esse lugar. Todos os outros que usam
+uma Conta continuariam caindo com a Poupanca.
+~
+Compare os dois métodos linha a linha. O que a mãe faz quando não há saldo?
+~
+[java]
+Troque a linha do throw por return false;
+[csharp]
+Troque a linha do throw por return false;
+[python]
+Troque a linha do raise por return False
+[php]
+Troque a linha do throw por return false;
+[cpp]
+Troque a linha do throw por return false;

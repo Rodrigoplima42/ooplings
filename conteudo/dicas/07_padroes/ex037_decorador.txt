@@ -1,0 +1,21 @@
+O ComChocolate não sabe se tem dentro um café puro ou um com leite, e nem
+precisa: os dois respondem ao nome e ao preço.
+~
+Siga o modelo de ComLeite: guardar a bebida, perguntar a ela e acrescentar a
+sua parte.
+~
+[java]
+Em nome, return bebida.nome() + " + chocolate"; e, em preco, return
+bebida.preco() + 3;
+[csharp]
+Em Nome, return bebida.Nome() + " + chocolate"; e, em Preco, return
+bebida.Preco() + 3;
+[python]
+Em nome, return self.__bebida.nome() + " + chocolate" e, em preco, return
+self.__bebida.preco() + 3
+[php]
+Um private no parâmetro do construtor já guarda a bebida. Em nome, return
+$this->bebida->nome() . " + chocolate"; e, em preco, a soma com 3.
+[cpp]
+O dado é const Bebida& bebida; em private:, preenchido com : bebida(bebida).
+Em nome, return bebida.nome() + " + chocolate"; e, em preco, a soma com 3.

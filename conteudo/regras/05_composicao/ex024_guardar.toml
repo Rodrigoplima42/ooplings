@@ -1,0 +1,5 @@
+[[regra]]
+proibe = 'class\s+ListaContada\s*(\(\s*Lista|extends\s+Lista|:\s*(public\s+)?Lista)'
+mensagem = """
+A conta está certa hoje, mas ListaContada ainda depende do que Lista faz por
+dentro. Guarde uma Lista em vez de herdar dela."""

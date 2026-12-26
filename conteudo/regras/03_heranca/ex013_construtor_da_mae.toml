@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = '\bsuper\(\s*nome\s*,\s*preco\s*\)'
+mensagem = "Quem guarda o nome e o preço é Produto. Passe os dois para ele com super(...)."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = ':\s*(base|Produto)\(\s*nome\s*,\s*preco\s*\)'
+mensagem = "Quem guarda o nome e o preço é Produto. Passe os dois para ele com base(...)."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'super\([^)]*\)\.__init__\(|Produto\.__init__\(\s*self'
+mensagem = "Quem guarda o nome e o preço é Produto. Passe os dois para o __init__ dele."
+
+[[regra]]
+linguagens = ["php"]
+exige = '(parent|Produto)::__construct\('
+mensagem = "Quem guarda o nome e o preço é Produto. Passe os dois para o __construct dele."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = ':\s*Produto\s*[({]'
+mensagem = "Quem guarda o nome e o preço é Produto. Passe os dois para o construtor dele."

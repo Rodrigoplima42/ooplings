@@ -1,0 +1,32 @@
+Escrever um digitalizar que só lança um erro faria o programa rodar. Mas a
+Simples continuaria prometendo o que não faz, e quem confiasse nela cairia.
+~
+O problema não está na Simples, e sim na interface, que juntou duas coisas
+que nem sempre andam juntas.
+~
+[java]
+interface Impressora { String imprimir(); } e interface Digitalizadora {
+String digitalizar(); }
+[csharp]
+interface IImpressora { string Imprimir(); } e interface IDigitalizadora {
+string Digitalizar(); }
+[python]
+class Impressora(ABC): só com imprimir e class Digitalizadora(ABC): só com
+digitalizar, cada um com o seu @abstractmethod.
+[php]
+interface Impressora { public function imprimir(): string; } e o mesmo para
+Digitalizadora, com digitalizar.
+[cpp]
+Copie a classe Maquina, mude os nomes para Impressora e Digitalizadora (até
+nos destrutores) e deixe um só dos métodos em cada uma.
+~
+[java]
+class Completa implements Impressora, Digitalizadora
+[csharp]
+class Completa : IImpressora, IDigitalizadora
+[python]
+class Completa(Impressora, Digitalizadora):
+[php]
+class Completa implements Impressora, Digitalizadora
+[cpp]
+class Completa : public Impressora, public Digitalizadora

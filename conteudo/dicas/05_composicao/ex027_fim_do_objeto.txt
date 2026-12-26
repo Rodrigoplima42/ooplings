@@ -1,0 +1,42 @@
+Quando ler lança o erro, a função para ali. As linhas de baixo não rodam,
+nem a que fecha.
+[java]
+O try com parênteses garante o fechamento de qualquer jeito, mas só aceita
+quem implementa AutoCloseable.
+[csharp]
+O using garante o fechamento de qualquer jeito, mas só aceita quem
+implementa IDisposable.
+[python]
+O with garante o fechamento de qualquer jeito, mas só aceita quem tem
+__enter__ e __exit__.
+[php]
+O PHP conta quem usa cada objeto. Quando a função acaba, mesmo por um erro,
+a variável dela some, e o objeto também.
+[cpp]
+A variável arquivo some quando a função acaba, mesmo por um erro. É nessa
+hora que o destrutor roda.
+~
+[java]
+class Arquivo implements AutoCloseable e, no fim dela, public void close()
+[csharp]
+class Arquivo : IDisposable e, no fim dela, public void Dispose()
+[python]
+def __enter__(self): return self e def __exit__(self, *erro): com o print
+dentro.
+[php]
+public function __destruct() e o mesmo corpo de antes.
+[cpp]
+~Arquivo() { e o mesmo corpo de antes. Um destrutor não tem tipo de volta
+nem parâmetros.
+~
+[java]
+try (Arquivo arquivo = new Arquivo()) { arquivo.ler(); } e nada de catch:
+ele já está em main.
+[csharp]
+using var arquivo = new Arquivo(); e, embaixo, só arquivo.Ler();
+[python]
+with Arquivo() as arquivo: e, embaixo, com mais recuo, arquivo.ler()
+[php]
+Apague a linha $arquivo->fechar(); do processar.
+[cpp]
+Apague a linha arquivo.fechar(); do processar.

@@ -1,0 +1,18 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'default\s+String\s+estrelas\('
+mensagem = "O método precisa morar na interface, com default."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Filme\s*\([^)]*Estrelas[^)]*\)[\s\S]*class\s+Restaurante\s*\([^)]*Estrelas[^)]*\)'
+mensagem = "As duas classes devem receber o método da classe Estrelas."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'trait\s+Estrelas\b[\s\S]*use\s+Estrelas\s*;[\s\S]*use\s+Estrelas\s*;'
+mensagem = "As duas classes devem receber o método do trait Estrelas, com use."
+
+[[regra]]
+proibe = '(String|string|def|function)\s+[eE]strelas\([\s\S]*(String|string|def|function)\s+[eE]strelas\('
+mensagem = "Ainda há mais de uma cópia de estrelas. Deixe só a que serve para as duas classes."

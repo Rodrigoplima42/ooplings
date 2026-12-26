@@ -1,0 +1,24 @@
+[[regra]]
+linguagens = ["java"]
+exige = 'Comparable<Corredor>[\s\S]*int\s+compareTo\('
+mensagem = "A própria classe Corredor precisa dizer quem vem antes, em compareTo."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'IComparable(<Corredor>)?[\s\S]*int\s+CompareTo\('
+mensagem = "A própria classe Corredor precisa dizer quem vem antes, em CompareTo."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'def\s+__lt__\('
+mensagem = "A própria classe Corredor precisa dizer quem vem antes, em __lt__."
+
+[[regra]]
+linguagens = ["php"]
+exige = 'function\s+comparar\([\s\S]*usort\([^;]*comparar'
+mensagem = "A própria classe Corredor precisa dizer quem vem antes, em comparar, e o usort deve chamá-lo."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'operator\s*(<|<=>)\s*\('
+mensagem = "A própria classe Corredor precisa dizer quem vem antes, no operador <."

@@ -1,0 +1,40 @@
+[java]
+Só o new cria um objeto. Conte quantos há no programa: é um só, então há uma
+receita só.
+[csharp]
+Só o new cria um objeto. Conte quantos há no programa: é um só, então há uma
+receita só.
+[python]
+Só Receita(...) cria um objeto. Conte quantas vezes isso aparece: uma só,
+então há uma receita só.
+[php]
+Só o new e o clone criam um objeto. Conte quantos há no programa: é um só,
+então há uma receita só.
+[cpp]
+O & depois do tipo quer dizer: não crie outro objeto, use aquele. Ele está
+em um lugar em que não devia e falta em outro.
+~
+[java]
+Dentro de copiar(), crie uma receita com o nome e as porções deste objeto.
+[csharp]
+Dentro de Copiar(), crie uma receita com o nome e as porções deste objeto.
+[python]
+Dentro de copiar(), crie uma receita com o nome e as porções deste objeto.
+[php]
+Ponha a palavra clone entre o sinal de igual e $almoco.
+[cpp]
+Tire o & de Receita& festa, e a festa passa a ser uma cópia.
+~
+[java]
+Receita copiar() { return new Receita(nome, porcoes); } e, no programa,
+almoco.copiar().
+[csharp]
+public Receita Copiar() { return new Receita(Nome, Porcoes); } e, no
+programa, almoco.Copiar().
+[python]
+return Receita(self.nome, self.porcoes) e, no programa, almoco.copiar().
+[php]
+$festa = clone $almoco;
+[cpp]
+A função fica void dobrar(Receita& receita): com o &, ela mexe na receita de
+quem chamou.

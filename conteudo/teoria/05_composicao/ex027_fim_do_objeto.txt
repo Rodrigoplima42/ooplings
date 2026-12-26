@@ -1,0 +1,108 @@
+O fim do objeto
+Alguns objetos seguram algo de fora do programa: um arquivo, uma conexão,
+uma trava. Se ninguém solta, falta para os outros. Contar com a pessoa
+lembrar de fechar não basta, porque um erro ou um return no meio pula a
+linha.
+
+A saída é prender o fechamento ao objeto e deixar a linguagem chamá-lo.
+
+[java]
+    class Luz implements AutoCloseable {
+        Luz() { System.out.print("acende "); }
+
+        @Override
+        public void close() { System.out.println("apaga"); }
+    }
+
+    void passar() {
+        try (Luz luz = new Luz()) {
+            System.out.print("passa ");
+        }
+    }
+
+    passar();   // acende passa apaga
+
+Com mais de um entre os parênteses, separados por ponto e vírgula, o último
+a abrir é o primeiro a fechar.
+
+Onde se erra: esperar que o objeto se feche quando ninguém mais o usa. O
+Java só devolve a memória, quando quiser, e não chama close().
+[csharp]
+    class Luz : IDisposable
+    {
+        public Luz() => Console.Write("acende ");
+
+        public void Dispose() => Console.WriteLine("apaga");
+    }
+
+    void Passar()
+    {
+        using var luz = new Luz();
+        Console.Write("passa ");
+    }
+
+    Passar();   // acende passa apaga
+
+O fechamento vem no fim do bloco em que a variável está. Para fechar antes,
+use a forma com chaves: using (var luz = new Luz()) { }.
+
+Onde se erra: esquecer o using. Nada avisa, e o Dispose nunca é chamado.
+[python]
+    class Luz:
+        def __enter__(self):
+            print("acende", end=" ")
+            return self
+
+        def __exit__(self, *erro):
+            print("apaga")
+
+    def passar():
+        with Luz():
+            print("passa", end=" ")
+
+    passar()   # acende passa apaga
+
+O que vem depois do as é o que o __enter__ devolve. O __exit__ recebe três
+valores sobre o erro, ou três None se não houve.
+
+Onde se erra: devolver True em __exit__. Isso diz ao Python que o erro já
+foi resolvido, e ele some.
+[php]
+    class Luz
+    {
+        public function __construct() { echo "acende "; }
+
+        public function __destruct() { echo "apaga\n"; }
+    }
+
+    function passar(): void
+    {
+        $luz = new Luz();
+        echo "passa ";
+    }
+
+    passar();   // acende passa apaga
+
+O __destruct roda assim que a última variável que aponta para o objeto some.
+
+Onde se erra: se alguém mais guardou o objeto, ele continua vivo, e o
+fechamento atrasa sem aviso. Quando a hora importa, use try com finally.
+[cpp]
+    class Luz {
+    public:
+        Luz() { std::cout << "acende "; }
+        ~Luz() { std::cout << "apaga\n"; }
+    };
+
+    void passar() {
+        Luz luz;
+        std::cout << "passa ";
+    }
+
+    passar();   // acende passa apaga
+
+A ideia se chama RAII: quem abre é o construtor, e quem fecha, o destrutor.
+O vector, o string e o unique_ptr devolvem a memória assim.
+
+Onde se erra: um objeto criado com new não some sozinho. Sem o delete, o
+destrutor nunca roda.

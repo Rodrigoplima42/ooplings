@@ -1,0 +1,7 @@
+[[regra]]
+proibe = 'class\s+Aviao\s*(\(\s*Motor|extends\s+Motor|:\s*(public\s+)?Motor)'
+mensagem = "O avião ainda é um motor. Tire a herança e guarde os motores dentro dele."
+
+[[regra]]
+proibe = '\b200\b'
+mensagem = "A força do avião deve sair dos motores, e não de um número escrito à mão."

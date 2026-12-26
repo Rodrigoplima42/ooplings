@@ -1,0 +1,9 @@
+[[regra]]
+linguagens = ["java", "csharp"]
+exige = '\b(override\s+bool\s+Equals|boolean\s+equals)\(\s*[oO]bject\b'
+mensagem = "A comparação precisa ficar na classe Ponto, no método que as coleções também usam."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'def\s+__eq__\('
+mensagem = "A comparação precisa ficar na classe Ponto, em __eq__."

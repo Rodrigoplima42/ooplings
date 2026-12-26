@@ -1,0 +1,141 @@
+Chegou ao fim. Olhe as cinco lado a lado: as ideias são as mesmas, e o que
+muda é a escrita.
+[java]
+    abstract class Item {
+        private String titulo;
+        private boolean emprestado = false;
+        Item(String titulo) {
+            this.titulo = titulo;
+        }
+        protected abstract int prazo();
+    ...
+        int emprestar() {
+            if (emprestado) {
+                throw new IllegalStateException("já está emprestado");
+            }
+            emprestado = true;
+            return prazo();
+        }
+    }
+    class Livro extends Item {
+        Livro(String titulo) {
+            super(titulo);
+        }
+        @Override
+        protected int prazo() {
+            return 14;
+        }
+    }
+
+É a mais explícita: cada filha repete o construtor, e o tipo de tudo está
+escrito.
+[csharp]
+    abstract class Item
+    {
+        private string titulo;
+        private bool emprestado = false;
+        public Item(string titulo)
+        {
+            this.titulo = titulo;
+        }
+        protected abstract int Prazo();
+    ...
+        public int Emprestar()
+        {
+            if (emprestado)
+            {
+                throw new InvalidOperationException("já está emprestado");
+            }
+            emprestado = true;
+            return Prazo();
+        }
+    }
+    class Livro : Item
+    {
+        public Livro(string titulo) : base(titulo)
+        {
+        }
+        protected override int Prazo()
+        {
+            return 14;
+        }
+    }
+
+Muito perto de Java. O override é obrigatório, e base faz o papel de super.
+[python]
+    class Item(ABC):
+        def __init__(self, titulo):
+            self.__titulo = titulo
+            self.__emprestado = False
+        @abstractmethod
+        def prazo(self):
+            pass
+    ...
+        def emprestar(self):
+            if self.__emprestado:
+                raise RuntimeError("já está emprestado")
+            self.__emprestado = True
+            return self.prazo()
+    class Livro(Item):
+        def prazo(self):
+            return 14
+
+A mais curta. As filhas nem precisam de construtor, e a promessa só é
+conferida ao criar o objeto.
+[php]
+    abstract class Item
+    {
+        private bool $emprestado = false;
+        public function __construct(private string $titulo)
+        {
+        }
+        abstract protected function prazo(): int;
+    ...
+        public function emprestar(): int
+        {
+            if ($this->emprestado) {
+                throw new RuntimeException("já está emprestado");
+            }
+            $this->emprestado = true;
+            return $this->prazo();
+        }
+    }
+    class Livro extends Item
+    {
+        protected function prazo(): int
+        {
+            return 14;
+        }
+    }
+
+O construtor declara e guarda ao mesmo tempo, e as filhas o herdam prontas.
+[cpp]
+    class Item {
+    public:
+        Item(std::string titulo) : titulo(titulo) {}
+        virtual ~Item() = default;
+    ...
+        int emprestar() {
+            if (emprestado) {
+                throw std::runtime_error("já está emprestado");
+            }
+            emprestado = true;
+            return prazo();
+        }
+    protected:
+        virtual int prazo() const = 0;
+    private:
+        std::string titulo;
+        bool emprestado = false;
+    };
+    class Livro : public Item {
+    public:
+        using Item::Item;
+    protected:
+        int prazo() const override {
+            return 14;
+        }
+    };
+
+A única em que é preciso pensar em quem é o dono de cada objeto. Em troca,
+nada fica para um coletor de lixo.

@@ -1,0 +1,61 @@
+Classe genérica
+Uma lista de textos e uma de números fazem as mesmas coisas. Uma classe
+genérica escreve isso uma vez e deixa o tipo para quem usa escolher. A
+escolha é conferida: não entra um número em uma caixa de textos.
+
+Python e PHP não têm este exercício. Neles, uma caixa comum já aceita
+qualquer coisa, porque ninguém confere o tipo do que é guardado.
+
+[java]
+    class Par<A, B> {
+        final A primeiro;
+        final B segundo;
+
+        Par(A primeiro, B segundo) {
+            this.primeiro = primeiro;
+            this.segundo = segundo;
+        }
+    }
+
+    Par<String, Integer> p = new Par<>("Ana", 30);
+    p.segundo + 1                  // 31
+    Par<String, int> q = null;     // não compila
+
+Só entram classes, então um número simples usa Integer. O <> vazio pede ao
+Java que descubra os tipos.
+
+Onde se erra: usar Caixa sem nada entre < e >. Compila, mas tudo vira
+Object, e a conferência acaba.
+[csharp]
+    class Par<A, B>(A primeiro, B segundo)
+    {
+        public A Primeiro => primeiro;
+        public B Segundo => segundo;
+    }
+
+    var p = new Par<string, int>("Ana", 30);
+    p.Segundo + 1                              // 31
+    var q = new Par<string, int>("Ana", "x");  // não compila
+
+Para usar algo do tipo, é preciso pedir. Com where T : IComparable<T>, a
+classe pode comparar dois T, e só aceita tipos que saibam fazer isso.
+
+Onde se erra: achar que uma List<Gato> é uma List<Animal>. Não é, porque
+pela segunda daria para guardar um cachorro na lista de gatos.
+[cpp]
+    template <typename A, typename B>
+    class Par {
+    public:
+        A primeiro;
+        B segundo;
+    };
+
+    Par<std::string, int> p{"Ana", 30};
+    p.segundo + 1                        // 31
+    Par<std::string, int> q{"Ana", "x"}  // não compila
+
+O template não é uma classe, e sim uma receita. O compilador escreve uma
+classe para cada tipo usado: Par<int, int> é outra.
+
+Onde se erra: pôr o código de um template em um .cpp separado. Quem o usa
+precisa vê-lo inteiro, então ele fica no .hpp.

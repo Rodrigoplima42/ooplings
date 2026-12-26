@@ -1,0 +1,137 @@
+Todas deixam uma classe cumprir mais de uma promessa, e é isso que permite
+fazer promessas pequenas.
+[java]
+    interface Impressora {
+        String imprimir();
+    }
+    interface Digitalizadora {
+        String digitalizar();
+    }
+    class Simples implements Impressora {
+        @Override
+        public String imprimir() {
+            return "imprimiu";
+        }
+    }
+    class Completa implements Impressora, Digitalizadora {
+        @Override
+        public String imprimir() {
+            return "imprimiu";
+        }
+        @Override
+        public String digitalizar() {
+            return "digitalizou";
+        }
+    }
+
+Uma classe tem uma mãe só, mas cumpre quantas interfaces quiser, separadas
+por vírgula.
+[csharp]
+    interface IImpressora
+    {
+        string Imprimir();
+    }
+    interface IDigitalizadora
+    {
+        string Digitalizar();
+    }
+    class Simples : IImpressora
+    {
+        public string Imprimir()
+        {
+            return "imprimiu";
+        }
+    }
+    class Completa : IImpressora, IDigitalizadora
+    {
+        public string Imprimir()
+        {
+            return "imprimiu";
+        }
+        public string Digitalizar()
+        {
+            return "digitalizou";
+        }
+    }
+
+Como em Java, com : no lugar de implements. Se houver uma mãe, ela vem
+primeiro na lista.
+[python]
+    class Impressora(ABC):
+        @abstractmethod
+        def imprimir(self):
+            pass
+    class Digitalizadora(ABC):
+        @abstractmethod
+        def digitalizar(self):
+            pass
+    class Simples(Impressora):
+        def imprimir(self):
+            return "imprimiu"
+    class Completa(Impressora, Digitalizadora):
+        def imprimir(self):
+            return "imprimiu"
+        def digitalizar(self):
+            return "digitalizou"
+
+São classes abstratas, e a herança pode ser de várias. O erro aparece ao
+criar o objeto, e não antes.
+[php]
+    interface Impressora
+    {
+        public function imprimir(): string;
+    }
+    interface Digitalizadora
+    {
+        public function digitalizar(): string;
+    }
+    class Simples implements Impressora
+    {
+        public function imprimir(): string
+        {
+            return "imprimiu";
+        }
+    }
+    class Completa implements Impressora, Digitalizadora
+    {
+        public function imprimir(): string
+        {
+            return "imprimiu";
+        }
+        public function digitalizar(): string
+        {
+            return "digitalizou";
+        }
+    }
+
+Como em Java. O PHP recusa a classe assim que lê o arquivo, se faltar um
+método.
+[cpp]
+    class Impressora {
+    public:
+        virtual ~Impressora() = default;
+        virtual std::string imprimir() const = 0;
+    };
+    class Digitalizadora {
+    public:
+        virtual ~Digitalizadora() = default;
+        virtual std::string digitalizar() const = 0;
+    };
+    class Simples : public Impressora {
+    public:
+        std::string imprimir() const override {
+            return "imprimiu";
+        }
+    };
+    class Completa : public Impressora, public Digitalizadora {
+    public:
+        std::string imprimir() const override {
+            return "imprimiu";
+        }
+        std::string digitalizar() const override {
+            return "digitalizou";
+        }
+    };
+
+Não há interface: são classes só com métodos virtuais puros, e herda-se de
+quantas for preciso.

@@ -1,0 +1,92 @@
+Aqui as cinco divergem bastante: cada uma tem um nome e uma regra para
+emprestar código a classes sem parentesco.
+[java]
+    interface Avaliavel {
+        int nota();
+        default String estrelas() {
+            return "★".repeat(nota()) + "☆".repeat(5 - nota());
+        }
+    }
+    ...
+    class Filme implements Avaliavel {
+        @Override
+        public int nota() {
+            return 4;
+        }
+    }
+
+A própria interface leva o corpo, com default. Ela não pode guardar dados,
+só métodos.
+[csharp]
+    interface IAvaliavel
+    {
+        int Nota();
+        string Estrelas()
+        {
+            return new string('★', Nota()) + new string('☆', 5 - Nota());
+        }
+    }
+    ...
+    class Filme : IAvaliavel
+    {
+        public int Nota()
+        {
+            return 4;
+        }
+    }
+
+Também na interface, sem palavra nenhuma. Mas o método só aparece para quem
+usa a variável com o tipo da interface.
+[python]
+    class Estrelas:
+        def estrelas(self):
+            return "★" * self.nota() + "☆" * (5 - self.nota())
+    ...
+    class Filme(Estrelas):
+        def nota(self):
+            return 4
+
+É uma classe comum somada na lista de mães, que se costuma chamar de mixin.
+[php]
+    trait Estrelas
+    {
+        public function estrelas(): string
+        {
+            return str_repeat("★", $this->nota())
+                . str_repeat("☆", 5 - $this->nota());
+        }
+    }
+    ...
+    class Filme
+    {
+        use Estrelas;
+        public function nota(): int
+        {
+            return 4;
+        }
+    }
+
+Tem uma coisa só para isso, o trait: o código é copiado para dentro da
+classe, e o trait não vira um tipo.
+[cpp]
+    class Avaliavel {
+    public:
+        virtual int nota() const = 0;
+        std::string estrelas() const {
+            std::string texto;
+            for (int i = 1; i <= 5; i++) {
+                texto += i <= nota() ? "★" : "☆";
+            }
+            return texto;
+        }
+    };
+    ...
+    class Filme : public Avaliavel {
+    public:
+        int nota() const override {
+            return 4;
+        }
+    };
+
+A classe que faz papel de interface pode ter métodos prontos. Como há várias
+mães, ela se soma a outras.

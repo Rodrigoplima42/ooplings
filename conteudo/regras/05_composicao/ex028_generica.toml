@@ -1,0 +1,9 @@
+[[regra]]
+linguagens = ["java", "csharp"]
+exige = 'class\s+Caixa\s*<\s*\w+\s*>'
+mensagem = "A caixa precisa servir para qualquer tipo: class Caixa<T>."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'template\s*<\s*(typename|class)\s+\w+\s*>'
+mensagem = "A caixa precisa servir para qualquer tipo: use um template."

@@ -1,0 +1,19 @@
+[[regra]]
+linguagens = ["java", "php"]
+exige = 'class\s+Pato\s+implements\s+(Nadador\s*,\s*Voador|Voador\s*,\s*Nadador)\b'
+mensagem = "O pato precisa prometer as duas coisas: nadar e voar."
+
+[[regra]]
+linguagens = ["csharp"]
+exige = 'class\s+Pato\s*:\s*(INadador\s*,\s*IVoador|IVoador\s*,\s*INadador)\b'
+mensagem = "O pato precisa prometer as duas coisas: nadar e voar."
+
+[[regra]]
+linguagens = ["python"]
+exige = 'class\s+Pato\s*\(\s*(Nadador\s*,\s*Voador|Voador\s*,\s*Nadador)\s*\)'
+mensagem = "O pato precisa prometer as duas coisas: nadar e voar."
+
+[[regra]]
+linguagens = ["cpp"]
+exige = 'class\s+Pato\s*(final\s*)?:\s*public\s+(Nadador\s*,\s*public\s+Voador|Voador\s*,\s*public\s+Nadador)\b'
+mensagem = "O pato precisa prometer as duas coisas: nadar e voar."

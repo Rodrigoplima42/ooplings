@@ -1,0 +1,9 @@
+[[regra]]
+linguagens = ["java", "csharp", "cpp", "php"]
+proibe = 'class\s+(Cafe|Cha)\b[^{]*\{(?:(?!\bclass\s)[\s\S])*(string|String|function)\s+[pP]reparar\s*\('
+mensagem = "A receita ainda está copiada nas filhas. Deixe-a só na mãe, e nas filhas, só o passo do meio."
+
+[[regra]]
+linguagens = ["python"]
+proibe = 'class\s+(Cafe|Cha)\b(?:(?!\bclass\s)[\s\S])*def\s+preparar\s*\('
+mensagem = "A receita ainda está copiada nas filhas. Deixe-a só na mãe, e nas filhas, só o passo do meio."

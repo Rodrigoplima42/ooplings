@@ -1,0 +1,69 @@
+Entre "só meu" e "de todos" há "meu e das minhas filhas". Em uma das cinco,
+isso é só um combinado.
+[java]
+    protected int saldo;
+    ...
+    @Override
+    boolean sacar(int valor) {
+        if (valor > saldo + limite) {
+            return false;
+        }
+        saldo -= valor;
+        return true;
+    }
+
+O protected também abre para as classes do mesmo pacote, então protege menos
+do que parece.
+[csharp]
+    protected int saldo;
+    ...
+    public override bool Sacar(int valor)
+    {
+        if (valor > saldo + limite)
+        {
+            return false;
+        }
+        saldo -= valor;
+        return true;
+    }
+
+O protected é só da classe e das filhas. O compilador barra os outros.
+[python]
+    self._saldo = saldo
+    ...
+    def sacar(self, valor):
+        if valor > self._saldo + self.__limite:
+            return False
+        self._saldo -= valor
+        return True
+
+É um sublinhado no nome. Nada impede quem está de fora: é um aviso entre
+pessoas.
+[php]
+    protected int $saldo;
+    ...
+    #[\Override]
+    public function sacar(int $valor): bool
+    {
+        if ($valor > $this->saldo + $this->limite) {
+            return false;
+        }
+        $this->saldo -= $valor;
+        return true;
+    }
+
+O protected é de verdade, mas quem está de fora só descobre com o programa
+rodando.
+[cpp]
+    protected:
+        int saldo;
+    ...
+    bool sacar(int valor) override {
+        if (valor > saldo + limite) {
+            return false;
+        }
+        saldo -= valor;
+        return true;
+    }
+
+A palavra vale para tudo o que vem depois dela, como private: e public:.

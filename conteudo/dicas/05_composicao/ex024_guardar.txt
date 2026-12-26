@@ -1,0 +1,25 @@
+Apagar a troca de um dos métodos acertaria a conta hoje. Mas se a mãe um dia
+deixar de chamar um pelo outro, a conta quebra de novo, sem ninguém mexer na
+filha.
+~
+Com a lista guardada dentro, ela só chama os métodos dela mesma. Os da
+ListaContada ficam fora dessa conversa.
+~
+[java]
+Tire o extends Lista e os @Override, crie private Lista lista = new Lista();
+e troque cada super por lista.
+[csharp]
+Tire o : Lista e os override, crie private Lista lista = new Lista(); e
+troque cada base por lista.
+[python]
+Tire (Lista), troque super().__init__() por self.__lista = Lista() e troque
+cada super() por self.__lista.
+[php]
+Tire o extends Lista e os #[\Override], crie a lista no __construct e troque
+cada parent:: por $this->lista->
+[cpp]
+Tire o : public Lista e os override, crie Lista lista; em private: e troque
+cada Lista:: por lista.
+~
+O tamanho já não vem de ninguém. Escreva o método, que só devolve o tamanho
+da lista guardada.

@@ -1,0 +1,51 @@
+Todas separam "o mesmo objeto" de "vale o mesmo". O que muda é qual das duas
+o == pergunta e quanto já vem pronto.
+[java]
+    @Override
+    public boolean equals(Object outro) {
+        return outro instanceof Ponto ponto && x == ponto.x && y == ponto.y;
+    }
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(x, y);
+    }
+
+O == é sempre "o mesmo objeto". Para valer o mesmo, é equals, e quem escreve
+um precisa escrever o hashCode.
+[csharp]
+    public override bool Equals(object? outro)
+    {
+        return outro is Ponto ponto && x == ponto.x && y == ponto.y;
+    }
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(x, y);
+    }
+
+Como em Java, com os nomes Equals e GetHashCode. Mas aqui o == também pode
+ser escrito pela classe, e um record já faz tudo.
+[python]
+    def __eq__(self, outro):
+        if not isinstance(outro, Ponto):
+            return NotImplemented
+        return self.x == outro.x and self.y == outro.y
+    def __hash__(self):
+        return hash((self.x, self.y))
+
+O == chama o __eq__ da classe, e "o mesmo objeto" é a palavra is. Escrever o
+__eq__ sozinho tira o hash.
+[php]
+    public function mesmoLugar(Ponto $outro): bool
+    {
+        return $this == $outro;
+    }
+
+A única em que comparar os dados já vem pronto: == compara tudo, e ===
+pergunta se é o mesmo objeto.
+[cpp]
+    bool operator==(const Ponto& outro) const {
+        return x == outro.x && y == outro.y;
+    }
+
+Sem o operador, comparar nem compila. A comparação com find também usa o ==,
+então não há um hash para escrever.

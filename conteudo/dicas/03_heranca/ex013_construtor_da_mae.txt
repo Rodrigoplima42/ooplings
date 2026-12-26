@@ -1,0 +1,30 @@
+Um livro tem uma parte que é Produto, e ela também precisa ser construída.
+Quem sabe fazer isso é o construtor da mãe.
+~
+[java]
+Como Produto não tem um construtor sem parâmetros, o Java não sabe o que
+passar para ele. Diga você, antes de qualquer outra coisa.
+[csharp]
+Como Produto não tem um construtor sem parâmetros, o C# não sabe o que
+passar para ele. Diga você, entre os parênteses e a chave.
+[python]
+Só um __init__ roda sozinho, o da filha. O da mãe precisa ser chamado por
+ela.
+[php]
+Só um __construct roda sozinho, o da filha. O da mãe precisa ser chamado por
+ela.
+[cpp]
+Como Produto não tem um construtor sem parâmetros, o C++ não sabe o que
+passar para ele. Diga você, entre os parênteses e a chave.
+~
+[java]
+super(nome, preco);
+[csharp]
+public Livro(string nome, int preco, string autor) : base(nome, preco)
+[python]
+super().__init__(nome, preco)
+[php]
+parent::__construct($nome, $preco);
+[cpp]
+Livro(std::string nome, int preco, std::string autor) : Produto(nome, preco)
+{

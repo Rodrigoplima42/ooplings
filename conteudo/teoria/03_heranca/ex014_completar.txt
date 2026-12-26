@@ -1,0 +1,108 @@
+Completar o método da mãe
+Uma cópia é igual ao original só no dia em que é feita. Se a filha repete o
+que a mãe faz, as duas começam a se afastar na primeira mudança. Chamando a
+mãe, a filha sempre parte da versão atual.
+
+Dá para usar antes, depois ou no meio: pegar o resultado e completar, ou
+fazer algo e então deixar a mãe seguir.
+
+[java]
+O super chama a versão da mãe, mesmo de um método que a filha trocou:
+
+    class Saudacao {
+        String dizer() { return "bom dia"; }
+    }
+
+    class Formal extends Saudacao {
+        @Override
+        String dizer() { return super.dizer() + ", senhora"; }
+    }
+
+    new Formal().dizer()   // "bom dia, senhora"
+
+Só dá para subir um degrau: super.super não existe.
+
+Onde se erra: esquecer o super. Um dizer() sozinho chama o da própria filha,
+que chama a si mesma, até a pilha estourar.
+[csharp]
+O base chama a versão da mãe, mesmo de um método que a filha trocou:
+
+    class Saudacao
+    {
+        public virtual string Dizer() => "bom dia";
+    }
+
+    class Formal : Saudacao
+    {
+        public override string Dizer() => base.Dizer() + ", senhora";
+    }
+
+    new Formal().Dizer()   // "bom dia, senhora"
+
+Só dá para subir um degrau: base.base não existe.
+
+Onde se erra: esquecer o base. Um Dizer() sozinho chama o da própria filha,
+que chama a si mesma, até a pilha estourar.
+[python]
+O super() chama a versão da mãe, mesmo de um método que a filha trocou:
+
+    class Saudacao:
+        def dizer(self):
+            return "bom dia"
+
+    class Formal(Saudacao):
+        def dizer(self):
+            return super().dizer() + ", senhora"
+
+    Formal().dizer()   # "bom dia, senhora"
+
+Com várias mães, super() segue uma fila com todas elas. Formal.__mro__
+mostra a ordem.
+
+Onde se erra: usar self no lugar de super(). Um self.dizer() chama o da
+própria filha, que chama a si mesma, até o RecursionError.
+[php]
+O parent:: chama a versão da mãe, mesmo de um método que a filha trocou:
+
+    class Saudacao
+    {
+        public function dizer(): string { return "bom dia"; }
+    }
+
+    class Formal extends Saudacao
+    {
+        public function dizer(): string
+        {
+            return parent::dizer() . ", senhora";
+        }
+    }
+
+    (new Formal())->dizer()   // "bom dia, senhora"
+
+Apesar dos ::, não é um método da classe: o $this continua valendo lá.
+
+Onde se erra: usar $this no lugar de parent. Aí o método chama a si mesmo,
+até acabar a memória ou a pilha.
+[cpp]
+O nome da mãe com :: chama a versão dela, mesmo de um método que a filha
+trocou:
+
+    class Saudacao {
+    public:
+        virtual std::string dizer() { return "bom dia"; }
+    };
+
+    class Formal : public Saudacao {
+    public:
+        std::string dizer() override {
+            return Saudacao::dizer() + ", senhora";
+        }
+    };
+
+    Formal().dizer()   // "bom dia, senhora"
+
+Como o nome é escrito, dá para escolher qualquer antepassada, e não só a
+mãe.
+
+Onde se erra: esquecer o Saudacao::. Um dizer() sozinho chama a si mesmo,
+sem fim.

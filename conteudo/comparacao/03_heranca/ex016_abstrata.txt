@@ -1,0 +1,74 @@
+Todas deixam um método em branco e cobram as filhas. O que muda é quando a
+cobrança chega.
+[java]
+    abstract class Forma {
+        private String nome;
+        Forma(String nome) {
+            this.nome = nome;
+        }
+        abstract int area();
+    ...
+    @Override
+    int area() {
+        return base * altura / 2;
+    }
+
+A palavra vai na classe e no método. Quem não cumpre não compila, e o erro
+aponta a própria filha.
+[csharp]
+    abstract class Forma
+    {
+        private string nome;
+        public Forma(string nome)
+        {
+            this.nome = nome;
+        }
+        public abstract int Area();
+    ...
+    public override int Area()
+    {
+        return lado * altura / 2;
+    }
+
+Como em Java. Como abstract já permite a troca, ele toma o lugar do virtual,
+e a filha usa override.
+[python]
+    class Forma(ABC):
+        def __init__(self, nome):
+            self.nome = nome
+        @abstractmethod
+        def area(self):
+            """Cada forma sabe calcular a sua."""
+    ...
+    def area(self):
+        return self.base * self.altura // 2
+
+Vem de um módulo, o abc, e não da linguagem. A cobrança só chega ao criar um
+objeto da filha incompleta.
+[php]
+    abstract class Forma
+    {
+        public function __construct(private string $nome)
+        {
+        }
+        abstract public function area(): int;
+    ...
+    #[\Override]
+    public function area(): int
+    {
+        return intdiv($this->base * $this->altura, 2);
+    }
+
+Como em Java, mas quem confere é o PHP, ao carregar o arquivo.
+[cpp]
+    class Forma {
+    public:
+        Forma(std::string nome) : nome(nome) {}
+        virtual int area() = 0;
+    ...
+    int area() override {
+        return base * altura / 2;
+    }
+
+Não há uma palavra: o = 0 no fim do método já torna a classe abstrata. A
+cobrança chega ao criar o objeto.

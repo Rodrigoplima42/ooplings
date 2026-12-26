@@ -1,0 +1,28 @@
+Compare a lista de tamanhos com os casos do preço. Falta um.
+[python]
+Aqui ninguém avisou: sem um caso que sirva, o match não faz nada, e o método
+termina sem return.
+~
+[java]
+case GRANDE -> 9;
+[csharp]
+Tamanho.Grande => 9,
+[python]
+case Tamanho.GRANDE: e, embaixo, com mais recuo, return 9
+[php]
+Tamanho::Grande => 9,
+[cpp]
+case Tamanho::grande: return 9;
+~
+O brinde é uma comparação só: este tamanho é o grande? O resultado dela já é
+o que o método deve devolver.
+[java]
+Dentro do enum, este valor é this: return this == GRANDE;
+[csharp]
+O valor chega no parâmetro: return tamanho == Tamanho.Grande;
+[python]
+Dentro do enum, este valor é self: return self is Tamanho.GRANDE
+[php]
+Dentro do enum, este valor é $this: return $this === Tamanho::Grande;
+[cpp]
+O valor chega no parâmetro: return tamanho == Tamanho::grande;

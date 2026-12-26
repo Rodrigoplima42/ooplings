@@ -1,0 +1,31 @@
+O método é o mesmo nas duas classes: só depende da nota. Ele pode morar em
+um lugar só, que não sabe se está em um filme ou em um restaurante.
+~
+[java]
+Na interface, ponha default antes do tipo, e o método pode ter corpo. Copie
+o do Filme, que está certo.
+[csharp]
+Um método de interface pode ter corpo. Troque o ponto e vírgula pelo corpo
+do Filme, que está certo.
+[python]
+A classe Estrelas não precisa de mãe nem de __init__. Copie para ela o
+método do Filme, que está certo.
+[php]
+Um trait é escrito como uma classe, com trait no lugar de class. Copie para
+ele o método do Filme, que está certo.
+[cpp]
+Troque o = 0 pelo corpo do Filme, que está certo. Aqui não é preciso
+override, e o virtual pode sair.
+~
+[java]
+default String estrelas() { ... } e, nas classes, só o método nota().
+[csharp]
+string Estrelas() { ... } na interface e, nas classes, só o método Nota().
+[python]
+class Filme(Estrelas): e, dentro dela, só o método nota(). O restaurante
+fica igual.
+[php]
+Dentro de cada classe, a primeira linha é use Estrelas; e sobra só o método
+nota().
+[cpp]
+Nas classes, sobra só o método nota().
