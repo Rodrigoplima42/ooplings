@@ -32,6 +32,8 @@ São 40 exercícios, para quem já sabe o básico de pelo menos uma das cinco:
 Três deles só existem nas linguagens em que a ideia faz sentido: proibir a troca
 (sem Python), coleção protegida (sem PHP) e classe genérica (sem Python e PHP).
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-poo.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## O que instalar
 
 O programa roda em Python 3.12 ou mais novo. Das outras linguagens, só aparecem
