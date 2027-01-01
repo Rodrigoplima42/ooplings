@@ -65,7 +65,7 @@ def main(argumentos):
             tela.resultado(resultado, linguagem)
             if resultado.passou:
                 tela.solucao(exercicio, linguagem)
-                tela.conclusao(curso, exercicio)
+                tela.conclusao()
             return resultado.passou
         case "lista":
             tela.lista(curso)

@@ -152,17 +152,8 @@ def solucao(exercicio, linguagem):
     print(apagado(f"Compare com: {caminho(exercicio.solucao(linguagem))}"))
 
 
-def conclusao(curso, exercicio):
-    """O exercício só conta como feito depois de passar em todas as linguagens."""
-    if faltam := curso.faltam(exercicio):
-        print("\n" + amarelo(f"Para concluir, falta passar em {nomes(faltam)}."))
-    else:
-        print("\n" + verde(negrito("Exercício concluído!")))
-
-
-def nomes(linguagens):
-    *varias, ultima = (linguagem.nome for linguagem in linguagens)
-    return f"{', '.join(varias)} e {ultima}" if varias else ultima
+def conclusao():
+    print("\n" + verde(negrito("Exercício concluído!")))
 
 
 def mapa(curso, atual):

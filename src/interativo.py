@@ -54,8 +54,7 @@ class Interativo:
             case "c":
                 self.comparar(mostrava, confirmou)
             case "n" if not self.curso.feito(self.atual):
-                faltam = tela.nomes(self.curso.faltam(self.atual))
-                self.aviso = f"Ainda falta passar em {faltam}.\nPara deixar para depois, aperte p."
+                self.aviso = "Ainda falta passar em uma linguagem.\nPara deixar para depois, aperte p."
                 self.desenhar()
             case "n" | "p":
                 return self.avancar()
@@ -102,7 +101,7 @@ class Interativo:
             pass  # volta ao resultado
         elif not outras:
             self.aviso = f"Este exercício só existe em {self.linguagem.nome}."
-        elif not self.curso.passou_em_alguma(self.atual):
+        elif not self.curso.feito(self.atual):
             self.aviso = "A comparação abre depois que você passar em uma das linguagens."
         elif confirmou or self.atual.nome in self.comparadas:
             self.comparadas.add(self.atual.nome)
@@ -166,14 +165,14 @@ class Interativo:
         tela.resultado(self.resultado, self.linguagem)
         if self.resultado.passou:
             tela.solucao(self.atual, self.linguagem)
-            tela.conclusao(self.curso, self.atual)
+            tela.conclusao()
         if self.dicas_visiveis:
             tela.dicas(self.atual, self.linguagem, self.resultado, self.dicas_visiveis)
 
     def botoes(self):
         """Em duas linhas, para caber em 80 colunas: as do exercício e as do curso."""
         varias = len(self.atual.linguagens) > 1
-        compara = varias and self.curso.passou_em_alguma(self.atual)
+        compara = varias and self.curso.feito(self.atual)
         comparando = self.mostrando == "comparacao"
         do_exercicio = {
             **({"1-5": "comparar com" if comparando else "linguagem"} if varias else {}),

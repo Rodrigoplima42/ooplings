@@ -188,17 +188,9 @@ class Curso:
         return [(topico, list(grupo)) for topico, grupo in groupby(self.exercicios, lambda e: e.topico)]
 
     def feito(self, exercicio, linguagem=None):
-        """Sem a linguagem, só está feito depois de passar em todas."""
-        if linguagem:
-            return linguagem.id in self._feitos.get(exercicio.nome, set())
-        return not self.faltam(exercicio)
-
-    def faltam(self, exercicio):
-        """As linguagens em que ainda não passou, só entre as que existem nele e estão instaladas."""
-        return [l for l in self.disponiveis(exercicio) if not self.feito(exercicio, l)]
-
-    def passou_em_alguma(self, exercicio):
-        return any(self.feito(exercicio, l) for l in exercicio.linguagens)
+        """Sem a linguagem, basta ter passado em uma."""
+        passou = self._feitos.get(exercicio.nome, set())
+        return linguagem.id in passou if linguagem else bool(passou)
 
     def por_numero(self, numero):
         return next((e for e in self.exercicios if e.numero == numero), None)

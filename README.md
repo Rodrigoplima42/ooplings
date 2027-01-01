@@ -64,7 +64,7 @@ primeira vez, preparar o C# e o C++ leva alguns segundos.
 | `d` | **Dica.** Explica em português o erro atual e mostra uma dica. Aperte de novo para a próxima, cada vez mais direta |
 | `e` | **Teoria.** Explica a ideia e como ela é na linguagem escolhida. Aperte de novo para voltar |
 | `c` | **Comparar.** Mostra a solução em outra linguagem e o que muda. Só abre depois que você passa em uma, porque entrega a resposta |
-| `n` | Vai para o próximo. O exercício só conta como feito depois que você passa em todas as linguagens que tem instaladas |
+| `n` | Vai para o próximo. Basta passar em uma linguagem para o exercício contar como feito; as outras ficam para quando você quiser |
 | `p` | Pula o exercício e deixa para depois. O que já passou continua marcado |
 | `l` | Mostra em quais linguagens você já passou e permite ir para qualquer exercício |
 | `r` | Recomeça o exercício na linguagem atual (pede confirmação) |
